@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "去 AI 味",
+    "description": "内置 de-ai-flavor skill 与零模型调用的中英双语扫描器：先诊断模板化写作信号，再按结构→句长→用词改写，复扫验证原意未丢。不是换词器，也不承诺骗过任何检测器。",
+    "detail": "docs/DETAIL.md"
+  }
+}

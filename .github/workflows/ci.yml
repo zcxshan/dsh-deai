@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node lib/cli.js scan test/fixtures/ai-zh.txt --json > /dev/null
+        if: runner.os != 'Windows'
+      - run: node lib/cli.js scan test/fixtures/ai-zh.txt --json | Out-Null
+        if: runner.os == 'Windows'
+      - run: npm pack --dry-run

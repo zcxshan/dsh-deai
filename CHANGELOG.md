@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] — 2026-12-28
+
+First public release.
+
+### Added
+
+- **DSH plugin bundle** (`dsh-deai`): registers the `de-ai-flavor` skill and the `deai_scan` tool via `cordis.patch.yml` and `lib/index.js`.
+- **`de-ai-flavor` skill**: diagnose → rewrite (structure → rhythm → wording) → rescan workflow, with fact-preservation and anti-fabrication rules, plus `references/rewrite-patterns.md` (Chinese/English before/after examples).
+- **Zero-LLM scanner** (`lib/scan.js`): bilingual (Chinese/English/mixed) detection across eight categories — clichés and stock phrases, template connectors and parallelism, hedging, marketing hype, imagery inflation, vague abstractions, formulaic structure, punctuation/formatting overuse — with masked code/URL/HTML/frontmatter, sentence- and paragraph-rhythm metrics, and four writing profiles (`general`, `academic`, `business`, `fiction`).
+- **Report renderer** (`lib/render.js`): Markdown report (zh/en) and JSON output; states explicitly that the score is not an AI-generation probability.
+- **Conservative local fixer** (`applyFixes`) and prompt builders (`buildSystemPrompt`, `buildRewritePrompt`, `compareRewrite`) in `lib/rewrite.js`.
+- **CLI** (`dsh-deai`): `scan`, `fix` (`--write`, `--out`), `rewrite`, `--json`, `--lang`, `--profile`, `--max-chars`, stdin support.
+- **Plugin display metadata**: `locale/zh.json`, `locale/en.json`, `assets/icon.png`, `docs/DETAIL.md`.
+- **Tests**: 49 unit tests covering scanner, lexicons, masking, structure detection, profiles, rewrite prompts, plugin registration, and CLI.
+- **Docs**: `README.md`, `README.en.md`, `docs/DESIGN.md`, `docs/PLAN.md`, `CONTRIBUTING.md`, `LICENSE` (MIT), GitHub Actions CI.

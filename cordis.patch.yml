@@ -1,0 +1,17 @@
+# dsh-deai：去 AI 味插件（Host-only）。
+# 安装后注册：
+#   1. skill `de-ai-flavor`（触发、改写流程、边界与输出格式）
+#   2. tool `deai_scan`（零模型调用的中英双语扫描器）
+#
+# 默认配置为空；不需要账号、密钥或网络。
+# 可选配置（均为可选）：
+#   - id: dsh-deai
+#     config:
+#       defaultProfile: general   # general | academic | business | fiction
+#       maxChars: 60000           # 单次扫描文本上限
+#
+- insert:
+    - id: dsh-deai
+      name: dsh-deai
+      config: {}
+
