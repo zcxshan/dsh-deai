@@ -20,4 +20,6 @@ for (const f of LIB_FILES) {
 }
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 writeFileSync(join(dest, 'version.json'), JSON.stringify({ version: pkg.version }, null, 2) + '\n', 'utf8');
-console.log(`synced ${LIB_FILES.length} files + version.json -> skills/de-ai-flavor/lib (v${pkg.version})`);
+// 让 Node 把 lib/ 下的 .js 直接当 ESM（独立安装时没有根 package.json，否则每次运行都会打 MODULE_TYPELESS_PACKAGE_JSON 警告）。
+writeFileSync(join(dest, 'package.json'), JSON.stringify({ type: 'module', private: true }, null, 2) + '\n', 'utf8');
+console.log(`synced ${LIB_FILES.length} files + version.json + package.json -> skills/de-ai-flavor/lib (v${pkg.version})`);
