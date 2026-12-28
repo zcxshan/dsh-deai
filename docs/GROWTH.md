@@ -16,7 +16,7 @@
 | **SkillsMP** | 约 401 万 SKILL.md 文件索引（2026-11） | 自动索引；需仓库 ≥2 stars | 被动收录，无需操作 |
 | ClawHub（OpenClaw 生态） | 榜首 self-improving-agent **501,467** 安装（2026-12-28）；13,000+ 已发布（2026-03） | `clawhub skill publish`（需设备码登录） | 仍活跃但属 OpenClaw 生态，**按用户决定不发布** |
 
-**渠道优先级**：skills.sh（已上线）→ awesome-dsh-plugin（已提 PR）→ 内容平台导流 → 被动索引站 → 腾讯 SkillHub（愿意实名再做）。ClawHub 放弃。
+**渠道优先级**：skills.sh（已上线）→ awesome-dsh-plugin（已提 PR）→ 腾讯 SkillHub（已提交，slug `qu-ai-wei`，安全审核中）→ 内容平台导流 → 被动索引站。ClawHub 放弃。
 
 | 渠道 | 用户怎么装 | 数据怎么算 | 我们要做什么 |
 |---|---|---|---|
