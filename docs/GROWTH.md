@@ -5,6 +5,19 @@
 
 ## 1. 先看清：下载量到底从哪来
 
+### 热度快照（2026-12-28，来源：各站首页与 LinklyAI/best-skills 每日榜单）
+
+| 社区 | 最新可查数据 | 分发方式 | 结论 |
+|---|---|---|---|
+| **skills.sh**（全球） | 榜首 find-skills **4,930,457** 次安装；agent-browser 2,273,176；hyperframes-cli 2,065,444；`skills` CLI npm 周下载约 960 万（2026-06 快照） | `npx skills add <owner>/<repo>`，事实标准 | **主渠道**，已上线（当前 1 skill / 0 installs） |
+| **awesome-dsh-plugin**（DSH 社区） | 仓库 **27,223 stars / 12,908 forks / 1,326 open issues**（GitHub API） | 合入条目 → dsh-market / Discover / awesome-dsh-plugin.com | **主渠道**，PR #27600 等仓库满 1 天自动放行 |
+| **腾讯 SkillHub**（国内） | 榜首 tencent-docs **3,371,254** 安装；self-improving-agent 2,052,202 | 网页/Agent/CLI 发布；**个人需实名认证（腾讯云人脸核身）+ 三线安全审核** | 国内流量最大，但需作者本人实名；可选 |
+| **LobeHub Skills** | 首页 **335,124 Skills**（2026-12-28） | 自动索引 GitHub | 被动收录，无需操作 |
+| **SkillsMP** | 约 401 万 SKILL.md 文件索引（2026-11） | 自动索引；需仓库 ≥2 stars | 被动收录，无需操作 |
+| ClawHub（OpenClaw 生态） | 榜首 self-improving-agent **501,467** 安装（2026-12-28）；13,000+ 已发布（2026-03） | `clawhub skill publish`（需设备码登录） | 仍活跃但属 OpenClaw 生态，**按用户决定不发布** |
+
+**渠道优先级**：skills.sh（已上线）→ awesome-dsh-plugin（已提 PR）→ 内容平台导流 → 被动索引站 → 腾讯 SkillHub（愿意实名再做）。ClawHub 放弃。
+
 | 渠道 | 用户怎么装 | 数据怎么算 | 我们要做什么 |
 |---|---|---|---|
 | **awesome-dsh-plugin → dsh-market / Discover / awesome-dsh-plugin.com** | 商店里点安装（默认装 GitHub Release 的 tarball），或复制 `dsh plugin add <tarball>` | 条目无 npm 包也能收录；有 `tarball:` 时商店展示安装按钮；统计 `githubReleaseDownloads`（Release 资产累计下载） | 发 Release（带 `dsh-deai.tgz`）→ 提交条目 PR → 合入后自动同步 |
@@ -27,7 +40,7 @@
 - [x] 推 tag `v0.1.0` → Release 资产 `dsh-deai.tgz`、`dsh-deai-0.1.0.tgz` 可下载（HTTP 200，~72 KB）
 - [x] 提交 awesome-dsh-plugin PR：[#27600](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27600)。PR check 通过；Submission gate 结论 `failure` 但摘要写明**只有仓库年龄一项**（0.0 days old，约 23 小时后自动重跑放行，无需重提/推送）
 - [x] 播种 skills.sh：`npx skills add zcxshan/dsh-deai -y --agent claude-code` 成功（1 skill `de-ai-flavor`），目录页已上线 https://www.skills.sh/zcxshan/dsh-deai
-- [ ] ClawHub 发布：设备登录已发起（`clawhub login --device`），**等待用户在 Edge 打开 https://clawhub.ai/cli/device 输入设备码并用 GitHub 授权**；授权后 `npx -y clawhub skill publish skills/de-ai-flavor ...`（见 3.3）
+- [x] ~~ClawHub 发布~~：按用户决定放弃（平台仍活跃但偏 OpenClaw 生态）；设备登录任务已终止
 - [x] 免登录目录：skillstore.io 已提交（`success:true`，status pending，submission_id `fdb27a5b-34c0-4b15-9e61-57df5a901738`，约 5–10 分钟出结果）；skillsmd.dev 连接失败（HTTP 000，跳过）；skillbay.sh 需邮箱未提交
 - [ ] 内容平台首发 3 条（小红书 + 知乎 + V2EX 或 即刻）
 
