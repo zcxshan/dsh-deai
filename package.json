@@ -36,6 +36,7 @@
     "pretest": "node scripts/sync-skill-lib.mjs",
     "test": "node --test test/*.test.mjs",
     "sync:skill": "node scripts/sync-skill-lib.mjs",
+    "new:skill": "node scripts/new-skill.mjs",
     "scan": "node lib/cli.js scan",
     "pack:check": "npm pack --dry-run"
   },

@@ -22,6 +22,25 @@ node lib/cli.js scan test/fixtures/ai-zh.txt
 npm pack --dry-run
 ```
 
+## Repo layout & adding artifacts
+
+This repository is the publishing home for the De-AI Flavor family: **one repo, many artifacts** (see [docs/REPO-PLAN.md](./docs/REPO-PLAN.md)). Today the root package is the `dsh-deai` plugin and every reusable skill lives in `skills/<name>/` as a self-contained directory.
+
+### Add a new skill
+
+1. Scaffold it: `node scripts/new-skill.mjs <name> --zh "中文名" --en "English name"` → creates `skills/<name>/SKILL.md`.
+2. Frontmatter `name` must equal the directory name; `description` must say **when** to use it (one Chinese + one English sentence works best).
+3. Keep it self-contained: put `references/`, `scripts/`, `lib/` **inside** `skills/<name>/`; never import from `../../lib` (installers only copy the skill directory).
+4. If it shares scanner logic with the plugin, sync it with `scripts/sync-skill-lib.mjs` instead of hand-editing a second copy.
+5. Add a row to the catalog in `README.md`, `README.en.md`, and `skills/README.md`.
+6. Run `npm test`; when publishing to SkillHub, zip the whole `skills/<name>/` folder and upload it.
+
+### Add a new DSH plugin
+
+When a second plugin appears, migrate to the `plugins/<pkg>/` layout in [docs/REPO-PLAN.md](./docs/REPO-PLAN.md) (phase B): root becomes a private workspace, shared code moves to `packages/`, and each plugin gets its own `package.json` with `dsh.bundle.patch`, tests, and a catalog row. Note that the source install `dsh plugin add github:zcxshan/dsh-deai` stops working after that move, so update the README install instructions to point at the Release tarball only.
+
+Until then, keep the root package (`package.json`, `cordis.patch.yml`, `lib/index.js`) as the working `dsh-deai` plugin so the existing release tarball and the awesome-dsh-plugin submission keep validating.
+
 ## Ground rules
 
 - **Tests first** for behaviour changes: add a failing case under `test/`, then make it pass. Run the full suite before opening a PR.

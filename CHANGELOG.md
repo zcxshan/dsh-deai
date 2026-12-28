@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Repo organized as a multi-artifact hub**: the README (zh/en) now opens with a catalog of everything this repo ships (skill, DSH plugin, CLI/library) with install commands and status; added `skills/README.md` and a "Repo layout & adding artifacts" section in `CONTRIBUTING.md`.
+- **New skill scaffold**: `node scripts/new-skill.mjs <name>` creates a self-contained `skills/<name>/SKILL.md` with the required frontmatter and placeholders.
+- Added GitHub issue templates (bug report, misjudged sample) and a pull request template.
+
 ## [0.1.0] — 2026-12-28
 
 First public release.
@@ -15,6 +23,6 @@ First public release.
 - **Conservative local fixer** (`applyFixes`) and prompt builders (`buildSystemPrompt`, `buildRewritePrompt`, `compareRewrite`) in `lib/rewrite.js`.
 - **CLI** (`dsh-deai`): `scan`, `fix` (`--write`, `--out`), `rewrite`, `--json`, `--lang`, `--profile`, `--max-chars`, stdin support.
 - **Plugin display metadata**: `locale/zh.json`, `locale/en.json`, `assets/icon.png`, `docs/DETAIL.md`.
-- **Tests**: 49 unit tests covering scanner, lexicons, masking, structure detection, profiles, rewrite prompts, plugin registration, and CLI.
+- **Tests**: 53 unit tests covering scanner, lexicons, masking, structure detection, profiles, rewrite prompts, plugin registration, CLI, and skill self-containment.
 - **Docs**: `README.md`, `README.en.md`, `docs/DESIGN.md`, `docs/PLAN.md`, `CONTRIBUTING.md`, `LICENSE` (MIT), GitHub Actions CI.
 - **Distribution without npm**: `.github/workflows/release.yml` builds and attaches `dsh-deai-<version>.tgz` + version-free `dsh-deai.tgz` to every `v*` GitHub Release; `submission/awesome-dsh-plugin-entry.yml` (category `skill`, pinned to the release tarball) for the DSH community catalog; `docs/GROWTH.md` for the launch / downloads playbook.

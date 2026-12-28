@@ -84,4 +84,5 @@ zcxshan/dsh-deai/
 ## 4. 现状与下一步
 
 - 已完成：`skills/de-ai-flavor/` 自包含（含 `lib/` 与 ESM 标记）；Release `v0.1.0` 资产可下载；skills.sh 已收录（1 skill）；awesome-dsh-plugin PR #27600 已提（等仓库满 1 天自动放行）；skillstore 审核中；腾讯 SkillHub 已提交（slug `qu-ai-wei`，安全审核中）。
+- 已完成（仓库整理）：README（中/英）顶部新增「产物目录」表（skill / 插件 / CLI 与库，含安装命令与状态）；新增 `skills/README.md` 与 `scripts/new-skill.mjs` 脚手架；`CONTRIBUTING.md` 新增「Repo layout & adding artifacts」清单；新增 Issue 模板（bug / 误判样本）与 PR 模板；CHANGELOG 增 `Unreleased` 段。
 - 下一步（按收益）：① 第二个 skill 进来时直接按阶段 A 放 `skills/`；② 第二个 DSH 插件出现时做阶段 B 迁移并更新 README 安装命令；③ 把本文件里的清单贴进 CONTRIBUTING 或 `.github/` 模板。

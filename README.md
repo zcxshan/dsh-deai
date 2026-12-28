@@ -5,6 +5,18 @@
 
 [English README](./README.en.md)
 
+## 产物目录
+
+这个仓库是「去 AI 味」系列 skill 与 DSH 插件的发布仓库：每个 skill 一个目录（`skills/<name>/`，自包含），每个 DSH 插件一个独立包。当前发布以下产物：
+
+| 产物 | 类型 | 一句话 | 安装 | 状态 |
+|---|---|---|---|---|
+| **de-ai-flavor** | Agent Skill（`skills/de-ai-flavor/`） | 先体检、再按「结构 → 句长 → 用词」改写、改完复扫对照；自带离线扫描器，任意支持 Agent Skills 的宿主可用 | `npx skills add zcxshan/dsh-deai` | skills.sh 已收录；腾讯 SkillHub 审核中（slug `qu-ai-wei`） |
+| **dsh-deai** | DSH 插件（根包） | 注册 `deai_scan` 工具并自动带上 `de-ai-flavor` skill，在对话里直接说「帮我给这段话去 AI 味」 | `dsh plugin --profile web add https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz` | Release `v0.1.0`；awesome-dsh-plugin 收录审核中（PR [#27600](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27600)） |
+| **dsh-deai CLI / 库** | `lib/cli.js`、`lib/scan.js` 等（随插件与 skill 分发） | `scan` / `fix` / `rewrite` 三条命令，或 `import { scan } from 'dsh-deai/scan'` | 见下方「快速上手」 | 随 `v0.1.0` 发布 |
+
+> 新增 skill 只需放进 `skills/<name>/`，新增插件按 [docs/REPO-PLAN.md](./docs/REPO-PLAN.md) 的布局来；清单见 [CONTRIBUTING.md](./CONTRIBUTING.md)。发布记录在 [PUBLISHING.md](./PUBLISHING.md)，增长打法在 [docs/GROWTH.md](./docs/GROWTH.md)。
+
 ## 它解决什么问题
 
 模型写出来的东西「AI 味」重，通常不是因为用了几个大词，而是因为：
@@ -33,7 +45,7 @@ dsh plugin --profile web add https://github.com/zcxshan/dsh-deai/releases/latest
 dsh plugin --profile web add github:zcxshan/dsh-deai
 ```
 
-> 把 `--profile` 换成你正在用的 profile（如 `web` / `desktop`）。npm 包尚未发布；发布后可用 `dsh plugin --profile web add dsh-deai`。在 DSH 插件市场 / 插件管理里搜索 `dsh-deai` 也可安装（收录后）。
+> 把 `--profile` 换成你正在用的 profile（如 `web` / `desktop`）。本项目不通过 npm 发布，`releases/latest/download/dsh-deai.tgz` 永远指向最新版。被 awesome-dsh-plugin 目录收录后，也可在 DSH 插件市场 / 插件管理里搜索 `dsh-deai` 安装。
 
 **方式二：只装 skill**（Claude Code / Codex / Cursor / OpenClaw 等任意支持 Agent Skills 的工具）：
 
@@ -41,7 +53,7 @@ dsh plugin --profile web add github:zcxshan/dsh-deai
 npx skills add zcxshan/dsh-deai
 ```
 
-也可以手动把 `skills/de-ai-flavor/` 整个目录复制到你的 skills 目录。skill 自带零依赖的扫描器（`lib/cli.js`），没有 `deai_scan` 工具的宿主也能「先体检、再改写、再复扫」。
+这条命令会安装本仓库 `skills/` 下的全部 skill；想先看有哪些可以加 `--list`，只装其中一个用 `--skill de-ai-flavor`。也可以手动把 `skills/de-ai-flavor/` 整个目录复制到你的 skills 目录。skill 自带零依赖的扫描器（`lib/cli.js`），没有 `deai_scan` 工具的宿主也能「先体检、再改写、再复扫」。
 
 本地开发目录可直接让插件管理器从路径安装（见下方「开发」）。
 
@@ -146,27 +158,32 @@ const report = scan(text, { profile: 'general' }); // 纯函数，零副作用
 ## 开发
 
 ```bash
-npm test              # 49 个单测：扫描、词表、结构检测、改写提示词、插件注册、CLI
+npm test              # 53 个单测：扫描、词表、结构检测、改写提示词、插件注册、CLI、skill 自包含
 npm run pack:check    # 检查打包内容
+node scripts/new-skill.mjs <name>   # 新建一个 skill 脚手架：skills/<name>/SKILL.md
 ```
 
 目录：
 
 ```text
 dsh-deai/
-├─ lib/
-│  ├─ lexicons.js    # 中英词表与权重
+├─ package.json      # 根包 = dsh-deai 插件（cordis.patch.yml、dsh.bundle）
+├─ cordis.patch.yml
+├─ lib/              # 插件入口 + 共享核心（唯一真源）
+│  ├─ index.js       # DSH 插件入口：注册 de-ai-flavor skill 与 deai_scan 工具
+│  ├─ cli.js         # 命令行：scan / fix / rewrite
 │  ├─ scan.js        # 扫描器：遮罩、语言检测、结构检测、计分
 │  ├─ rewrite.js     # 分析、确定性修正、改写提示词、对照
 │  ├─ render.js      # 报告渲染（中/英 Markdown）
-│  ├─ cli.js         # 命令行
-│  └─ index.js       # DSH 插件入口：注册 skill 与 deai_scan 工具
-├─ skills/de-ai-flavor/
-│  ├─ SKILL.md       # 工作流与边界
-│  └─ references/rewrite-patterns.md  # 中英对照改写范式
-├─ locale/           # 插件详情页文案
+│  └─ lexicons.js    # 中英词表与权重
+├─ skills/           # 所有对外发布的 Agent Skills：一个 skill 一个目录
+│  ├─ README.md      # skills 目录说明与一览
+│  └─ de-ai-flavor/  # SKILL.md + references/ + lib/（由 scripts/sync-skill-lib.mjs 同步）
+├─ locale/           # 插件详情页文案（zh.json / en.json）
 ├─ assets/icon.png
-├─ docs/             # DESIGN.md、DETAIL.md、PLAN.md
+├─ docs/             # REPO-PLAN / DESIGN / DETAIL / PLAN / GROWTH
+├─ scripts/          # sync-skill-lib.mjs（同步 skill 的 lib/）、new-skill.mjs（脚手架）
+├─ submission/       # 各社区提交条目
 └─ test/             # 单测 + 中英样本
 ```
 

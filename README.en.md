@@ -5,6 +5,18 @@
 
 [中文 README](./README.md)
 
+## What this repo ships
+
+This repository is the home for the "De-AI Flavor" family of skills and DSH plugins: one self-contained directory per skill (`skills/<name>/`), one package per DSH plugin. Currently published:
+
+| Artifact | Kind | In one line | Install | Status |
+|---|---|---|---|---|
+| **de-ai-flavor** | Agent Skill (`skills/de-ai-flavor/`) | Diagnose → rewrite in the order *structure → rhythm → wording* → rescan; bundles an offline scanner and works in any Agent Skills host | `npx skills add zcxshan/dsh-deai` | Listed on skills.sh; under review on Tencent SkillHub (slug `qu-ai-wei`) |
+| **dsh-deai** | DSH plugin (root package) | Registers the `deai_scan` tool and bundles the `de-ai-flavor` skill, so you can just ask "remove the AI flavor from this text" | `dsh plugin --profile web add https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz` | Release `v0.1.0`; awesome-dsh-plugin listing under review (PR [#27600](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27600)) |
+| **dsh-deai CLI / library** | `lib/cli.js`, `lib/scan.js`, … (shipped with the plugin and skill) | `scan` / `fix` / `rewrite` commands, or `import { scan } from 'dsh-deai/scan'` | see Quick start below | Shipped in `v0.1.0` |
+
+> To add a skill, drop it into `skills/<name>/`; the multi-artifact layout is described in [docs/REPO-PLAN.md](./docs/REPO-PLAN.md) and the checklist lives in [CONTRIBUTING.md](./CONTRIBUTING.md).
+
 ## What it is for
 
 Text that reads "AI-generated" is usually not about a few fancy words. It is about:
@@ -33,7 +45,7 @@ Or from source (pnpm may ask you to approve build scripts on first install):
 dsh plugin --profile web add github:zcxshan/dsh-deai
 ```
 
-> Replace `--profile` with your profile (`web` / `desktop`). The npm package is not published yet; once it is, `dsh plugin --profile web add dsh-deai` will work too.
+> Replace `--profile` with your profile (`web` / `desktop`). This project is not published on npm; `releases/latest/download/dsh-deai.tgz` always points at the latest version. Once listed in awesome-dsh-plugin, `dsh-deai` can also be found in the DSH plugin market.
 
 **Option 2: the skill only** (Claude Code, Codex, Cursor, OpenClaw, or any Agent Skills–compatible tool):
 
@@ -41,7 +53,7 @@ dsh plugin --profile web add github:zcxshan/dsh-deai
 npx skills add zcxshan/dsh-deai
 ```
 
-You can also copy the whole `skills/de-ai-flavor/` folder into your skills directory. The skill bundles a zero-dependency scanner (`lib/cli.js`), so hosts without the `deai_scan` tool can still diagnose → rewrite → rescan.
+This installs every skill under `skills/`; add `--list` to see what is available first, or `--skill de-ai-flavor` to install just one. You can also copy the whole `skills/de-ai-flavor/` folder into your skills directory. The skill bundles a zero-dependency scanner (`lib/cli.js`), so hosts without the `deai_scan` tool can still diagnose → rewrite → rescan.
 
 After installing, just ask in any conversation: "remove the AI flavor from this text" / "make this sound less templated". The `de-ai-flavor` skill fires, the model calls `deai_scan`, rewrites, rescans, and reports before/after.
 
@@ -116,8 +128,33 @@ No "100% pass any detector" promises. That honesty is a feature.
 ## Development
 
 ```bash
-npm test              # 49 tests: scanner, lexicons, structure, prompts, plugin registration, CLI
+npm test              # 53 tests: scanner, lexicons, structure, prompts, plugin registration, CLI, skill self-containment
 npm run pack:check    # inspect package contents
+node scripts/new-skill.mjs <name>   # scaffold a new skill at skills/<name>/SKILL.md
+```
+
+Layout:
+
+```text
+dsh-deai/
+├─ package.json      # root package = the dsh-deai plugin (cordis.patch.yml, dsh.bundle)
+├─ cordis.patch.yml
+├─ lib/              # plugin entry + shared core (single source of truth)
+│  ├─ index.js       # DSH plugin entry: registers the de-ai-flavor skill and the deai_scan tool
+│  ├─ cli.js         # command line: scan / fix / rewrite
+│  ├─ scan.js        # scanner: masking, language detection, structure checks, scoring
+│  ├─ rewrite.js     # analysis, conservative fixes, rewrite prompts, comparison
+│  ├─ render.js      # report rendering (zh / en Markdown)
+│  └─ lexicons.js    # Chinese / English lexicons and weights
+├─ skills/           # all published Agent Skills: one directory per skill
+│  ├─ README.md      # skills directory guide and index
+│  └─ de-ai-flavor/  # SKILL.md + references/ + lib/ (synced by scripts/sync-skill-lib.mjs)
+├─ locale/           # plugin detail page copy (zh.json / en.json)
+├─ assets/icon.png
+├─ docs/             # REPO-PLAN / DESIGN / DETAIL / PLAN / GROWTH
+├─ scripts/          # sync-skill-lib.mjs (syncs the skill's lib/), new-skill.mjs (scaffold)
+├─ submission/       # community catalog entries
+└─ test/             # unit tests + Chinese / English samples
 ```
 
 ## Contributing
