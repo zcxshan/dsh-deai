@@ -1,6 +1,8 @@
 # 发布手册（PUBLISHING）
 
 > 状态（2026-12-28）：代码、测试（53/53）、本地安装验证已就绪；**npm 账号注册受阻，本手册以“无需 npm”的渠道为主**。增长与文案打法见 [docs/GROWTH.md](./GROWTH.md)。
+>
+> 已执行：GitHub Release `v0.1.0`（资产 `dsh-deai.tgz` / `dsh-deai-0.1.0.tgz` 可下载）· DSH 社区 PR [#27600](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27600)（PR check 通过；Submission gate 只剩「仓库满 1 天」，约 2026-12-29 19:45 +08 自动重跑放行）· skills.sh 页 https://www.skills.sh/zcxshan/dsh-deai 已上线 · skillstore.io 已提交（pending，id `fdb27a5b-34c0-4b15-9e61-57df5a901738`）· ClawHub 设备码登录等待用户在 Edge 授权后发布。
 
 ## 0. 发布前检查（可复跑）
 

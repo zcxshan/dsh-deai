@@ -20,15 +20,15 @@
 ## 2. 已就绪 / 待办清单
 
 - [x] 仓库公开：https://github.com/zcxshan/dsh-deai （MIT，README 中英双语，icon，49→53 个单测）
-- [x] topics：`dsh-plugin` 等（还需补 `agent-skills`、`claude-skills`、`skill-md`）
+- [x] topics：`ai` `dsh` `dsh-plugin` `dsh-skill` `writing` `agent-skills` `claude-skills` `skill-md` `ai-writing` `humanize-text` `deepseek-harness` `prompt-engineering`
 - [x] skill 目录自包含：`skills/de-ai-flavor/` 自带 `lib/cli.js`，脱离 DSH 也能扫描
 - [x] 提交条目草稿：`submission/awesome-dsh-plugin-entry.yml`（category 已修正为合法值 `skill`，带 `icon` 与 `tarball`）
 - [x] 发布工作流：`.github/workflows/release.yml`（推 `v*` tag 自动跑测试、打包、建 Release、传 `dsh-deai-0.1.0.tgz` + `dsh-deai.tgz`）
-- [ ] 推 tag `v0.1.0` → 确认 Release 资产可下载
-- [ ] 提交 awesome-dsh-plugin PR（仓库满 1 天后 CI 自动放行；提前提也会被自动重跑）
-- [ ] 播种 skills.sh：`npx skills add zcxshan/dsh-deai`（见下）
-- [ ] ClawHub 发布：`clawhub skill publish skills/de-ai-flavor`（需设备码登录）
-- [ ] 免登录目录：skillstore.io / skillsmd.dev / skillbay.sh
+- [x] 推 tag `v0.1.0` → Release 资产 `dsh-deai.tgz`、`dsh-deai-0.1.0.tgz` 可下载（HTTP 200，~72 KB）
+- [x] 提交 awesome-dsh-plugin PR：[#27600](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27600)。PR check 通过；Submission gate 结论 `failure` 但摘要写明**只有仓库年龄一项**（0.0 days old，约 23 小时后自动重跑放行，无需重提/推送）
+- [x] 播种 skills.sh：`npx skills add zcxshan/dsh-deai -y --agent claude-code` 成功（1 skill `de-ai-flavor`），目录页已上线 https://www.skills.sh/zcxshan/dsh-deai
+- [ ] ClawHub 发布：设备登录已发起（`clawhub login --device`），**等待用户在 Edge 打开 https://clawhub.ai/cli/device 输入设备码并用 GitHub 授权**；授权后 `npx -y clawhub skill publish skills/de-ai-flavor ...`（见 3.3）
+- [x] 免登录目录：skillstore.io 已提交（`success:true`，status pending，submission_id `fdb27a5b-34c0-4b15-9e61-57df5a901738`，约 5–10 分钟出结果）；skillsmd.dev 连接失败（HTTP 000，跳过）；skillbay.sh 需邮箱未提交
 - [ ] 内容平台首发 3 条（小红书 + 知乎 + V2EX 或 即刻）
 
 ## 3. 各渠道操作
