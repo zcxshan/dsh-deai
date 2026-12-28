@@ -38,7 +38,7 @@
 2. 在默认分支新增**一个**文件 `data/plugins/zcxshan__dsh-deai.yml`，内容 = 本仓库 `submission/awesome-dsh-plugin-entry.yml`（去掉注释行）。
 3. 提 PR，标题 `Add zcxshan/dsh-deai (de-ai-flavor skill + zero-LLM scanner)`，正文说明：无 npm 包，tarball 指向 Release 的 `dsh-deai.tgz`。
 4. CI 检查项：文件名 slug、GitHub url、合法 category（`skill`）、`dsh.bundle.patch`、`dsh-plugin` topic、仓库满 1 天、真实代码、描述准确。**不要求 npm**。
-5. 合入后自动进入 awesome-dsh-plugin.com、dsh-market、Discover 索引；以后发新版只要推 tag 重新打包上传，条目不用改（`latest/download/dsh-deai.tgz` 是版本无关链接）。
+5. 合入后自动进入 awesome-dsh-plugin.com、dsh-market、Discover 索引；发新版时推新 tag 重新打包上传，再提一个小 PR 把条目里的 `tarball` 改成新 tag 的版本化附件（目录从钉住的 tag 读取版本号；`latest/download/` 链接无法探测版本）。README 里的安装命令用版本无关的 `latest/download/dsh-deai.tgz`，永远指向最新版。
 
 ### 3.2 skills.sh（通用 skill 社区）
 - 收录条件：公开仓库 + `skills/<name>/SKILL.md`（已有）+ topics `agent-skills` / `claude-skills` / `skill-md`。

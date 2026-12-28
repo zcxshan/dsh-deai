@@ -1,14 +1,8 @@
-# 提交到 awesome-dsh-plugin 的条目草稿
-# 用法：Fork https://github.com/awesome-dsh-plugin/awesome-dsh-plugin 后，在默认分支新增
-#   data/plugins/zcxshan__dsh-deai.yml（文件名 = owner__repo.yml），提交 PR。
-# 一个 PR 只提交自己的条目；不要手改 README（由脚本生成）。
-# 前置条件：GitHub Release v0.1.0 已发布且带 dsh-deai.tgz 资产；仓库已加 dsh-plugin topic；仓库年龄 >= 1 天（CI 自动 gate，过期结论会自动重跑）。
 url: https://github.com/zcxshan/dsh-deai
 name: zcxshan/dsh-deai
 category: skill
 icon: https://raw.githubusercontent.com/zcxshan/dsh-deai/main/assets/icon.png
-# 指向 Release 的版本无关资产名 dsh-deai.tgz：以后发新版不用改条目，商店里的版本号/清单从该 Release 的 package.json 读取
-tarball: https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz
+tarball: https://github.com/zcxshan/dsh-deai/releases/download/v0.1.0/dsh-deai-0.1.0.tgz
 description:
   en: 'De-AI-flavor skill plus a zero-LLM bilingual scanner. Rewrites structure first, rhythm second, wording last, then rescans to verify meaning is intact. Not a synonym swapper, no promise of beating detectors.'
   zh: '去 AI 味 skill 加零模型调用的中英双语扫描器：按结构→句长→用词重写，复扫验证原意未丢。不是换词器，也不承诺骗过检测器。'

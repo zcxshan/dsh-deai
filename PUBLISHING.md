@@ -42,11 +42,12 @@ dsh plugin --profile web add github:zcxshan/dsh-deai
 ## 2. 提交到 DSH 社区目录（awesome-dsh-plugin）
 
 - 目录仓库：https://github.com/awesome-dsh-plugin/awesome-dsh-plugin
-- Fork → 默认分支新增 `data/plugins/zcxshan__dsh-deai.yml`（内容 = `submission/awesome-dsh-plugin-entry.yml` 去掉注释）→ 提 PR。
+- Fork → 默认分支新增 `data/plugins/zcxshan__dsh-deai.yml`（内容 = `submission/awesome-dsh-plugin-entry.yml`，该文件已无注释，可原样复制；目录条目里**不能有注释**）→ 提 PR。
 - 一个 PR 只提交自己的条目；不要手改 README。
-- 条目关键字段：`category: skill`（合法值只有 agi/ui/usage/theme/model/identity/session/memory/tools/wsl/browser/vision/voice/docs/skill/workflow/git/notify/dev/security/remote/market/fun）、`tarball: https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz`、`icon`。
+- 条目关键字段：`category: skill`（合法值只有 agi/ui/usage/theme/model/identity/session/memory/tools/wsl/browser/vision/voice/docs/skill/workflow/git/notify/dev/security/remote/market/fun）、`tarball`（**钉住 tag** 的 `releases/download/v0.1.0/dsh-deai-0.1.0.tgz`：目录对「固定 Release 附件」的条目会从该 tag 的 package.json 读版本号与宿主声明；若写 `latest/download/` 则版本号/清单无法探测，显示为未知）、`icon`。
+- 发新版时：推新 tag（工作流会同时上传 `dsh-deai-<ver>.tgz` 与版本无关的 `dsh-deai.tgz`）→ 再提一个小 PR 把 `tarball` 改成新 tag 的版本化附件。README 里的安装命令用 `latest/download/dsh-deai.tgz`，永远指向最新版。
 - **不要求 npm 包**；无 npm 时商店照常收录和安装，只少一个 npm 下载数字。仓库需创建满 1 天（CI 自动 gate，过期结论会自动重跑，不必空提交）、带 `dsh-plugin` topic。
-- 合入后自动同步到 awesome-dsh-plugin.com、dsh-market、Discover；以后发新版只需推新 tag（资产名保持 `dsh-deai.tgz`）。
+- 合入后自动同步到 awesome-dsh-plugin.com、dsh-market、Discover。
 
 ## 3. 发布到通用 Skill 社区
 
