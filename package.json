@@ -33,7 +33,9 @@
     "CONTRIBUTING.md"
   ],
   "scripts": {
+    "pretest": "node scripts/sync-skill-lib.mjs",
     "test": "node --test test/*.test.mjs",
+    "sync:skill": "node scripts/sync-skill-lib.mjs",
     "scan": "node lib/cli.js scan",
     "pack:check": "npm pack --dry-run"
   },

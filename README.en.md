@@ -21,11 +21,27 @@ So this plugin does **not** ship a one-click synonym replacer. It does two thing
 
 ## Install
 
-Search for `dsh-deai` in the DSH plugin market / plugin manager, or:
+**Option 1: as a DSH plugin (recommended)** — install the prebuilt tarball attached to the GitHub Release. No npm account, no local build approval:
 
 ```bash
-dsh plugin --profile web add dsh-deai
+dsh plugin --profile web add https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz
 ```
+
+Or from source (pnpm may ask you to approve build scripts on first install):
+
+```bash
+dsh plugin --profile web add github:zcxshan/dsh-deai
+```
+
+> Replace `--profile` with your profile (`web` / `desktop`). The npm package is not published yet; once it is, `dsh plugin --profile web add dsh-deai` will work too.
+
+**Option 2: the skill only** (Claude Code, Codex, Cursor, OpenClaw, or any Agent Skills–compatible tool):
+
+```bash
+npx skills add zcxshan/dsh-deai
+```
+
+You can also copy the whole `skills/de-ai-flavor/` folder into your skills directory. The skill bundles a zero-dependency scanner (`lib/cli.js`), so hosts without the `deai_scan` tool can still diagnose → rewrite → rescan.
 
 After installing, just ask in any conversation: "remove the AI flavor from this text" / "make this sound less templated". The `de-ai-flavor` skill fires, the model calls `deai_scan`, rewrites, rescans, and reports before/after.
 

@@ -1,0 +1,35 @@
+name: Release
+
+# 推送 v* tag 时：跑测试 → npm pack → 自动创建 GitHub Release 并附带两个资产：
+#   - dsh-deai-<version>.tgz （版本化资产，可钉住 tag 引用）
+#   - dsh-deai.tgz           （版本无关资产，供 releases/latest/download/dsh-deai.tgz 永久链接使用）
+# 这两个资产的下载会计入 dsh-market / awesome-dsh-plugin 的 githubReleaseDownloads。
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Pack tarballs
+        run: |
+          mkdir -p dist
+          npm pack --pack-destination dist
+          cp dist/dsh-deai-*.tgz dist/dsh-deai.tgz
+          ls -la dist
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.tgz \
+            --title "dsh-deai ${GITHUB_REF_NAME#v}" \
+            --generate-notes

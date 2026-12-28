@@ -21,11 +21,27 @@
 
 ## 安装
 
-在 DSH 的插件市场 / 插件管理里搜索 `dsh-deai` 安装，或：
+**方式一：作为 DSH 插件安装（推荐）** —— 直接装 GitHub Release 的预构建包，不需要 npm，也不需要本地构建授权：
 
 ```bash
-dsh plugin --profile web add dsh-deai
+dsh plugin --profile web add https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz
 ```
+
+也可以从源码安装（首次 pnpm 可能要求你允许构建脚本）：
+
+```bash
+dsh plugin --profile web add github:zcxshan/dsh-deai
+```
+
+> 把 `--profile` 换成你正在用的 profile（如 `web` / `desktop`）。npm 包尚未发布；发布后可用 `dsh plugin --profile web add dsh-deai`。在 DSH 插件市场 / 插件管理里搜索 `dsh-deai` 也可安装（收录后）。
+
+**方式二：只装 skill**（Claude Code / Codex / Cursor / OpenClaw 等任意支持 Agent Skills 的工具）：
+
+```bash
+npx skills add zcxshan/dsh-deai
+```
+
+也可以手动把 `skills/de-ai-flavor/` 整个目录复制到你的 skills 目录。skill 自带零依赖的扫描器（`lib/cli.js`），没有 `deai_scan` 工具的宿主也能「先体检、再改写、再复扫」。
 
 本地开发目录可直接让插件管理器从路径安装（见下方「开发」）。
 

@@ -1,75 +1,93 @@
 # 发布手册（PUBLISHING）
 
-> 当前状态：代码、测试、本地安装验证、发布物已就绪；**npm 与 GitHub 均未登录**（`npm whoami` → ENEEDAUTH，无 gh CLI、无 token），所以真正对外发布这一步需要你登录后执行。下面每一步都给出验收点。
+> 状态（2026-12-28）：代码、测试（53/53）、本地安装验证已就绪；**npm 账号注册受阻，本手册以“无需 npm”的渠道为主**。增长与文案打法见 [docs/GROWTH.md](./GROWTH.md)。
 
-## 0. 发布前检查（已完成，可复跑）
+## 0. 发布前检查（可复跑）
 
 ```bash
 cd E:\WorkPlace\DSHWork\dsh-deai
-npm test                 # 49/49 通过
-npm pack --dry-run       # 21 files, ~61 kB
-node lib/cli.js scan test/fixtures/ai-zh.txt
+npm test                 # 53/53 通过（pretest 自动同步 skills/de-ai-flavor/lib）
+npm pack --dry-run       # 28 files, ~67 kB
+node skills/de-ai-flavor/lib/cli.js scan test/fixtures/ai-zh.txt --json
 ```
 
-## 1. 创建 GitHub 公开仓库并推送
+## 1. GitHub Release（所有渠道的地基）
 
-先登录 GitHub（任选其一）：
-
-- 安装 [GitHub CLI](https://cli.github.com/) 后 `gh auth login`；
-- 或使用 Personal Access Token（classic，勾选 `repo`、`workflow` 权限）：
-  `git remote add origin https://<user>:<token>@github.com/zcxshan/dsh-deai.git`（注意不要把 token 写进提交历史或分享给他人）。
-
-然后：
+`main` 推送后，打 tag 触发 `.github/workflows/release.yml`：
 
 ```bash
-git branch -M main
-# 先在 package.json 补上 "repository": "https://github.com/zcxshan/dsh-deai"，
-# 并同步修改 submission/awesome-dsh-plugin-entry.yml 里的 url 与文件名（zcxshan__dsh-deai.yml）
-git add -A && git commit -m "chore: set repository url"
-git remote add origin https://github.com/zcxshan/dsh-deai.git
-git push -u origin main
+git tag v0.1.0
+git push origin v0.1.0
 ```
 
-仓库设置里给 repo 加上 topic：`dsh-plugin`、`deepseek-harness`、`de-ai-flavor`、`writing`。
+工作流会：跑测试 → `npm pack` → `gh release create`，上传两个资产：
+- `dsh-deai-0.1.0.tgz`（版本化）
+- `dsh-deai.tgz`（版本无关，永久链接用）
 
-验收点：浏览器打开 `https://github.com/zcxshan/dsh-deai` 能看到 README、LICENSE、icon；`package.json` 的 `dsh.bundle.patch` 可访问。
+验收：
 
-## 2. 发布到 npm（推荐方式，用户装插件走 npm）
+```powershell
+Invoke-RestMethod https://api.github.com/repos/zcxshan/dsh-deai/releases/latest | Select-Object tag_name, @{n='assets';e={$_.assets.name -join ', '}}
+(Invoke-WebRequest https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz -Method Head).StatusCode   # 302/200
+```
+
+用户安装（README 已写）：
 
 ```bash
-npm login                 # 交互式，需要浏览器/OTP；或设置 NPM_TOKEN（automation 类型）
-npm whoami                # 应输出你的 npm 用户名
-npm publish --access public
+dsh plugin --profile web add https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz
+# 或源码（pnpm 可能要求允许构建脚本）
+dsh plugin --profile web add github:zcxshan/dsh-deai
 ```
 
-验收点：
-
-```bash
-npm view dsh-deai version dist.tarball repository.url
-dsh plugin --profile web add dsh-deai
-```
-
-注意：`dsh-deai` 这个包名可能已被占用；若被占用，把 `package.json` 的 `name` 改成可用名（如 `dsh-deai-flavor`），并同步修改 README、locale、提交条目里的包名与安装命令。
-
-## 3. 提交到社区目录（awesome-dsh-plugin）
+## 2. 提交到 DSH 社区目录（awesome-dsh-plugin）
 
 - 目录仓库：https://github.com/awesome-dsh-plugin/awesome-dsh-plugin
-- 方式：Fork → 在默认分支上新增**一个**文件 `data/plugins/zcxshan__dsh-deai.yml` → 提交 PR。
-- 不要手改 README（由脚本生成）；一个 PR 最多 3 条；只提交自己的条目。
-- 条目内容见 `submission/awesome-dsh-plugin-entry.yml`（把 `zcxshan` 换成你的 GitHub 用户名，description 为 en/zh 双语）。
-- 合入后，站点与 `dsh-plugin-catalog` 的 `index.json` 会在构建时自动读取；dsh-market 的市场页与 DSH 的「发现」也读取该目录。后续发版只需 npm publish，无需重复提 PR。
+- Fork → 默认分支新增 `data/plugins/zcxshan__dsh-deai.yml`（内容 = `submission/awesome-dsh-plugin-entry.yml` 去掉注释）→ 提 PR。
+- 一个 PR 只提交自己的条目；不要手改 README。
+- 条目关键字段：`category: skill`（合法值只有 agi/ui/usage/theme/model/identity/session/memory/tools/wsl/browser/vision/voice/docs/skill/workflow/git/notify/dev/security/remote/market/fun）、`tarball: https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz`、`icon`。
+- **不要求 npm 包**；无 npm 时商店照常收录和安装，只少一个 npm 下载数字。仓库需创建满 1 天（CI 自动 gate，过期结论会自动重跑，不必空提交）、带 `dsh-plugin` topic。
+- 合入后自动同步到 awesome-dsh-plugin.com、dsh-market、Discover；以后发新版只需推新 tag（资产名保持 `dsh-deai.tgz`）。
 
-PR 标题建议：`Add zcx/dsh-deai (去 AI 味插件：de-ai-flavor skill + 本地扫描器)`。
+## 3. 发布到通用 Skill 社区
 
-验收点：CI 检查（dsh.bundle、仓库年龄 ≥1 天、awesome-lint、站点构建）通过并合入；目录页面能搜到 dsh-deai。
+### 3.1 skills.sh
+- 无提交表单；公开仓库含 `skills/<name>/SKILL.md`（已有）+ topics（`agent-skills`、`claude-skills`、`skill-md`）。
+- 播种一次安装，触发收录与排行：
+  ```bash
+  npx skills add zcxshan/dsh-deai
+  ```
+
+### 3.2 ClawHub
+```bash
+npx -y clawhub login --device        # 浏览器打开打印出的 URL 完成授权
+npx -y clawhub skill publish skills/de-ai-flavor --slug de-ai-flavor --version 0.1.0 \
+  --source-repo https://github.com/zcxshan/dsh-deai --source-commit <main sha>
+```
+ClawHub Skill 采用 MIT-0，不支持单 Skill 付费。
+
+### 3.3 免登录目录
+```powershell
+Invoke-RestMethod -Method Post -Uri 'https://skillstore.io/api/submit' -ContentType 'application/json' -Body '{"github_url":"https://github.com/zcxshan/dsh-deai","notify_via_github":false}'
+Invoke-RestMethod -Method Post -Uri 'https://skillsmd.dev/api/submit' -ContentType 'application/json' -Body '{"repo":"zcxshan/dsh-deai"}'
+```
+接口与可达性会变；失败即跳过。skillbay.sh 需要联系人邮箱，由作者本人提交。
+
+### 3.4 需登录/平台托管（按需再做）
+扣子 Coze 技能商店（申请制、需资质）、讯飞 Astron SkillHub（skill.xfyun.cn/publish）、腾讯 SkillHub（skillhub.cn）、智谱 AgentMore、LobeHub Skills、WorkBuddy 开放平台；GitHub PR 型：VoltAgent/awesome-agent-skills（外部可开 PR）。
 
 ## 4. 发布后自检
 
 ```bash
-dsh plugin --profile web add dsh-deai
-# 新开一个会话，问：「帮我把这段话去 AI 味：在当今这个时代，人工智能……」
-# 期望：de-ai-flavor 技能触发 → 调用 deai_scan → 改写 → 复扫对照
+dsh plugin --profile web add https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz
+# 新开会话：「帮我把这段话去 AI 味：在当今这个时代，人工智能……」
+# 期望：de-ai-flavor 技能触发 → deai_scan → 改写 → 复扫对照
+npx skills add zcxshan/dsh-deai     # 在非 DSH 宿主验证独立 skill 自带的 lib/cli.js
 ```
+
+## 5. npm（可选，等账号可用后再做）
+
+- `npm login` → `npm whoami` → `npm publish --registry https://registry.npmjs.org --access public`
+- 发布后 `npm view dsh-deai version dist.tarball repository.url`，再把 README 的 npm 安装命令改为可用状态。发布前不要宣传 npm 渠道。
 
 ## 发布文案（可直接用作 GitHub Release / 社区帖）
 
@@ -79,6 +97,7 @@ dsh plugin --profile web add dsh-deai
 
 - 不是同义词替换器：内置 `de-ai-flavor` skill 教模型按「结构 → 句长 → 用词」重写，改完复扫对照；
 - `deai_scan` 零模型调用、纯本地：中英双语、八类模板化信号、四种文体档位（general/academic/business/fiction）、句长/段长节奏指标；
+- skill 目录自包含：自带零依赖扫描器（`lib/cli.js`），Claude Code / Codex / Cursor / OpenClaw 也能 `npx skills add zcxshan/dsh-deai`；
 - 明确不承诺骗过检测器：分数是模板化信号密度，不是 AI 生成概率；
 - 可独立当 CLI 用：`scan` / `fix` / `rewrite`，也可作为库导入；
-- 49 个单测，零运行时依赖，MIT。
+- 53 个单测，零运行时依赖，MIT。
