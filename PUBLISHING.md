@@ -17,22 +17,22 @@ node lib/cli.js scan test/fixtures/ai-zh.txt
 
 - 安装 [GitHub CLI](https://cli.github.com/) 后 `gh auth login`；
 - 或使用 Personal Access Token（classic，勾选 `repo`、`workflow` 权限）：
-  `git remote add origin https://<user>:<token>@github.com/<owner>/dsh-deai.git`（注意不要把 token 写进提交历史或分享给他人）。
+  `git remote add origin https://<user>:<token>@github.com/zcxshan/dsh-deai.git`（注意不要把 token 写进提交历史或分享给他人）。
 
 然后：
 
 ```bash
 git branch -M main
-# 先在 package.json 补上 "repository": "https://github.com/<owner>/dsh-deai"，
-# 并同步修改 submission/awesome-dsh-plugin-entry.yml 里的 url 与文件名（<owner>__dsh-deai.yml）
+# 先在 package.json 补上 "repository": "https://github.com/zcxshan/dsh-deai"，
+# 并同步修改 submission/awesome-dsh-plugin-entry.yml 里的 url 与文件名（zcxshan__dsh-deai.yml）
 git add -A && git commit -m "chore: set repository url"
-git remote add origin https://github.com/<owner>/dsh-deai.git
+git remote add origin https://github.com/zcxshan/dsh-deai.git
 git push -u origin main
 ```
 
 仓库设置里给 repo 加上 topic：`dsh-plugin`、`deepseek-harness`、`de-ai-flavor`、`writing`。
 
-验收点：浏览器打开 `https://github.com/<owner>/dsh-deai` 能看到 README、LICENSE、icon；`package.json` 的 `dsh.bundle.patch` 可访问。
+验收点：浏览器打开 `https://github.com/zcxshan/dsh-deai` 能看到 README、LICENSE、icon；`package.json` 的 `dsh.bundle.patch` 可访问。
 
 ## 2. 发布到 npm（推荐方式，用户装插件走 npm）
 
@@ -54,9 +54,9 @@ dsh plugin --profile web add dsh-deai
 ## 3. 提交到社区目录（awesome-dsh-plugin）
 
 - 目录仓库：https://github.com/awesome-dsh-plugin/awesome-dsh-plugin
-- 方式：Fork → 在默认分支上新增**一个**文件 `data/plugins/<owner>__dsh-deai.yml` → 提交 PR。
+- 方式：Fork → 在默认分支上新增**一个**文件 `data/plugins/zcxshan__dsh-deai.yml` → 提交 PR。
 - 不要手改 README（由脚本生成）；一个 PR 最多 3 条；只提交自己的条目。
-- 条目内容见 `submission/awesome-dsh-plugin-entry.yml`（把 `<owner>` 换成你的 GitHub 用户名，description 为 en/zh 双语）。
+- 条目内容见 `submission/awesome-dsh-plugin-entry.yml`（把 `zcxshan` 换成你的 GitHub 用户名，description 为 en/zh 双语）。
 - 合入后，站点与 `dsh-plugin-catalog` 的 `index.json` 会在构建时自动读取；dsh-market 的市场页与 DSH 的「发现」也读取该目录。后续发版只需 npm publish，无需重复提 PR。
 
 PR 标题建议：`Add zcx/dsh-deai (去 AI 味插件：de-ai-flavor skill + 本地扫描器)`。

@@ -1,8 +1,8 @@
 # 提交到 awesome-dsh-plugin 的条目草稿
-# 用法：复制为 data/plugins/<owner>__dsh-deai.yml 提交 PR（PR 最多 3 条，只提交自己的条目）。
-# 提交前把 <owner> 换成真实 GitHub 用户名，并确保仓库与 npm 包已公开、仓库年龄 >= 1 天。
-url: https://github.com/<owner>/dsh-deai
-name: <owner>/dsh-deai
+# 用法：复制为 data/plugins/zcxshan__dsh-deai.yml 提交 PR（PR 最多 3 条，只提交自己的条目）。
+# 提交前确保仓库与 npm 包已公开、仓库年龄 >= 1 天。
+url: https://github.com/zcxshan/dsh-deai
+name: zcxshan/dsh-deai
 category: writing
 description:
   en: 'De-AI-flavor plugin: a diagnose-then-rewrite skill plus a zero-LLM bilingual scanner. Rewrites structure first, rhythm second, wording last, then rescans to verify meaning is intact. Not a synonym swapper and no promise of beating detectors.'
