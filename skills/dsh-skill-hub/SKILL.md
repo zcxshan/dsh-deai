@@ -5,7 +5,7 @@ description: DeepSeek Harness（DSH）技能与插件总入口。用户问「我
 
 # DSH 技能与插件总入口（dsh-skill-hub）
 
-这是 2026-12-31 盘点后的能力地图：**24 个已安装插件 + 3 个技能来源（内置 / `.agents/skills` 38 个 / 插件自带）+ 1 个本地技能（`~/.dsh/skills`）**。本 skill 不重复实现它们，只负责**先路由、再调用**，并把踩过的坑写在前面。
+这是 2026-12-31 盘点后的能力地图：**24 个已安装插件 + 3 个技能来源（内置 / `.agents/skills` 39 个（含本技能）/ 插件自带）+ 1 个本地技能（`~/.dsh/skills`）**。本 skill 不重复实现它们，只负责**先路由、再调用**，并把踩过的坑写在前面。
 
 > 详细资料在 `references/`（都在本目录内，可单独拷贝）：
 > - `references/plugins.md` —— 24 个插件逐个说明：是什么、什么时候用、怎么用、边界。
@@ -26,7 +26,7 @@ description: DeepSeek Harness（DSH）技能与插件总入口。用户问「我
 | 来源 | 数量 | 位置 | 说明 |
 |---|---|---|---|
 | DSH 内置技能 | 8 | 平台自带 | **computer-use**、**office**、**dsh-doc**、**dsh-market-install-card**、**dsh-upgrade-plugin**、**diagnose-windows-sandbox-acl**、**official-plugins**、**personalized-pages** |
-| 个人技能（通用） | 32 | `~/.agents/skills/` | firecrawl、gstack-careful 已清理（见 `references/cleanup-report.md`） |
+| 个人技能（通用） | 33 | `~/.agents/skills/` | 含本技能 `dsh-skill-hub`；firecrawl、gstack-careful 已清理（见 `references/cleanup-report.md`） |
 | 个人技能（仅手动） | 6 | 同上 | `disable-model-invocation: true`，只能手动 `/name` 触发：handoff / setup-matt-pocock-skills / teach / to-spec / to-tickets / wait-what |
 | 本地技能 | 1 | `~/.dsh/skills/` | **impeccable**（前端界面设计） |
 | 插件自带技能 | 22 可见 + 若干内部 | `~/.dsh/profiles/desktop/node_modules/` | superpowers 15 个、ppt-master 3 个、archlens、blender-modeling、de-ai-flavor、dsh-ppt、modlens、ui-design、video-storyboard、install-dsh-paper-workbench、director-workshop 及 dsh-memory 内部技能 |

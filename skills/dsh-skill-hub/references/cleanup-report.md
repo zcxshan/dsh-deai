@@ -61,7 +61,7 @@
 
 ## 验证（清理后）
 
-- `C:\Users\dell\.agents\skills\` 下目录数：**38**（32 个模型可见 + 6 个仅手动；技能目录清单与本文件、`skills/` 文档一致）。
+- `C:\Users\dell\.agents\skills\` 下目录数：清理后 **38**（32 个模型可见 + 6 个仅手动）；随后新增 `dsh-skill-hub`（本技能，从本仓库 `skills/dsh-skill-hub/` 复制安装），现为 **39**（33 个模型可见 + 6 个仅手动）。
 - 三个插件目录已不在 `C:\Users\dell\.dsh\profiles\desktop\node_modules\`（`dsh-remotion`、`dsh-cuigengji-plugin`、`dsh-novel-forge` 经检查已消失）。
 - 插件总数：**24**（23 启用 + infinite-canvas 禁用）。
 - 技能目录（模型可见）刷新后无 firecrawl/gstack-careful；其余条目与清理前一致。
