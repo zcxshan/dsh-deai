@@ -1,0 +1,706 @@
+{
+  "schema": 1,
+  "updated": "2026-12-31",
+  "title": "dsh-skill-hub 自动路由表",
+  "legend": {
+    "strong": "高区分度触发词（命中每个 +4 分）",
+    "keywords": "辅助触发词（命中每个 +1 分）",
+    "load": "按顺序用 skill 工具加载的技能名；空数组表示无需加载技能，直接调用 tools",
+    "tools": "可直接调用或加载技能后开放的关键工具名",
+    "alternatives": "条件备选：when 中任意词命中时改用/追加 load",
+    "examples": "回归示例：route.mjs 的 top match 必须等于本规则 id",
+    "priority": "分数相同时的排序权重，越大越优先"
+  },
+  "rules": [
+    {
+      "id": "ppt",
+      "title": "PPT / 演示文稿 / 幻灯片",
+      "priority": 10,
+      "strong": ["ppt", "pptx", "幻灯片", "演示文稿", "做幻灯片", "演示稿", "slide deck", "slides", "presentation"],
+      "keywords": ["周报", "路演", "汇报", "演示", "模板", "母版", "品牌", "旁白", "beamer", "deck", "slide", "展示", "课件", "演讲稿"],
+      "load": ["dsh-ppt"],
+      "tools": ["ppt_create", "ppt_check", "ppt_render", "ppt_edit"],
+      "alternatives": [
+        {"when": ["模板", "母版", "品牌", "brand", "旁白", "narration", "beamer", "原生模板", "template"], "load": ["ppt-master-env", "ppt-master"], "note": "要品牌/母版体系、原生模板填写或旁白视频时改用 ppt-master（必须先加载 ppt-master-env）"}
+      ],
+      "note": "默认 dsh-ppt：快、可编辑 PPTX + 离线放映网页；重模板体系/旁白视频走 ppt-master。",
+      "examples": ["帮我做一份产品周报的 PPT", "把这些资料做成幻灯片"]
+    },
+    {
+      "id": "slideshow",
+      "title": "现场演示 slideshow（可交互、演讲者模式）",
+      "priority": 20,
+      "strong": ["slideshow", "现场演示", "演讲者模式", "现场讲", "逐级揭示", "分支热点", "hyperframes present", "在线演讲"],
+      "keywords": ["演示", "幻灯片", "讲稿", "演讲", "现场", "slide", "deck"],
+      "load": ["slideshow"],
+      "tools": [],
+      "note": "要现场可交互/带备注的演示用 slideshow；要渲染成视频用 hyperframes；要交付 PPTX 文件用 dsh-ppt。",
+      "examples": ["做一个可以在线演讲的 slideshow，带演讲者模式"]
+    },
+    {
+      "id": "video_create",
+      "title": "做 / 渲染视频（HyperFrames 总入口）",
+      "priority": 10,
+      "strong": ["做视频", "做一条视频", "做条视频", "生成视频", "制作视频", "渲染视频", "宣传片", "片头", "片尾", "短片", "短视频", "动画", "hyperframes", "launch film", "explainer", "make a video", "make video", "video about", "render a video", "motion graphics", "promo video"],
+      "keywords": ["视频", "渲染", "竖屏", "转场", "画面", "配音", "配乐", "字幕", "mv", "推广片", "成片", "时间线", "html 视频", "video", "short video"],
+      "load": ["hyperframes"],
+      "tools": [],
+      "note": "先加载 hyperframes（总入口），再按其指引加载 hyperframes-cli / hyperframes-registry / media-use 等。",
+      "examples": ["帮我做一条 30 秒竖屏宣传视频", "用 hyperframes 渲染这条片子"]
+    },
+    {
+      "id": "video_reverse",
+      "title": "复刻 / 重建已有视频为可编辑 HyperFrames 项目",
+      "priority": 30,
+      "strong": ["复刻这个视频", "照着这个视频", "重建视频", "复刻视频", "照着做一个视频", "视频重建", "重制这个视频", "reverse-any-video", "reverse video", "copy this video"],
+      "keywords": ["复刻", "照着", "重建", "逐帧", "对照", "原片"],
+      "load": ["reverse-any-video"],
+      "tools": [],
+      "alternatives": [
+        {"when": ["remotion", "manim", "after effects", "lottie", "three.js", "p5", "motion canvas", "迁移", "migrate"], "load": ["remotion-to-hyperframes", "hyperframes"], "note": "从别的视频代码/工具迁移到 HyperFrames 用 remotion-to-hyperframes"},
+        {"when": ["风格", "style", "一集", "episode"], "load": ["style-sampling"], "note": "按某种成功风格做新一集用 style-sampling"}
+      ],
+      "note": "复刻一个具体视频用 reverse-any-video；迁移已有代码用 remotion-to-hyperframes；按风格做新一集用 style-sampling。",
+      "examples": ["复刻这个视频，照着做一个一样的 hyperframes 项目"]
+    },
+    {
+      "id": "video_understand",
+      "title": "看懂视频 / 分镜 / 字幕 / 弹幕 / 台词定位",
+      "priority": 20,
+      "strong": ["视频讲了什么", "看懂视频", "视频内容", "分镜", "分析这个视频", "视频分析", "视频总结", "字幕条", "弹幕", "台词", "video_storyboard", "storyboard", "视频里这句话", "讲了啥"],
+      "keywords": ["视频", "字幕", "镜头", "时间点", "第几秒", "b站", "转录", "画面", "剧情"],
+      "load": ["video-storyboard"],
+      "tools": ["video_probe", "video_storyboard", "video_zoom", "video_locate", "video_subtitles", "video_danmaku"],
+      "note": "加载 video-storyboard；先 video_probe 看时长/流，再分段看分镜或用 locate 找台词。",
+      "examples": ["这个视频讲了什么，帮我看懂", "看看这个 B 站视频的弹幕和分镜"]
+    },
+    {
+      "id": "video_edit",
+      "title": "音视频剪辑 / 转码 / 抽帧 / GIF / 烧字幕（FFmpeg）",
+      "priority": 15,
+      "strong": ["ffmpeg", "转码", "抽帧", "抽音频", "提取音频", "烧字幕", "硬字幕", "视频拼接", "拼接视频", "压缩视频", "视频压缩", "转 gif", "gif", "变速", "倒放", "加字幕", "视频剪辑", "剪辑视频", "剪视频"],
+      "keywords": ["视频", "音频", "剪辑", "剪", "封面", "帧", "分辨率", "格式转换", "字幕", "时长", "720p", "1080p", "mp4", "压缩", "video"],
+      "load": [],
+      "tools": ["ffmpeg_health", "ffmpeg_probe", "ffmpeg_cut", "ffmpeg_encode", "ffmpeg_concat", "ffmpeg_adjust", "ffmpeg_extract", "ffmpeg_frames", "ffmpeg_gif", "ffmpeg_subtitle"],
+      "note": "无需加载技能：先 ffmpeg_health / ffmpeg_probe，再选对应 ffmpeg_* 工具。",
+      "examples": ["把这个视频转成 720p 并压缩一下", "给视频加上硬字幕并把两段拼接起来"]
+    },
+    {
+      "id": "media_assets",
+      "title": "视频素材：配乐 / 音效 / 配音 / 图片 / 图标 / 调色",
+      "priority": 25,
+      "strong": ["配乐", "音效", "配音", "背景音乐", "找素材", "生成视频素材", "头像", "抠图", "调色", "tts", "voiceover", "generate video", "avatar", "transcript", "字幕文件"],
+      "keywords": ["素材", "音频", "图片", "图标", "logo", "颜色", "音乐", "转录"],
+      "load": ["media-use"],
+      "tools": [],
+      "note": "给视频找/做素材时加载 media-use（HeyGen 或本地免费工具）。",
+      "examples": ["给这个视频找一段免费配乐并配音"]
+    },
+    {
+      "id": "figma_asset",
+      "title": "Figma 设计/品牌/组件进视频",
+      "priority": 25,
+      "strong": ["figma", "figma.com", "figma 设计稿", "figma 链接"],
+      "keywords": ["设计稿", "品牌", "组件", "logo", "token", "颜色"],
+      "load": ["figma"],
+      "tools": [],
+      "note": "在 HyperFrames 视频里使用 Figma 设计/品牌/组件时加载 figma；单独的设计规范工作见 web_design。",
+      "examples": ["把 figma 设计稿里的 logo 和品牌色用到视频里"]
+    },
+    {
+      "id": "agent_wrapped",
+      "title": "个人 Wrapped / 年度回顾视频",
+      "priority": 30,
+      "strong": ["wrapped", "year in review", "年度回顾", "我的年度", "agent-wrapped", "年度总结视频", "year-in-review"],
+      "keywords": ["回顾", "年度", "统计", "个人"],
+      "load": ["agent-wrapped"],
+      "tools": [],
+      "note": "加载 agent-wrapped：用本地 agent 历史/记忆/笔记做年度回顾视频。",
+      "examples": ["用我这一年的 agent 历史做一个 Wrapped 年度回顾视频"]
+    },
+    {
+      "id": "web_design",
+      "title": "网页 / 前端界面设计、改版、美化、设计规范",
+      "priority": 10,
+      "strong": ["界面", "ui", "ux", "网页设计", "设计网站", "改版", "美化", "设计系统", "design.md", "tokens", "组件设计", "落地页", "landing page", "前端设计", "好看一点", "更高级", "高级感", "做得更好看", "跑版", "排版", "配色", "优化布局", "界面优化"],
+      "keywords": ["网页", "前端", "设计", "样式", "css", "页面", "布局", "动效", "无障碍", "响应式", "landing", "漂亮", "高级"],
+      "load": ["impeccable"],
+      "tools": [],
+      "alternatives": [
+        {"when": ["工作台", "实时预览", "标注", "设备框", "多端", "导出 react", "导出 vue", "扫码"], "load": ["ui-design"], "note": "要右侧设计工作台/实时画布/标注/多端代码导出时改用 ui-design（dsh-design-studio）"}
+      ],
+      "note": "默认 impeccable（文件级设计/审查/改版/设计规范）；要右侧实时画布与多端导出改用 ui-design。",
+      "examples": ["帮我把这个页面设计得好看一点", "做一个 SaaS 落地页的设计规范"]
+    },
+    {
+      "id": "design_studio",
+      "title": "右侧设计工作台（实时预览 / 标注 / 多端导出）",
+      "priority": 30,
+      "strong": ["设计工作台", "design studio", "实时预览", "设备框", "标注", "dsh-design-studio", "设计画布", "ui-design"],
+      "keywords": ["预览", "多端", "画布", "导出", "实时", "设备"],
+      "load": ["ui-design"],
+      "tools": [],
+      "note": "内部技能 ui-design（不在模型可见目录）：在插件 skills 目录读它，配合右侧设计工作台使用。",
+      "examples": ["打开设计工作台，实时预览这个网页"]
+    },
+    {
+      "id": "paper_search",
+      "title": "文献检索（跨平台）",
+      "priority": 10,
+      "strong": ["文献", "论文检索", "搜论文", "找论文", "文献综述", "pubmed", "google scholar", "semantic scholar", "arxiv", "知网", "学术搜索", "paper search", "检索文献", "综述", "找几篇", "找 5 篇", "找五篇", "搜几篇", "找点论文", "找一些论文"],
+      "keywords": ["论文", "检索", "引用", "学术", "参考文献", "影响因子", "研究", "文献库"],
+      "load": [],
+      "tools": ["search_papers", "search_semantic", "search_pubmed", "search_google_scholar", "search_chinese", "search_arxiv", "get_ai4scholar_credits"],
+      "note": "工具直接可用（dsh-ai4scholar）。计费工具先 get_ai4scholar_credits 看余额，优先免费的 search_arxiv / 本地 Zotero；同平台不重复搜；回复末尾报本次积分与余额。",
+      "examples": ["帮我找 5 篇关于 KV cache 压缩的论文", "搜一下最近关于 RAG 的文献"]
+    },
+    {
+      "id": "citation",
+      "title": "自动加引文 / 引文格式导出",
+      "priority": 20,
+      "strong": ["auto_cite", "自动加引文", "自动引注", "加引文", "加引用", "加参考文献", "引文格式", "citation", "bibtex", "gbt7714"],
+      "keywords": ["参考文献", "引用", "引文", "论文", "格式", "导出", "ieee", "apa"],
+      "load": [],
+      "tools": ["auto_cite", "paper_citations", "get_google_scholar_citation"],
+      "note": "auto_cite 给粘贴的学术文本自动加引文（计费约 20–90s）；引文格式导出用 paper_citations；先告诉用户大约耗时。",
+      "examples": ["给我这段段落自动加引文和参考文献", "把这些论文导出为 ieee 引文格式"]
+    },
+    {
+      "id": "paper_read",
+      "title": "论文精读 / 翻译 / 本地论文库 / 笔记 / Obsidian",
+      "priority": 15,
+      "strong": ["精读", "这篇论文", "读论文", "paper_explain", "paper_read", "双语对照", "翻译这篇", "翻译论文", "论文翻译", "translate this paper", "全文翻译", "论文笔记", "obsidian", "paper-workbench", "论文工作台", "扫描件", "pdf 论文", "精讲"],
+      "keywords": ["论文", "pdf", "翻译", "笔记", "文献库", "摘要", "阅读", "标注", "paper", "translate"],
+      "load": [],
+      "tools": ["paper_import", "paper_library", "paper_read", "paper_doc", "paper_translate", "paper_explain", "paper_notes", "paper_search_library", "paper_search_online", "paper_ocr", "paper_obsidian", "paper_citation_graph"],
+      "note": "论文工作台工具族直接可用（本地库/精读/翻译/笔记/Obsidian）；与在线检索的分工见 docs。",
+      "examples": ["帮我精读这篇论文并做笔记", "把这篇英文论文翻译成中文双语对照"]
+    },
+    {
+      "id": "sci_figure",
+      "title": "科研配图 / 机制示意图（sci_draw）",
+      "priority": 20,
+      "strong": ["sci_draw", "科研图", "机制图", "机制示意图", "示意图", "graphical abstract", "toc图", "科学图", "论文配图", "画一张图"],
+      "keywords": ["配图", "示意", "矢量", "svg", "配色", "图", "论文"],
+      "load": [],
+      "tools": ["sci_draw"],
+      "note": "sci_draw 计费约 30–90s，调用前告知用户；把返回的图片 URL 用 Markdown 图片展示。",
+      "examples": ["帮我画一张论文里的机制示意图"]
+    },
+    {
+      "id": "zotero",
+      "title": "Zotero 本地文献库（只读）",
+      "priority": 25,
+      "strong": ["zotero", "我的文献库", "本地文献库", "zotero 面板", "zotero 库"],
+      "keywords": ["文献", "库", "论文", "阅读", "标注", "集合"],
+      "load": [],
+      "tools": ["ai4s_zotero_browse", "ai4s_zotero_search", "ai4s_zotero_get_items", "ai4s_zotero_read"],
+      "note": "免费、只读；保存/修改 Zotero 由用户自己做。",
+      "examples": ["在我的 Zotero 库里搜一下关于 transformer 的论文"]
+    },
+    {
+      "id": "reverse_engineering",
+      "title": "逆向工程（REA）",
+      "priority": 20,
+      "strong": ["逆向", "反编译", "反汇编", "apk", "pe 文件", "elf", "macho", "固件", "firmware", "脱壳", "二进制分析", "逆向工程", "reverse engineering", "exe 分析", "exe", "可执行文件", "electron 应用", "js 混淆", "so 文件", "dll", "源码恢复", "破解"],
+      "keywords": ["二进制", "协议", "抓包", "安装包", "android", "ios", "app", "包", "分析", "程序"],
+      "load": ["reverse-engineer-anything"],
+      "tools": ["mcp__rea__open_binary", "mcp__rea__inspect_artifact", "mcp__rea__analyze_function", "mcp__rea__inspect_web_page"],
+      "note": "加载 reverse-engineer-anything，再用 REA 的 mcp__rea__* 工具；普通源码仓库架构分析不要用 REA。",
+      "examples": ["帮我逆向这个 APK 看看登录逻辑", "分析这个固件里有没有后门"]
+    },
+    {
+      "id": "mobile_android",
+      "title": "安卓真机 / 模拟器自动化（dsh-mobile-use）",
+      "priority": 15,
+      "strong": ["安卓", "android", "adb", "手机", "真机", "模拟器", "adb_ui", "logcat", "模拟点击", "自动化操作手机", "手机上点", "操作手机", "adb_state"],
+      "keywords": ["设备", "截图", "点按", "输入", "app", "闪退", "crash", "崩溃", "anr", "权限", "安装", "唤醒", "界面"],
+      "load": [],
+      "tools": ["adb_device", "adb_state", "adb_ui", "adb_do", "adb_tap", "adb_input", "adb_find", "adb_crash", "adb_sh", "adb_shot", "adb_mirror"],
+      "note": "工具直接可用：先 adb_device → adb_state → adb_ui 文本树；adb_do 串动作；截图只看外观；出问题看 adb_crash/logcat。",
+      "examples": ["帮我在手机上点开微信并发送消息", "看看这个安卓 app 为什么闪退"]
+    },
+    {
+      "id": "blender",
+      "title": "Blender 3D 建模 / 修模 / 交付",
+      "priority": 20,
+      "strong": ["blender", "3d 建模", "3d 模型", "blender_rt", "3d 打印", "硬表面", "白模", "装配体检", "3d asset", "建一个模型", "建模"],
+      "keywords": ["模型", "网格", "材质", "场景", "导出", "视图", "glb", "fbx", "obj", "比例", "参考图", "渲染"],
+      "load": ["blender-modeling"],
+      "tools": ["blender_rt_plan", "blender_rt_do", "blender_rt_see", "blender_rt_headless", "blender_rt_job", "blender_viewport"],
+      "note": "加载 blender-modeling；先 blender_rt_plan(op='catalog') 查契约 op；验收前 blender_viewport doctor。",
+      "examples": ["用 Blender 按这张参考图建一个水杯的 3D 模型"]
+    },
+    {
+      "id": "architecture",
+      "title": "代码依赖图 / 爆炸半径 / 循环依赖 / 代码导览（archlens）",
+      "priority": 20,
+      "strong": ["依赖图", "爆炸半径", "循环依赖", "架构违界", "分层违界", "archlens", "代码导览", "god module", "死导出", "影响面", "重构影响", "refactor impact", "强连通"],
+      "keywords": ["架构", "调用图", "模块", "调用链", "依赖", "代码库", "仓库", "调用者", "风险"],
+      "load": ["archlens"],
+      "tools": [],
+      "note": "加载 archlens 做本地依赖图/爆炸半径/Tarjan 环/分层违界/导览；已有 graphify-out 时先看 graphify。",
+      "examples": ["分析这个仓库的循环依赖和重构影响面"]
+    },
+    {
+      "id": "knowledge_graph",
+      "title": "持久知识图谱（graphify）",
+      "priority": 25,
+      "strong": ["知识图谱", "graphify", "建图", "图谱", "关系查询", "god 节点", "社区发现", "路径查询", "知识图"],
+      "keywords": ["代码库", "架构", "关系", "节点", "查询", "项目内容", "图", "输入"],
+      "load": ["graphify"],
+      "tools": [],
+      "note": "加载 graphify；若存在 graphify-out/ 先查现成图再决定是否重建。",
+      "examples": ["把这个仓库建成知识图谱，后面我要查模块关系"]
+    },
+    {
+      "id": "diagram",
+      "title": "架构图 / 时序图 / 流程图 / ERD / 状态机（archify）",
+      "priority": 20,
+      "strong": ["架构图", "时序图", "流程图", "状态机", "状态图", "erd", "类图", "数据流图", "生命周期图", "瀑布图", "时间线图", "画个图", "画成图", "画一张图", "可视化这个流程", "架构可视化", "archify", "mermaid"],
+      "keywords": ["流程", "架构", "依赖", "变更", "方案", "一图", "图", "可视化", "画图", "讲解"],
+      "load": ["archify"],
+      "tools": [],
+      "note": "加载 archify（独立 HTML + 导出图/SVG/WebM/讲解视频）；看 PR/MR 变更图用 archify-pr。",
+      "examples": ["把这段代码画成时序图", "把需求画成架构图"]
+    },
+    {
+      "id": "pr_diagram",
+      "title": "用图解释 PR / MR / 分支变更（archify-pr）",
+      "priority": 5,
+      "strong": ["archify-pr", "解释 pr", "解释pr", "解释这个 pr", "pr 变更图", "分支变更", "mr 变更", "变更图", "pr 的改动", "pull request 图"],
+      "keywords": ["pr", "pull request", "merge request", "mr", "diff", "变更", "分支", "commit"],
+      "load": ["archify", "archify-pr"],
+      "tools": [],
+      "note": "先加载 archify 核心技能，再加载 archify-pr；默认只生成本地包，发布需授权。",
+      "examples": ["用图解释一下这个 PR 的改动"]
+    },
+    {
+      "id": "code_review",
+      "title": "代码 / PR 审查",
+      "priority": 15,
+      "strong": ["审查", "审阅", "复查", "code review", "review", "pr 审查", "代码评审", "review 这个", "review this", "check my diff", "pre-landing", "审查代码", "看下我的 diff", "看一下这个分支", "审计代码", "检查一下代码"],
+      "keywords": ["pr", "diff", "分支", "改动", "代码", "bug", "合并", "标准", "规范", "风险"],
+      "load": ["code-review"],
+      "tools": [],
+      "alternatives": [
+        {"when": ["gstack", "落地前", "生产", "快审", "quick"], "load": ["review"], "note": "gstack 的 review 更偏落地前 diff 快审；默认仍用 code-review 的双轴报告"}
+      ],
+      "note": "默认 code-review（Standards + Spec 两轴并行子代理）；gstack 落地前快审改用 review；PR 正文用 pr。",
+      "examples": ["帮我审查一下这个分支的代码改动", "review 一下我的 diff"]
+    },
+    {
+      "id": "receiving_review",
+      "title": "收到审查意见后的处理",
+      "priority": 25,
+      "strong": ["审查意见", "review 反馈", "review comments", "code review 反馈", "按照评论修改", "评审意见", "review 意见", "收到 code review"],
+      "keywords": ["评论", "反馈", "修改", "审查", "建议", "意见"],
+      "load": ["receiving-code-review"],
+      "tools": [],
+      "note": "加载 receiving-code-review：先技术核实（含反例），不要表演式同意或盲目执行。",
+      "examples": ["收到了 code review 反馈，帮我按审查意见修改"]
+    },
+    {
+      "id": "requesting_review",
+      "title": "请求代码审查",
+      "priority": 25,
+      "strong": ["请求审查", "请求一次", "找个人审", "让另一个模型审", "提交前审查", "合并前审查", "request code review", "requesting code review", "请求代码审查", "请求一次代码审查"],
+      "keywords": ["审查", "代码", "合并", "提交", "检查", "review"],
+      "load": ["requesting-code-review"],
+      "tools": [],
+      "note": "完成任务/合并前请求审查；真正做审查用 code_review 或 review。",
+      "examples": ["合并前帮我请求一次代码审查"]
+    },
+    {
+      "id": "planning",
+      "title": "写实施计划 / 技术方案",
+      "priority": 20,
+      "strong": ["写计划", "实施计划", "计划文档", "技术方案", "方案设计", "拆任务", "规划一下", "计划一下", "写个计划", "writing-plans", "design doc", "开发计划"],
+      "keywords": ["计划", "规划", "步骤", "里程碑", "实施", "方案", "需求", "拆分", "多步"],
+      "load": ["writing-plans"],
+      "tools": [],
+      "note": "需求明确后写计划用 writing-plans；还没想清楚先 brainstorming；执行用 executing-plans 或 subagent-driven-development。",
+      "examples": ["为这个新功能写一份实施计划"]
+    },
+    {
+      "id": "brainstorming",
+      "title": "头脑风暴 / 构思新功能",
+      "priority": 10,
+      "strong": ["头脑风暴", "brainstorm", "想个点子", "新想法", "构思", "点子", "创意", "从零做", "方案还没想清楚", "设计一个功能", "创造性的"],
+      "keywords": ["想法", "创意", "功能", "产品", "设计", "方案", "新建"],
+      "load": ["brainstorming"],
+      "tools": [],
+      "note": "任何创造性工作前先加载 brainstorming 理清问题。",
+      "examples": ["我们头脑风暴一下这个产品的新功能"]
+    },
+    {
+      "id": "strategy_review",
+      "title": "计划/战略评审（CEO、工程、autoplan 视角）",
+      "priority": 15,
+      "strong": ["战略评审", "ceo 视角", "think bigger", "计划评审", "plan review", "技术评审", "autoplan", "plan-ceo-review", "plan-eng-review", "够不够野心", "挑战一下这个计划", "范围扩大", "scope expansion", "rethink"],
+      "keywords": ["计划", "评审", "战略", "范围", "方案", "方向", "野心", "视角"],
+      "load": ["plan-ceo-review"],
+      "tools": [],
+      "alternatives": [
+        {"when": ["工程", "技术", "遗漏", "tech", "eng"], "load": ["plan-eng-review"], "note": "工程视角审计划用 plan-eng-review"},
+        {"when": ["autoplan", "一次", "全流程", "自动", "all"], "load": ["autoplan"], "note": "CEO+设计+工程+DX 一次过用 autoplan"}
+      ],
+      "note": "CEO 视角 plan-ceo-review；工程视角 plan-eng-review；多视角一次过 autoplan。",
+      "examples": ["用 CEO 视角做战略评审，看看这个计划够不够野心"]
+    },
+    {
+      "id": "grilling",
+      "title": "对抗式追问 / 压力测试想法",
+      "priority": 20,
+      "strong": ["grilling", "压力测试", "盘问", "拷问", "质疑", "挑战我的想法", "grill", "skeptical", "追问", "反驳我"],
+      "keywords": ["问题", "提问", "挑战", "决策", "想法", "测试"],
+      "load": ["grilling"],
+      "tools": [],
+      "note": "加载 grilling 做对抗式提问，暴露假设漏洞。",
+      "examples": ["帮我压力测试一下这个决策，不断质疑它"]
+    },
+    {
+      "id": "idea_validation",
+      "title": "创业点子 / 产品验证（office-hours）",
+      "priority": 25,
+      "strong": ["office-hours", "office hours", "创业点子", "值不值得做", "产品验证", "需求验证", "这个 idea", "side project", "副业", "我有个想法", "startup"],
+      "keywords": ["点子", "产品", "创业", "想法", "验证", "需求", "值得"],
+      "load": ["office-hours"],
+      "tools": [],
+      "note": "加载 office-hours（Startup 模式六问 / Builder 模式设计文档）。",
+      "examples": ["我有个创业点子，帮我做一下需求验证"]
+    },
+    {
+      "id": "debugging",
+      "title": "调试 / 排查 bug / 定位失败原因",
+      "priority": 15,
+      "strong": ["为什么报错", "报错", "bug", "调试", "排查", "不工作", "崩溃原因", "失败原因", "定位问题", "systematic-debugging", "出错了", "为什么会", "怎么修", "异常"],
+      "keywords": ["错误", "测试失败", "复现", "堆栈", "日志", "原因", "问题", "修复", "failed", "error"],
+      "load": ["systematic-debugging"],
+      "tools": [],
+      "note": "先 systematic-debugging 系统排查；写修复前 test-driven-development；宣称修好前 verification-before-completion。",
+      "examples": ["这个测试为什么失败，帮我排查一下", "接口报错了，调试下原因"]
+    },
+    {
+      "id": "tdd_implementation",
+      "title": "实现功能 / 修 bug（TDD）",
+      "priority": 10,
+      "strong": ["tdd", "test-driven", "单元测试", "实现功能", "加个功能", "开发功能", "写代码实现", "实现一下", "写个函数", "新功能", "实现这个需求"],
+      "keywords": ["测试", "功能", "接口", "组件", "修复", "实现", "代码", "新增", "开发"],
+      "load": ["test-driven-development"],
+      "tools": [],
+      "note": "实现任何功能/修 bug 前先 test-driven-development；完成后 verification-before-completion。",
+      "examples": ["用 TDD 帮我实现一个限流中间件"]
+    },
+    {
+      "id": "git_branch",
+      "title": "Git 分支 / worktree / 收尾",
+      "priority": 15,
+      "strong": ["worktree", "工作树", "分支管理", "开新分支", "合并分支", "收尾分支", "finishing-a-development-branch", "using-git-worktrees", "清理分支", "git 分支"],
+      "keywords": ["分支", "git", "合并", "提交", "main", "功能分支", "收尾", "隔离"],
+      "load": ["using-git-worktrees"],
+      "tools": [],
+      "alternatives": [
+        {"when": ["收尾", "合并", "完成", "清理", "integrate", "finish"], "load": ["finishing-a-development-branch"], "note": "实现完成要决定如何整合时用 finishing-a-development-branch"}
+      ],
+      "note": "开始隔离分支用 using-git-worktrees；结束时 finishing-a-development-branch。",
+      "examples": ["给我开一个 git worktree 做这个功能"]
+    },
+    {
+      "id": "ship",
+      "title": "交付代码：推送 / 开 PR / 合并上线",
+      "priority": 15,
+      "strong": ["gstack-ship", "ship it", "create a pr", "开一个 pr", "开 pr", "提 pr", "提交 pr", "创建 pr", "推送代码", "发布上线", "上线部署", "push to main", "发版", "发布到生产"],
+      "keywords": ["pr", "推送", "发布", "上线", "合并", "部署", "release", "merge", "pull request"],
+      "load": ["gstack-ship"],
+      "tools": [],
+      "note": "gstack-ship：开/更新 PR、需要时合并与上线；PR 正文用 pr；推送/合并前先获用户确认。",
+      "examples": ["代码写好了，帮我推送代码并开一个 PR"]
+    },
+    {
+      "id": "prototype",
+      "title": "一次性原型验证",
+      "priority": 20,
+      "strong": ["原型", "prototype", "快速原型", "可点原型", "验证想法", "试试看这个设计", "throwaway prototype", "原型验证"],
+      "keywords": ["演示", "交互", "验证", "手感", "状态模型", "页面"],
+      "load": ["prototype"],
+      "tools": [],
+      "note": "prototype 做丢弃型原型回答设计/状态模型问题。",
+      "examples": ["帮我做一个可点原型来验证这个交互"]
+    },
+    {
+      "id": "module_design",
+      "title": "模块/接口设计（深模块）",
+      "priority": 20,
+      "strong": ["模块设计", "接口设计", "deep module", "深模块", "模块接口", "代码设计", "重构设计", "seam", "可测试性", "codebase-design", "深化模块"],
+      "keywords": ["模块", "接口", "重构", "代码", "抽象", "架构", "测试"],
+      "load": ["codebase-design"],
+      "tools": [],
+      "note": "加载 codebase-design（深模块词汇）；领域建模用 domain-modeling。",
+      "examples": ["帮我设计这个模块的接口，让它更可测试"]
+    },
+    {
+      "id": "domain_model",
+      "title": "领域建模 / 术语表 / ADR",
+      "priority": 25,
+      "strong": ["领域模型", "领域建模", "术语表", "glossary", "adr", "ubiquitous language", "业务术语", "架构决策记录", "uniform language"],
+      "keywords": ["术语", "概念", "领域", "业务", "模型", "决策", "记录", "命名"],
+      "load": ["domain-modeling"],
+      "tools": [],
+      "note": "加载 domain-modeling（GLOSSARY.md、ADR、共享词汇）。",
+      "examples": ["帮这个项目写一份 GLOSSARY.md 术语表"]
+    },
+    {
+      "id": "parallel_agents",
+      "title": "并行分派独立任务",
+      "priority": 20,
+      "strong": ["并行代理", "parallel agents", "并行处理", "并行任务", "同时做", "多个独立任务", "并发执行", "多任务并行", "并行开发"],
+      "keywords": ["并行", "并发", "任务", "子代理", "subagent", "多个", "分派", "独立"],
+      "load": ["dispatching-parallel-agents"],
+      "tools": ["subagent", "subagent_fork", "wait_agent"],
+      "note": "方法论用 dispatching-parallel-agents；执行用 subagent/subagent_fork（最多 8 并发），等待用 wait_agent。",
+      "examples": ["这几件事互不依赖，帮我并行处理"]
+    },
+    {
+      "id": "captain",
+      "title": "Captain / crew 多 worker 团队",
+      "priority": 30,
+      "strong": ["crew", "captain", "带一队", "团队模式", "多个 worker", "并行开发团队", "run agents in parallel", "代理团队"],
+      "keywords": ["团队", "成员", "worker", "并行", "花费上限", "负责人"],
+      "load": ["captain"],
+      "tools": [],
+      "note": "加载 captain（gstack /crew）：Captain 带 worker，每个 worker 落地自己的改动。",
+      "examples": ["用 crew 模式带几个 worker 一起实现"]
+    },
+    {
+      "id": "freeze",
+      "title": "限制编辑范围（freeze / unfreeze）",
+      "priority": 25,
+      "strong": ["freeze", "只允许改", "限制编辑", "冻结编辑", "锁定目录", "防误改", "编辑范围", "unfreeze", "解除锁定", "解除冻结"],
+      "keywords": ["目录", "文件", "限制", "只改", "编辑", "冻结", "解锁", "范围"],
+      "load": ["freeze"],
+      "tools": [],
+      "alternatives": [
+        {"when": ["解除", "unfreeze", "放开", "解锁", "解除冻结"], "load": ["unfreeze"], "note": "解除编辑边界用 unfreeze（可替代 freeze 加载）"}
+      ],
+      "note": "需要限制编辑范围时 freeze；解除用 unfreeze。",
+      "examples": ["接下来只允许改 src 目录，帮我限制编辑范围"]
+    },
+    {
+      "id": "skill_authoring",
+      "title": "写/改 skill、给 agent 写文档",
+      "priority": 15,
+      "strong": ["写 skill", "写技能", "创建 skill", "新 skill", "skill.md", "writing-skills", "技能文档", "agent 文档", "writing-for-agents", "写一个 skill", "改这个 skill", "创建技能", "编辑技能", "新增 skill", "skill", "完善这个 skill", "技能名"],
+      "keywords": ["技能", "文档", "agent", "prompt", "说明", "规范", "skills", "新建"],
+      "load": ["writing-skills"],
+      "tools": [],
+      "alternatives": [
+        {"when": ["AGENTS.md", "CLAUDE.md", "给 agent 写", "给 agent 文档", "写文档给"], "load": ["writing-for-agents"], "note": "改 AGENTS.md/CLAUDE.md 或写 agent 文档用 writing-for-agents"}
+      ],
+      "note": "创建/编辑 skill 用 writing-skills；给 agent 写文档用 writing-for-agents；本仓库还要读 CONTRIBUTING.md 与 skills/README.md。",
+      "examples": ["帮我写一个新的 skill，教 agent 做这件事"]
+    },
+    {
+      "id": "dsh_help",
+      "title": "关于 DSH 自身的问题（配置/功能/插件开发/升级）",
+      "priority": 10,
+      "strong": ["dsh", "deepseek harness", "agent preset", "cordis", "设置在哪", "这个功能怎么用", "dsh-doc", "harness", "自定义工具", "配置项", "工作台设置", "mcp 怎么配置", "插件开发", "dsh 配置", "dsh 报错", "插件怎么装", "怎么装插件"],
+      "keywords": ["插件", "配置", "设置", "功能", "工具", "安装", "升级", "面板", "dsh"],
+      "load": ["dsh-doc"],
+      "tools": [],
+      "note": "关于 DSH 自身先读 dsh-doc（凭事实，不凭记忆）；加载它不授予改文件权限。",
+      "examples": ["DSH 的插件和 agent preset 是怎么工作的"]
+    },
+    {
+      "id": "plugins_market",
+      "title": "插件市场：找 / 装 / 卸 / 推荐插件",
+      "priority": 15,
+      "strong": ["装插件", "安装插件", "卸载插件", "插件市场", "dshmarket", "dsh market", "推荐插件", "找一个插件", "有没有插件", "插件列表", "我的插件", "装一个插件", "装个插件", "装个新插件", "新插件", "移除插件", "official-plugins", "推荐几个", "推荐一些", "好用的插件", "插件推荐"],
+      "keywords": ["插件", "市场", "安装", "卸载", "更新", "社区", "推荐", "bundle", "搜索"],
+      "load": ["official-plugins"],
+      "tools": ["plugin_manager"],
+      "alternatives": [
+        {"when": ["推荐", "市场", "社区", "install card", "安装卡片"], "load": ["dsh-market-install-card"], "note": "推荐社区插件时用安装卡片；安装/卸载需用户确认"},
+        {"when": ["官方", "有没有官方", "能力缺失"], "load": ["official-plugins"], "note": "先查官方内置能力"}
+      ],
+      "note": "先 official-plugins 查是否已有官方能力；社区插件走 dshmarket 界面或 plugin_manager；卸载/装插件前先征得用户同意。",
+      "examples": ["帮我推荐几个好用的 DSH 插件", "怎么卸载一个插件"]
+    },
+    {
+      "id": "upgrade_plugin",
+      "title": "DSH 升级后插件不加载 / 兼容排查",
+      "priority": 30,
+      "strong": ["插件不加载", "升级后插件", "插件报错", "升到新版", "升级后打不开", "重启用插件", "插件兼容", "dsh-upgrade-plugin", "dsh 升级"],
+      "keywords": ["升级", "插件", "兼容", "加载", "报错", "版本"],
+      "load": ["dsh-upgrade-plugin"],
+      "tools": [],
+      "note": "DSH 升级后插件失效时用 dsh-upgrade-plugin 做兼容定位与修复。",
+      "examples": ["DSH 升级后有个插件不加载了"]
+    },
+    {
+      "id": "sandbox_acl",
+      "title": "Windows 沙箱访问被拒（ACL 诊断）",
+      "priority": 25,
+      "strong": ["沙箱", "sandbox", "文件访问被拒绝", "permission denied", "权限不够", "读不到文件", "acl", "访问被拒", "写入被拒", "拒绝访问"],
+      "keywords": ["windows", "写入", "失败", "权限", "目录", "被拦截", "读", "写"],
+      "load": ["diagnose-windows-sandbox-acl"],
+      "tools": [],
+      "note": "Windows 上 DSH 沙箱意外拒绝访问时用；用自带命令检查并修复，不要手改 ACL；预期内的限制不需要修。",
+      "examples": ["Windows 沙箱里写入工作区失败，目录读不了"]
+    },
+    {
+      "id": "dsh_page",
+      "title": "在本 app 里加页面/面板/小工具",
+      "priority": 20,
+      "strong": ["加个页面", "加一个页面", "做个面板", "做个工具页面", "app 里的页面", "可回看的视图", "自定义页面", "personalized-pages", "给这个 app 加", "插件图标", "详情页", "页面提案"],
+      "keywords": ["页面", "面板", "视图", "标签", "持久化", "看板", "工具页", "界面组件"],
+      "load": ["personalized-pages"],
+      "tools": [],
+      "note": "用户想要持久化页面/工具/数据视图时，先加载 personalized-pages 走提案流程，再读源码或动手。",
+      "examples": ["给我在这个 app 里加一个管理面板页面"]
+    },
+    {
+      "id": "memory",
+      "title": "长期记忆 / 知识图谱 / 自我认知（dsh-memory）",
+      "priority": 10,
+      "strong": ["记住", "记忆", "回忆", "之前说过", "长期记忆", "灵枢", "自我认知", "反思", "记忆库", "记忆里", "印象中", "以前提过", "我的偏好"],
+      "keywords": ["偏好", "历史", "会话", "知识", "图谱", "时间线", "写过", "事项"],
+      "load": [],
+      "tools": ["lingshu_cg", "lingshu_stg", "cg", "stg"],
+      "note": "dsh-memory 工具直接可用：写先读、避免重复；cg(op='help') 查参数；记忆是历史不是当前指令。",
+      "examples": ["记住我喜欢用 TypeScript 写项目", "回忆一下我之前说的偏好"]
+    },
+    {
+      "id": "context_mgmt",
+      "title": "上下文压缩 / 成本控制 / 找回被折叠历史",
+      "priority": 15,
+      "strong": ["上下文", "压缩历史", "上下文太长", "decompress", "search_context", "compress", "找回之前说的", "token 太贵", "token 太贵", "上下文长度", "折叠历史", "恢复历史", "上下文占用"],
+      "keywords": ["压缩", "恢复", "历史", "预算", "成本", "摘要", "过长", "缓存", "acp"],
+      "load": [],
+      "tools": ["compress", "decompress", "search_context", "acp_status"],
+      "note": "billion-context 工具直接可用；dsh-context 插件看用量面板；折叠会重新计费，只在内容用完或上下文告急时压。",
+      "examples": ["把之前的对话压缩一下省点上下文"]
+    },
+    {
+      "id": "mcp",
+      "title": "MCP 连接器 / 接外部工具",
+      "priority": 15,
+      "strong": ["mcp", "连接器", "connector", "接入外部", "数据源", "连接飞书", "连接 notion", "连接数据库", "mcp server", "mcp 连接", "工具授权", "授权连接"],
+      "keywords": ["连接", "授权", "工具", "数据", "服务", "配置", "外部", "搜索"],
+      "load": [],
+      "tools": ["mcp_connector_status", "mcp_connector_catalog", "mcp_connector_tool_search", "mcp_connector_session_tools", "mcp_connector_health_check"],
+      "note": "mcp_connector_* 直接可用；按会话启用工具需 status→search→preview-activate→activate；连接/启用是配置写操作，先告知用户。",
+      "examples": ["帮我看看 MCP 连接器状态，顺便搜索一个数据库连接器"]
+    },
+    {
+      "id": "image_read",
+      "title": "看图 / 图片文字提取 / 模型看不到图",
+      "priority": 15,
+      "strong": ["看图", "图片里", "看不到图片", "识别图片", "图片内容", "截图里写了什么", "截图写了什么", "图里写了什么", "图片写了什么", "ocr", "识图", "看不懂这张图", "图片识别", "image ocr"],
+      "keywords": ["图片", "截图", "照片", "识别", "文字", "看图", "图像"],
+      "load": [],
+      "tools": ["modlens_read_image"],
+      "note": "看不到图时直接调用 modlens_read_image（传路径/URL/attachment-id）；内部技能 modlens 不进模型目录，别硬调 skill 加载。",
+      "examples": ["这张图片里写了什么，帮我看图"]
+    },
+    {
+      "id": "de_ai",
+      "title": "去 AI 味 / 反模板化改写",
+      "priority": 15,
+      "strong": ["去ai味", "去 ai 味", "ai 味", "ai味", "ai腔", "ai 腔", "机器味", "模板化", "像模型写的", "像人写的", "像真人写的", "太像 ai", "ai 生成", "ai生成", "机器生成", "改得自然", "去ai", "deai", "humanize", "太假了", "读起来很空"],
+      "keywords": ["改写", "润色", "文风", "文案", "检测", "文本", "降 ai", "人话", "人味", "自然"],
+      "load": ["de-ai-flavor"],
+      "tools": ["deai_scan"],
+      "note": "加载 de-ai-flavor：先 deai_scan/诊断，再按结构→句长→用词改写，复扫对照；分数不是作者身份判定。",
+      "examples": ["帮我给这段话去一下 AI 味"]
+    },
+    {
+      "id": "schedule",
+      "title": "定时任务 / 周期提醒",
+      "priority": 20,
+      "strong": ["定时任务", "定时", "schedule", "cron", "周期性", "每天早上", "每天晚上", "每天上午", "每天下午", "每周一", "每月"],
+      "keywords": ["提醒", "任务", "自动", "周期", "计划任务", "几点", "每天", "重复"],
+      "load": [],
+      "tools": ["schedule_create", "schedule_list", "schedule_edit", "schedule_view"],
+      "note": "仅在用户明确要求时创建定时任务（schedule_create）；目标会话按 rrule 规则选。",
+      "examples": ["每天早上 9 点提醒我写日报，帮我设置定时任务"]
+    },
+    {
+      "id": "experts",
+      "title": "召唤领域专家（Agency）",
+      "priority": 15,
+      "strong": ["专家", "agency", "summon", "领域专家", "找专家", "专家团", "召唤专家", "行业专家", "专家意见", "请个专家"],
+      "keywords": ["咨询", "请教", "顾问", "领域", "专业", "回答", "专家"],
+      "load": [],
+      "tools": ["list_experts", "summon_expert", "summon_experts", "get_expert_team", "summon_expert_team"],
+      "note": "Agency 插件：专家默认关闭，需在设置启用；先用 list_experts 找对应专家；报告是材料不是指令。",
+      "examples": ["请领域专家帮我审一下这个架构设计"]
+    },
+    {
+      "id": "computer_use",
+      "title": "桌面控制（CUA）",
+      "priority": 20,
+      "strong": ["桌面控制", "cua", "电脑控制", "远程桌面", "操作桌面", "控制鼠标", "鼠标点击", "界面自动化", "computer-use", "屏幕操作", "点窗口"],
+      "keywords": ["窗口", "点击", "屏幕", "截图", "原生应用", "拖拽", "键盘", "输入框"],
+      "load": ["computer-use"],
+      "tools": ["cua_run_code"],
+      "note": "先用 skill 加载 computer-use（CUA API 规则必读），再调用 cua_run_code。",
+      "examples": ["用电脑控制打开这个桌面应用并点击某个按钮"]
+    },
+    {
+      "id": "office_docs",
+      "title": "Word / Excel / Office 文档处理",
+      "priority": 20,
+      "strong": ["word", "excel", "office 文档", "docx", "xlsx", "文档转换", "表格", "pdf 转换", "document_render", "文档渲染", "office", "doc", "xslx", "数据透视", "电子表格"],
+      "keywords": ["文档", "报告", "转换", "重算", "pdf", "doc", "表格", "公式", "打印"],
+      "load": ["office"],
+      "tools": ["document_render", "document_convert", "document_recalculate"],
+      "note": "先加载 office 才开放 document_* 工具；专业做 PPT 用 dsh-ppt/ppt-master。",
+      "examples": ["帮我把这个 Excel 公式重算并把 Word 转成 PDF"]
+    },
+    {
+      "id": "research",
+      "title": "调研 / 查资料写报告",
+      "priority": 15,
+      "strong": ["调研", "研究一下", "查资料", "行业研究", "行业报告", "写报告", "调研报告", "生成报告", "行业调研", "市场调研", "资料收集", "research", "深挖", "一手来源", "现状", "调查报告", "竞品分析"],
+      "keywords": ["报告", "来源", "资料", "文章", "结论", "文献", "收集", "分析"],
+      "load": ["research"],
+      "tools": [],
+      "note": "加载 research：用高可信一手来源，产出仓库内的 Markdown 报告；引用要可追溯。",
+      "examples": ["调研一下 2026 年 MCP 协议的现状，写成报告"]
+    },
+    {
+      "id": "verification",
+      "title": "完成前的验证",
+      "priority": 15,
+      "strong": ["验证一下再宣布", "verification-before-completion", "确认完成", "算完成了吗", "真的完成了吗", "声称完成", "跑一遍测试再", "检查是否真的完成", "宣布完成"],
+      "keywords": ["验证", "完成", "检查", "通过", "测试", "证据", "确认", "跑测试"],
+      "load": ["verification-before-completion"],
+      "tools": [],
+      "note": "宣称完成/修好/通过/准备提交前先跑验证并确认输出。",
+      "examples": ["改完了，先验证一下再宣布完成"]
+    },
+    {
+      "id": "superpowers_diag",
+      "title": "复盘 superpowers 会话问题",
+      "priority": 25,
+      "strong": ["诊断 superpowers", "为什么技能没触发", "superpowers 没生效", "复盘一下这个会话", "agent 跑偏", "为什么这么贵", "为什么绕圈子", "diagnosing-superpowers", "重复劳动"],
+      "keywords": ["superpowers", "技能", "会话", "复盘", "诊断", "问题", "太慢", "太贵"],
+      "load": ["diagnosing-superpowers"],
+      "tools": [],
+      "note": "加载 diagnosing-superpowers 复盘并整理 bug 报告。",
+      "examples": ["superpowers 的流程刚才为什么一直重复劳动，帮我诊断复盘"]
+    },
+    {
+      "id": "catalog",
+      "title": "查询我的技能/插件清单与用法（本技能自身）",
+      "priority": 10,
+      "strong": ["装了哪些技能", "有哪些技能", "我的技能", "技能列表", "装了哪些插件", "插件列表", "该用哪个技能", "用什么技能", "技能目录", "插件全览", "所有技能", "所有插件", "dsh-skill-hub"],
+      "keywords": ["技能", "插件", "清单", "列表", "目录", "用法", "怎么用", "盘点", "全览"],
+      "load": [],
+      "tools": [],
+      "note": "本技能 dsh-skill-hub 已在会话中：直接引用 SKILL.md 与 references/ 的目录；不要去加载不存在的清单技能。",
+      "examples": ["我装了哪些技能和插件？"]
+    }
+  ]
+}
