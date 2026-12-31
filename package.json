@@ -37,6 +37,7 @@
     "test": "node --test test/*.test.mjs",
     "sync:skill": "node scripts/sync-skill-lib.mjs",
     "new:skill": "node scripts/new-skill.mjs",
+    "build:guide": "node scripts/build-guide.mjs",
     "scan": "node lib/cli.js scan",
     "pack:check": "npm pack --dry-run"
   },
@@ -79,4 +80,3 @@
     }
   }
 }
-

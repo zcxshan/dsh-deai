@@ -124,3 +124,4 @@ node <skill 目录>/scripts/route.mjs --list    # 列出全部规则 id、标题
 - 技能清单以 `skill` 目录的实时更新为准；本 skill 是 2026-12-31 的快照。新增/删除技能或插件后请同步更新本目录与 `references/`。
 - 用户说「我装了哪些技能/插件」时，优先引用本 skill 的目录；若怀疑已变化，再查 `~/.dsh/profiles/desktop/package.json` 或 `plugin_manager list`。
 - 改路由：编辑 `references/routing.json`（每条规则至少 1 个 `strong` 词、`load` 顺序、`note`、`examples`），然后 `npm test` —— `test/skill-hub.test.mjs` 会校验结构，并要求每条规则的 `examples` 路由到规则自身（top match）。改完把 `skills/dsh-skill-hub` 同步复制到 `~/.agents/skills/dsh-skill-hub` 才在本地会话生效。
+- 完整图文手册：仓库根 `docs/guide.html`（浏览器直接打开；含自动路由协议、可搜索的 60 条路由卡片、页面试算演示、逐个技能/插件/工作流/清理记录）。它由 `scripts/build-guide.mjs` 从本目录 `references/` 生成；改完 references 后运行 `npm run build:guide` 重新生成，不要手改 HTML。

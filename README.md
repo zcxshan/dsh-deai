@@ -14,9 +14,9 @@
 | **de-ai-flavor** | Agent Skill（`skills/de-ai-flavor/`） | 先体检、再按「结构 → 句长 → 用词」改写、改完复扫对照；自带离线扫描器，任意支持 Agent Skills 的宿主可用 | `npx skills add zcxshan/dsh-deai` | skills.sh 已收录；腾讯 SkillHub 审核中（slug `qu-ai-wei`） |
 | **dsh-deai** | DSH 插件（根包） | 注册 `deai_scan` 工具并自动带上 `de-ai-flavor` skill，在对话里直接说「帮我给这段话去 AI 味」 | `dsh plugin --profile web add https://github.com/zcxshan/dsh-deai/releases/latest/download/dsh-deai.tgz` | Release `v0.1.0`；awesome-dsh-plugin 收录审核中（PR [#27600](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27600)） |
 | **dsh-deai CLI / 库** | `lib/cli.js`、`lib/scan.js` 等（随插件与 skill 分发） | `scan` / `fix` / `rewrite` 三条命令，或 `import { scan } from 'dsh-deai/scan'` | 见下方「快速上手」 | 随 `v0.1.0` 发布 |
-| **dsh-skill-hub** | Agent Skill（`skills/dsh-skill-hub/`） | DeepSeek Harness 技能与插件总入口与自动路由器：60 条可机读路由规则 + 零依赖 `scripts/route.mjs`，按任务原话匹配应加载的 skill 与插件工具；含 24 个插件、63 个模型可见技能外加仅手动与插件内部技能的说明、组合工作流；整理自 2026-12-31 的实机盘点，附清理记录与还原方法 | `npx skills add zcxshan/myall-skills --skill dsh-skill-hub` | 新增；随仓库发布 |
+| **dsh-skill-hub** | Agent Skill（`skills/dsh-skill-hub/`） | DeepSeek Harness 技能与插件总入口与自动路由器：60 条可机读路由规则 + 零依赖 `scripts/route.mjs`，按任务原话匹配应加载的 skill 与插件工具；含 24 个插件、64 个模型可见技能外加仅手动与插件内部技能的说明、组合工作流；整理自 2026-12-31 的实机盘点，附清理记录与还原方法 | `npx skills add zcxshan/myall-skills --skill dsh-skill-hub` | 新增；随仓库发布 |
 
-> 新增 skill 只需放进 `skills/<name>/`，新增插件按 [docs/REPO-PLAN.md](./docs/REPO-PLAN.md) 的布局来；清单见 [CONTRIBUTING.md](./CONTRIBUTING.md)。发布记录在 [PUBLISHING.md](./PUBLISHING.md)，增长打法在 [docs/GROWTH.md](./docs/GROWTH.md)。
+> 新增 skill 只需放进 `skills/<name>/`，新增插件按 [docs/REPO-PLAN.md](./docs/REPO-PLAN.md) 的布局来；清单见 [CONTRIBUTING.md](./CONTRIBUTING.md)。发布记录在 [PUBLISHING.md](./PUBLISHING.md)，增长打法在 [docs/GROWTH.md](./docs/GROWTH.md)。`dsh-skill-hub` 的完整图文手册见 [docs/guide.html](./docs/guide.html)（浏览器直接打开，由 `npm run build:guide` 生成）。
 
 ## 它解决什么问题
 
@@ -182,8 +182,8 @@ dsh-deai/
 │  └─ de-ai-flavor/  # SKILL.md + references/ + lib/（由 scripts/sync-skill-lib.mjs 同步）
 ├─ locale/           # 插件详情页文案（zh.json / en.json）
 ├─ assets/icon.png
-├─ docs/             # REPO-PLAN / DESIGN / DETAIL / PLAN / GROWTH
-├─ scripts/          # sync-skill-lib.mjs（同步 skill 的 lib/）、new-skill.mjs（脚手架）
+├─ docs/             # REPO-PLAN / DESIGN / DETAIL / PLAN / GROWTH / guide.html（技能与插件图文手册）
+├─ scripts/          # sync-skill-lib.mjs（同步 skill 的 lib/）、new-skill.mjs（脚手架）、build-guide.mjs（生成 guide.html）
 ├─ submission/       # 各社区提交条目
 └─ test/             # 单测 + 中英样本
 ```

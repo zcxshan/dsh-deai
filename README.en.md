@@ -16,7 +16,7 @@ This repository is the home for the "De-AI Flavor" family of skills and DSH plug
 | **dsh-deai CLI / library** | `lib/cli.js`, `lib/scan.js`, … (shipped with the plugin and skill) | `scan` / `fix` / `rewrite` commands, or `import { scan } from 'dsh-deai/scan'` | see Quick start below | Shipped in `v0.1.0` |
 | **dsh-skill-hub** | Agent Skill (`skills/dsh-skill-hub/`) | Entry point and auto-router for DeepSeek Harness skills and plugins: 60 machine-readable routing rules plus a zero-dependency `scripts/route.mjs` that maps a task to the skills and plugin tools to load; a map of the 24 installed plugins and every visible, manual-only and plugin-internal skill, with combined workflows, plus the 2026-12-31 cleanup record and restore steps | `npx skills add zcxshan/myall-skills --skill dsh-skill-hub` | New; shipped with the repo |
 
-> To add a skill, drop it into `skills/<name>/`; the multi-artifact layout is described in [docs/REPO-PLAN.md](./docs/REPO-PLAN.md) and the checklist lives in [CONTRIBUTING.md](./CONTRIBUTING.md).
+> To add a skill, drop it into `skills/<name>/`; the multi-artifact layout is described in [docs/REPO-PLAN.md](./docs/REPO-PLAN.md) and the checklist lives in [CONTRIBUTING.md](./CONTRIBUTING.md). The full illustrated handbook for `dsh-skill-hub` is [docs/guide.html](./docs/guide.html) (open it in a browser; rebuild with `npm run build:guide`).
 
 ## What it is for
 
