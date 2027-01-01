@@ -1,6 +1,6 @@
 /**
  * 报告渲染：把 scan() 的结果转成可读 Markdown 或 JSON 文本。
- * 纯函数，供 deai_scan 工具与 CLI 共用。
+ * 纯函数，供扫描器与 CLI 共用。
  */
 import { CATEGORY_META } from './lexicons.js';
 

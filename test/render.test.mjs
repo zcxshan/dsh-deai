@@ -39,27 +39,33 @@ test('renderJson：可被 JSON.parse 且与 scan 结果等价', () => {
   assert.deepEqual(JSON.parse(renderJson(result)), result);
 });
 
-test('打包元数据：locale 文案完整、detail 文件存在、icon 合法且 ≤256KiB', () => {
+test('插件包元数据：locale 文案完整、detail 文件存在、icon 合法且 ≤256KiB', () => {
+  const pluginDir = path.join(root, 'packages/dsh-deai');
   for (const lang of ['zh', 'en']) {
-    const locale = JSON.parse(read(`locale/${lang}.json`));
+    const locale = JSON.parse(readFileSync(path.join(pluginDir, `locale/${lang}.json`), 'utf8'));
     assert.ok(locale.meta.title.length > 0);
     assert.ok(locale.meta.description.length > 20);
-    assert.equal(locale.meta.detail, 'docs/DETAIL.md');
-    assert.ok(existsSync(path.join(root, locale.meta.detail)), 'detail 文件必须存在');
+    assert.ok(existsSync(path.join(pluginDir, locale.meta.detail)), 'detail 文件必须存在');
   }
-  const icon = path.join(root, 'assets/icon.png');
+  const icon = path.join(pluginDir, 'assets/icon.png');
   const size = statSync(icon).size;
   assert.ok(size > 100 && size <= 256 * 1024, `icon 大小异常：${size}`);
   const head = readFileSync(icon).subarray(0, 8).toString('hex');
   assert.equal(head, '89504e470d0a1a0a', 'icon 必须是 PNG');
+  const plugin = JSON.parse(read('packages/dsh-deai/package.json'));
+  assert.equal(plugin.exports['./icon'], './assets/icon.png');
+  assert.equal(plugin.exports['./rewrite'], './lib/rewrite.js');
+  assert.equal(plugin.exports['./scan'], './lib/scan.js');
+  assert.equal(plugin.icon, './assets/icon.png');
   const pkg = JSON.parse(read('package.json'));
-  assert.equal(pkg.exports['./icon'], './assets/icon.png');
   assert.equal(pkg.exports['./rewrite'], './lib/rewrite.js');
-  assert.equal(pkg.icon, './assets/icon.png');
+  assert.equal(pkg.exports['./scan'], './lib/scan.js');
+  assert.equal(pkg.exports['./cli'], './lib/cli.js');
+  assert.equal(pkg.dsh, undefined);
 });
 
-test('发布物齐全：README、CHANGELOG、LICENSE、CONTRIBUTING、CI', () => {
-  for (const rel of ['README.md', 'README.en.md', 'CHANGELOG.md', 'LICENSE', 'CONTRIBUTING.md', 'docs/DETAIL.md', 'docs/DESIGN.md', '.github/workflows/ci.yml']) {
+test('仓库发布物齐全：README、CHANGELOG、LICENSE、CONTRIBUTING、CI', () => {
+  for (const rel of ['README.md', 'README.en.md', 'CHANGELOG.md', 'LICENSE', 'CONTRIBUTING.md', 'docs/README.md', 'docs/guide.html', 'skills/README.md', '.github/workflows/ci.yml']) {
     assert.ok(existsSync(path.join(root, rel)), `缺少 ${rel}`);
   }
   const license = read('LICENSE');

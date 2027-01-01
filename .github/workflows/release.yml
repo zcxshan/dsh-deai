@@ -20,10 +20,11 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - run: npm run validate:skills
       - name: Pack tarballs
         run: |
           mkdir -p dist
-          npm pack --pack-destination dist
+          (cd packages/dsh-deai && npm pack --pack-destination "$GITHUB_WORKSPACE/dist")
           cp dist/dsh-deai-*.tgz dist/dsh-deai.tgz
           ls -la dist
       - name: Create GitHub Release

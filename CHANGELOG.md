@@ -4,8 +4,21 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- **`xcskill-hub` skill**: host-agnostic entry point and auto-router for the installed Agent Skills catalog (78 skills, 72 routing rules); zero-dependency `scripts/route.mjs` with text/JSON/list output; text references and a generated searchable handbook at `docs/guide.html` (`npm run build:guide`).
+- **37 Firecrawl skills** installed into the local catalog via `firecrawl setup core|build|workflows -g` (documented by `xcskill-hub`, not vendored in this repository).
+- `scripts/validate-skills.mjs` (`npm run validate:skills`): SKILL.md frontmatter, host-independence checks for `xcskill-hub` and `de-ai-flavor/SKILL.md`, routing.json schema and example routing.
+- Tests for routing, CLI, skill neutrality, plugin package metadata and synced copies (`npm test`, 65 tests).
+
 ### Changed
 
+- **Repository is now a skills-first monorepo**: root package renamed from `dsh-deai` to `myall-skills` (CLI/lib/exports only; no `dsh` fields, no bundle or plugin registration). The DeepSeek Harness adapter moved to `packages/dsh-deai/` (separate package `dsh-deai`, imports core from `myall-skills` sources synced at build time, bundles the `de-ai-flavor` skill).
+- **`de-ai-flavor` is host-agnostic**: CLI command and binary renamed to `de-ai-flavor`; skill text no longer mentions DSH tools; scanner works standalone from `skills/de-ai-flavor/lib/cli.js` or `lib/cli.js`.
+- **`dsh-skill-hub` renamed to `xcskill-hub`**: rules are host-neutral, cover community + Firecrawl skills, examples route to their own rule, and pointers to DSH internals were removed; manual-only skills are described without DSH-specific terms.
+- `scripts/sync-skill-lib.mjs` now syncs root `lib/` into both the skill and the plugin package (including a copy of the skill inside the plugin).
+- `scripts/build-guide.mjs` rewritten to render `routing.json`, `skills.md`, `workflows.md` and rewrite patterns into `docs/guide.html`.
+- README (zh/en), CONTRIBUTING, CHANGELOG and skills/README updated for the monorepo layout.
 - **Repo organized as a multi-artifact hub**: the README (zh/en) now opens with a catalog of everything this repo ships (skill, DSH plugin, CLI/library) with install commands and status; added `skills/README.md` and a "Repo layout & adding artifacts" section in `CONTRIBUTING.md`.
 - **New skill scaffold**: `node scripts/new-skill.mjs <name>` creates a self-contained `skills/<name>/SKILL.md` with the required frontmatter and placeholders.
 - Added GitHub issue templates (bug report, misjudged sample) and a pull request template.

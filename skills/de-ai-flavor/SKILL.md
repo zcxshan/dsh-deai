@@ -1,6 +1,6 @@
 ---
 name: de-ai-flavor
-description: Use when the user asks to remove AI flavor (去 AI 味 / 去AI味 / 降AI味), humanize model-generated text, rewrite a draft that reads templated, generic, or AI-sounding (AI腔 / 机器味), or review writing for stock phrases, formulaic structure, and uniform rhythm. Diagnose first (deai_scan tool in DSH, or the bundled zero-dependency scanner), rewrite structure → rhythm → wording instead of swapping synonyms, then rescan to verify meaning is intact.
+description: Use when the user asks to remove AI flavor (去 AI 味 / 去AI味 / 降AI味), humanize model-generated text, rewrite a draft that reads templated, generic, or AI-sounding (AI腔 / 机器味), or review writing for stock phrases, formulaic structure, and uniform rhythm. Diagnose first with the bundled zero-dependency scanner (node lib/cli.js scan), rewrite structure → rhythm → wording instead of swapping synonyms, then rescan to verify meaning is intact.
 ---
 
 # 去 AI 味：把模板化文本写回具体的人话
@@ -21,13 +21,7 @@ description: Use when the user asks to remove AI flavor (去 AI 味 / 去AI味 /
 
 ### 1. 先诊断，不凭感觉
 
-**在 DSH 里**，调用 `deai_scan` 工具：
-
-```
-deai_scan({ text: "<待改写的全文>", profile: "general" })
-```
-
-**在其他环境里**（Claude Code / Codex / Cursor / OpenClaw 等没有 `deai_scan` 工具的宿主），运行本 skill 自带的扫描器（零依赖，只要本机有 Node.js；`<本 skill 目录>` 指本文件所在目录）：
+运行本 skill 自带的扫描器（零依赖，只要本机有 Node.js；`<本 skill 目录>` 指本文件所在目录）：
 
 ```bash
 # 把待改写文本存成文件后扫描，输出 Markdown 报告
@@ -36,7 +30,7 @@ node <本 skill 目录>/lib/cli.js scan draft.md --profile general
 # 管道输入
 cat draft.md | node <本 skill 目录>/lib/cli.js scan - --profile general
 
-# 机器可读结果（字段与 deai_scan 一致：score / risk / findings / metrics）
+# 机器可读结果（纯 JSON：score / risk / findings / metrics）
 node <本 skill 目录>/lib/cli.js scan draft.md --json
 ```
 
@@ -95,7 +89,7 @@ node <本 skill 目录>/lib/cli.js scan draft.md --json
 
 ### 4. 复扫并交付
 
-对改写后的文本再调用一次 `deai_scan`（同一个 `profile`；没有该工具时用第 1 步的 `node <本 skill 目录>/lib/cli.js scan rewritten.md --profile ...`）：
+对改写后的文本用第 1 步同一个命令再扫一次（同一个 `profile`）：`node <本 skill 目录>/lib/cli.js scan rewritten.md --profile ...`
 
 - 对比改写前后的 `score` 与 `risk`，向用户报告：`改写前 72（高）→ 改写后 18（低）`；
 - 如果复扫仍是 `high`，看最大的结构性扣分项，再修一轮（最多两轮）；不要无限打磨；
@@ -140,8 +134,8 @@ node <本 skill 目录>/lib/cli.js scan draft.md --json
 
 需要更多中英对照例句时，读 `references/rewrite-patterns.md`（位于本 skill 目录下）。
 
-## 插件不可用时
+## 没有扫描器时
 
-- 没有 `deai_scan` 工具：用本 skill 自带的 `lib/cli.js`（见第 1 步）；本机连 Node.js 都没有时，直接按上面的规则诊断与重写。
+- 本机连 Node.js 都没有时，直接按上面的规则诊断与重写。
 - `lib/cli.js fix` 只做确定性的套话替换和标点收敛，不能代替重写；主力改写始终由你按本 skill 完成。
-- 若本机另外装了命令行版本，也可以 `dsh-deai scan <file>` / `dsh-deai rewrite <file>` 生成诊断与改写指令。
+- 需要在终端里单独取诊断或改写指令时，也可以用 `node <本 skill 目录>/lib/cli.js scan <file>` 或 `node <本 skill 目录>/lib/cli.js rewrite <file>`。

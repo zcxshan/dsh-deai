@@ -1,52 +1,45 @@
 {
-  "name": "dsh-deai",
+  "name": "myall-skills",
   "version": "0.1.0",
-  "description": "DSH 去 AI 味插件：内置 de-ai-flavor skill 与零模型调用的中英双语扫描器。不是换词，而是把话写回人话。",
+  "description": "Agent Skills 集合（monorepo）：以 skills/* 为主体的技能库，含去 AI 味技能 de-ai-flavor（自带零依赖离线扫描器）、技能总入口 xcskill-hub，以及可选宿主包 packages/dsh-deai。",
   "type": "module",
-  "main": "./lib/index.js",
+  "main": "./lib/cli.js",
   "exports": {
-    ".": "./lib/index.js",
     "./scan": "./lib/scan.js",
     "./rewrite": "./lib/rewrite.js",
+    "./render": "./lib/render.js",
+    "./lexicons": "./lib/lexicons.js",
     "./cli": "./lib/cli.js",
-    "./package.json": "./package.json",
-    "./cordis.patch.yml": "./cordis.patch.yml",
-    "./locale/*.json": "./locale/*.json",
-    "./skills/*": "./skills/*",
-    "./icon": "./assets/icon.png"
+    "./package.json": "./package.json"
   },
   "bin": {
-    "dsh-deai": "./lib/cli.js"
+    "de-ai-flavor": "./lib/cli.js"
   },
   "files": [
     "lib",
     "skills",
+    "scripts",
     "docs",
-    "locale",
-    "assets",
-    "cordis.patch.yml",
     "README.md",
     "README.en.md",
     "CHANGELOG.md",
-    "PUBLISHING.md",
-    "LICENSE",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "LICENSE"
   ],
   "scripts": {
     "pretest": "node scripts/sync-skill-lib.mjs",
     "test": "node --test test/*.test.mjs",
     "sync:skill": "node scripts/sync-skill-lib.mjs",
     "new:skill": "node scripts/new-skill.mjs",
+    "validate:skills": "node scripts/validate-skills.mjs",
     "build:guide": "node scripts/build-guide.mjs",
     "scan": "node lib/cli.js scan",
     "pack:check": "npm pack --dry-run"
   },
   "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "dsh-bundle",
-    "deepseek-harness",
-    "deepseek",
+    "agent-skills",
+    "skills",
+    "ai-agents",
     "de-ai",
     "de-ai-flavor",
     "humanize",
@@ -57,26 +50,20 @@
     "去ai味",
     "润色",
     "人味",
-    "中文写作"
+    "中文写作",
+    "firecrawl"
   ],
   "author": "zcx",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zcxshan/dsh-deai.git"
+    "url": "git+https://github.com/zcxshan/myall-skills.git"
   },
-  "homepage": "https://github.com/zcxshan/dsh-deai#readme",
+  "homepage": "https://github.com/zcxshan/myall-skills#readme",
   "bugs": {
-    "url": "https://github.com/zcxshan/dsh-deai/issues"
+    "url": "https://github.com/zcxshan/myall-skills/issues"
   },
   "engines": {
-    "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-rc.3 <1.0.0"
-  },
-  "icon": "./assets/icon.png",
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    }
+    "node": "^22.19.0 || >=24.0.0"
   }
 }

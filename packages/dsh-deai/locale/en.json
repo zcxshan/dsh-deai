@@ -2,6 +2,6 @@
   "meta": {
     "title": "De-AI Flavor",
     "description": "Bundles the de-ai-flavor skill with a zero-LLM, bilingual scanner: diagnose templated writing signals, rewrite structure first, rhythm second, wording last, then rescan to verify meaning is intact. Not a synonym swapper and no promise of beating any detector.",
-    "detail": "docs/DETAIL.md"
+    "detail": "README.md"
   }
 }

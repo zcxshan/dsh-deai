@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * dsh-deai 命令行：
+ * de-ai-flavor 命令行：
  *   scan   [file]   扫描并输出体检报告（默认 Markdown，--json 输出结构化结果）
  *   fix    [file]   只做确定性的安全修正（套话替换、标点），输出修正后的文本
  *   rewrite [file]  打印一份可直接交给任意大模型的「去 AI 味改写指令 + 诊断 + 原文」
@@ -30,13 +30,13 @@ const VERSION = (() => {
   return '0.0.0';
 })();
 
-const HELP = `dsh-deai ${VERSION} — 去 AI 味体检与改写助手（零依赖、零网络）
+const HELP = `de-ai-flavor ${VERSION} — 去 AI 味体检与改写助手（零依赖、零网络）
 
 用法:
-  dsh-deai scan    [file] [选项]    扫描文本，输出模式风险分与命中证据（默认 Markdown）
-  dsh-deai fix     [file] [选项]    只做确定性修正（套话替换、感叹号/加粗），输出修正后文本
-  dsh-deai rewrite [file] [选项]    打印「改写指令 + 诊断 + 原文」，可直接交给任意大模型改写
-  dsh-deai --help | --version
+  de-ai-flavor scan    [file] [选项]    扫描文本，输出模式风险分与命中证据（默认 Markdown）
+  de-ai-flavor fix     [file] [选项]    只做确定性修正（套话替换、感叹号/加粗），输出修正后文本
+  de-ai-flavor rewrite [file] [选项]    打印「改写指令 + 诊断 + 原文」，可直接交给任意大模型改写
+  de-ai-flavor --help | --version
 
 file 省略或为 - 时从标准输入读取。
 
@@ -51,11 +51,11 @@ file 省略或为 - 时从标准输入读取。
 退出码: 0 成功；1 运行错误（如文件不存在）；2 用法错误。
 
 示例:
-  dsh-deai scan draft.md
-  dsh-deai scan draft.md --json
-  cat draft.txt | dsh-deai scan --profile academic
-  dsh-deai fix draft.md --write
-  dsh-deai rewrite draft.md --profile business > prompt.txt
+  de-ai-flavor scan draft.md
+  de-ai-flavor scan draft.md --json
+  cat draft.txt | de-ai-flavor scan --profile academic
+  de-ai-flavor fix draft.md --write
+  de-ai-flavor rewrite draft.md --profile business > prompt.txt
 `;
 
 class UsageError extends Error {}
@@ -158,7 +158,7 @@ function main(argv) {
     opts = parseArgs(argv);
   } catch (err) {
     if (err instanceof UsageError) {
-      process.stderr.write(`dsh-deai: ${err.message}\n运行 dsh-deai --help 查看用法。\n`);
+      process.stderr.write(`de-ai-flavor: ${err.message}\n运行 de-ai-flavor --help 查看用法。\n`);
       return 2;
     }
     throw err;
@@ -180,10 +180,10 @@ function main(argv) {
     return 0;
   } catch (err) {
     if (err instanceof UsageError) {
-      process.stderr.write(`dsh-deai: ${err.message}\n运行 dsh-deai --help 查看用法。\n`);
+      process.stderr.write(`de-ai-flavor: ${err.message}\n运行 de-ai-flavor --help 查看用法。\n`);
       return 2;
     }
-    process.stderr.write(`dsh-deai: ${err.message}\n`);
+    process.stderr.write(`de-ai-flavor: ${err.message}\n`);
     return 1;
   }
 }

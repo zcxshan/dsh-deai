@@ -44,3 +44,9 @@ test('skill 目录自包含：SKILL.md 引用的文件都在 skill 目录内', (
   // 不应引用仓库里 skill 目录之外的路径（npx skills add / ClawHub 只拷贝 skill 目录）
   assert.ok(!/\.\.\/\.\.\/lib/.test(skillMd), 'SKILL.md 不应引用 skill 目录之外的 ../lib');
 });
+
+test('de-ai-flavor 技能不依赖任何宿主或 DSH 工具', () => {
+  const skillMd = readFileSync(join(skillDir, 'SKILL.md'), 'utf8');
+  assert.ok(!/\bdsh\b|deepseek|deai_scan/i.test(skillMd), 'SKILL.md 不应出现宿主或 DSH 工具字样');
+  assert.ok(skillMd.includes('node <本 skill 目录>/lib/cli.js'));
+});

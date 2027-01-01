@@ -11,8 +11,20 @@ const fixture = (name) => join(here, 'fixtures', name);
 test('CLI --help 输出版本与用法', () => {
   const r = spawnSync(process.execPath, [cli, '--help'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
-  assert.ok(r.stdout.includes('dsh-deai'));
+  assert.ok(r.stdout.includes('de-ai-flavor'));
   assert.ok(r.stdout.includes('scan'));
+});
+
+test('CLI 不再使用旧宿主品牌名', () => {
+  const r = spawnSync(process.execPath, [cli, '--help'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(!/dsh|deepseek|harness/i.test(r.stdout + r.stderr));
+});
+
+test('用法错误时 stderr 带 de-ai-flavor 前缀', () => {
+  const r = spawnSync(process.execPath, [cli, 'scan', '--profile', 'bogus'], { encoding: 'utf8' });
+  assert.equal(r.status, 2);
+  assert.ok(r.stderr.includes('de-ai-flavor:'));
 });
 
 test('CLI scan --json 输出可解析的结果', () => {

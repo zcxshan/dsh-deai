@@ -1,0 +1,2990 @@
+{
+  "schema": 1,
+  "generated": "2026-12-31",
+  "updated": "2027-01-01",
+  "source": "本机 ~/.agents/skills（通用技能 41 个，含本仓库 de-ai-flavor 与 xcskill-hub）+ firecrawl-cli 1.32.0 安装的 37 个 firecrawl 技能；合计 78 个。仅路由到技能名；需要手动 /name 调用的 6 个技能不参与自动路由。",
+  "rules": [
+    {
+      "id": "xcskill_hub",
+      "title": "技能目录 / 我装了哪些技能 / 该用哪个",
+      "priority": 68,
+      "strong": [
+        "xcskill-hub",
+        "我装了哪些技能",
+        "装了哪些 skill",
+        "有哪些技能",
+        "技能清单",
+        "装了哪些技能",
+        "该用哪个技能",
+        "用哪个 skill",
+        "技能目录",
+        "查技能",
+        "可用技能",
+        "技能列表",
+        "技能地图",
+        "怎么用这个技能"
+      ],
+      "keywords": [
+        "技能",
+        "skill",
+        "列表",
+        "目录",
+        "路由",
+        "能力",
+        "装了"
+      ],
+      "load": [
+        "xcskill-hub"
+      ],
+      "note": "回答「装了哪些技能 / 某个技能怎么用 / 该用哪个技能」时加载本路由器；新装或删除技能后更新本技能 references 与路由表。",
+      "examples": [
+        "我装了哪些技能",
+        "帮我看看该用哪个技能",
+        "列出可用技能清单"
+      ]
+    },
+    {
+      "id": "web_design",
+      "title": "网页 / 界面设计、改版、美化、设计规范",
+      "priority": 60,
+      "strong": [
+        "网页设计",
+        "前端设计",
+        "界面设计",
+        "ui设计",
+        "ux审查",
+        "网页改版",
+        "美化页面",
+        "把页面做好看",
+        "设计规范",
+        "设计系统",
+        "响应式",
+        "可访问性",
+        "界面美化",
+        "页面太丑",
+        "布局和配色",
+        "前端界面",
+        "视觉设计",
+        "精修界面",
+        "更高级",
+        "做得更高级",
+        "优化布局",
+        "改得更好看"
+      ],
+      "keywords": [
+        "页面",
+        "布局",
+        "配色",
+        "字体",
+        "视觉",
+        "前端",
+        "样式",
+        "css",
+        "ui",
+        "ux",
+        "design",
+        "界面",
+        "美化",
+        "改版"
+      ],
+      "load": [
+        "impeccable"
+      ],
+      "note": "前端界面设计、改版、审查与设计系统由 impeccable 负责；涉及从现有网站抄设计系统时用备选 firecrawl-website-design-clone。",
+      "alternatives": [
+        {
+          "when": [
+            "提取设计系统",
+            "提取网站",
+            "配色和字体"
+          ],
+          "load": [
+            "firecrawl-website-design-clone"
+          ],
+          "note": "要从一个现有网站倒推设计规范时"
+        }
+      ],
+      "examples": [
+        "帮我把这个网页做得更高级一点",
+        "这个页面太丑了，优化一下布局和配色",
+        "帮我做一次前端界面设计审查"
+      ]
+    },
+    {
+      "id": "archify",
+      "title": "架构图 / 流程图 / 时序图 / ER 图 / Mermaid 可视化",
+      "priority": 55,
+      "strong": [
+        "archify",
+        "架构图",
+        "流程图",
+        "时序图",
+        "状态图",
+        "er图",
+        "类图",
+        "mermaid",
+        "架构可视化",
+        "数据流图",
+        "生命周期图",
+        "瀑布图",
+        "时间线图",
+        "画一张图解释",
+        "用图展示流程",
+        "画个架构"
+      ],
+      "keywords": [
+        "图",
+        "流程",
+        "架构",
+        "结构图",
+        "角色",
+        "时序",
+        "状态",
+        "关系",
+        "可视化",
+        "图表"
+      ],
+      "load": [
+        "archify"
+      ],
+      "note": "把需求、Mermaid、代码画成独立 HTML/SVG/WebM 图表或视频；先读 archify 的 SKILL.md。",
+      "examples": [
+        "把这段需求画成架构图",
+        "用 mermaid 画一个时序图",
+        "做一个可视化的流程图页面"
+      ]
+    },
+    {
+      "id": "archify_pr",
+      "title": "用图解释 git 分支 / PR / MR 改动",
+      "priority": 66,
+      "strong": [
+        "archify-pr",
+        "用图解释",
+        "图解pr",
+        "图解分支",
+        "图解改动",
+        "分支改动",
+        "mr 改动",
+        "画图解释这个 pr",
+        "把改动画出来",
+        "用图表解释改动"
+      ],
+      "keywords": [
+        "pr",
+        "mr",
+        "diff",
+        "分支",
+        "图示",
+        "改动",
+        "合并请求"
+      ],
+      "load": [
+        "archify-pr"
+      ],
+      "note": "用架构/流程/时序图讲清一个 PR 或分支改了什么；需配合 archify 画图。",
+      "examples": [
+        "用图解释一下这个 PR 的改动",
+        "画图解释这个分支改了什么",
+        "把这个 MR 的改动可视化"
+      ]
+    },
+    {
+      "id": "codebase_design",
+      "title": "模块接口设计 / 深模块 / 测试接缝",
+      "priority": 58,
+      "strong": [
+        "codebase-design",
+        "模块接口",
+        "深模块",
+        "接口设计",
+        "模块划分",
+        "可测试性",
+        "测试接缝",
+        "模块边界",
+        "加深模块",
+        "模块设计",
+        "重构接口",
+        "信息隐藏",
+        "设计词汇"
+      ],
+      "keywords": [
+        "模块",
+        "接口",
+        "重构",
+        "接缝",
+        "测试",
+        "封装",
+        "边界",
+        "设计",
+        "代码结构"
+      ],
+      "load": [
+        "codebase-design"
+      ],
+      "note": "讨论模块怎么切、接口放哪、怎么更容易测试时加载。",
+      "examples": [
+        "帮我设计这个模块的接口",
+        "这里的模块边界该怎么划分",
+        "这段代码怎么改才有测试接缝"
+      ]
+    },
+    {
+      "id": "domain_modeling",
+      "title": "领域模型 / 术语表 / ADR",
+      "priority": 57,
+      "strong": [
+        "domain-modeling",
+        "领域模型",
+        "领域术语",
+        "术语表",
+        "glossary",
+        "adr",
+        "架构决策记录",
+        "领域语言",
+        "统一语言",
+        "建立领域词汇",
+        "写一份 adr",
+        "领域边界"
+      ],
+      "keywords": [
+        "术语",
+        "领域",
+        "模型",
+        "决策",
+        "记录",
+        "文档",
+        "词汇",
+        "命名"
+      ],
+      "load": [
+        "domain-modeling"
+      ],
+      "note": "建立统一领域词汇、记录架构决策、写 GLOSSARY.md / ADR 时加载。",
+      "examples": [
+        "帮我建立这个项目的领域术语表",
+        "写一份 ADR 记录这个架构决策",
+        "梳理一下领域模型和边界"
+      ]
+    },
+    {
+      "id": "graphify",
+      "title": "代码库知识图谱 / 模块依赖 / 项目结构问答",
+      "priority": 54,
+      "strong": [
+        "graphify",
+        "知识图谱",
+        "代码库结构",
+        "模块依赖",
+        "文件关系",
+        "依赖关系",
+        "调用关系",
+        "项目结构",
+        "代码地图",
+        "仓库结构",
+        "系统关系图",
+        "谁调用了谁"
+      ],
+      "keywords": [
+        "代码库",
+        "架构",
+        "仓库",
+        "结构",
+        "依赖",
+        "关系",
+        "图谱",
+        "模块",
+        "代码",
+        "项目"
+      ],
+      "load": [
+        "graphify"
+      ],
+      "note": "把代码、文档、论文等建成持久可查询的知识图谱（graphify-out/ 已存在时优先读现成图）。",
+      "examples": [
+        "帮我分析这个仓库的模块依赖关系",
+        "这个项目的整体结构是什么",
+        "生成代码库的知识图谱"
+      ]
+    },
+    {
+      "id": "code_review",
+      "title": "两轴代码评审（规范 + 需求对照）",
+      "priority": 64,
+      "strong": [
+        "code-review",
+        "两轴审查",
+        "双轴审查",
+        "两轴代码评审",
+        "standards 对照",
+        "对照规范审查",
+        "对照需求审查",
+        "规格对照",
+        "规范与需求",
+        "审阅改动是否符合",
+        "代码一致性审查",
+        "两轴",
+        "双轴",
+        "两轴代码审查"
+      ],
+      "keywords": [
+        "审查",
+        "评审",
+        "review",
+        "规范",
+        "spec",
+        "一致性",
+        "补丁",
+        "pull request",
+        "改动",
+        "代码"
+      ],
+      "load": [
+        "code-review"
+      ],
+      "note": "从两个轴审查同一批改动：是否符合仓库规范、是否符合需求规格；会并行开子代理。",
+      "examples": [
+        "帮我做一次两轴代码审查",
+        "对照规范审查这些改动",
+        "检查这批改动是否符合规格和规范"
+      ]
+    },
+    {
+      "id": "diff_review",
+      "title": "上线前 diff / PR / 分支代码评审",
+      "priority": 63,
+      "strong": [
+        "review this pr",
+        "review my changes",
+        "look over my diff",
+        "pre-landing",
+        "审查这个 pr",
+        "审查这个分支",
+        "审一下这个 diff",
+        "看下这个 diff",
+        "检查我的改动",
+        "评审这段 diff",
+        "上线前审查",
+        "合并前检查",
+        "代码评审",
+        "帮我 review"
+      ],
+      "keywords": [
+        "review",
+        "diff",
+        "patch",
+        "补丁",
+        "改动",
+        "分支",
+        "pr",
+        "提交",
+        "合并",
+        "bug",
+        "风险"
+      ],
+      "load": [
+        "review"
+      ],
+      "note": "本地改动、分支或 PR 的落地前评审，重点找能过 CI 但会坏事的 bug。",
+      "examples": [
+        "帮我 review 这个 PR",
+        "看看我这次的改动有没有风险",
+        "上线前审一下这个 diff"
+      ]
+    },
+    {
+      "id": "pr_body",
+      "title": "写 PR 正文 / 合并请求说明",
+      "priority": 61,
+      "strong": [
+        "写 pr",
+        "pr 正文",
+        "pr 描述",
+        "pr 说明",
+        "pull request 描述",
+        "合并请求说明",
+        "pr body",
+        "帮我写个 pr",
+        "写一份合并请求描述"
+      ],
+      "keywords": [
+        "pr",
+        "正文",
+        "描述",
+        "说明",
+        "格式",
+        "变更说明",
+        "标题"
+      ],
+      "load": [
+        "pr"
+      ],
+      "note": "只生成 PR 标题与正文的格式和说明；不负责审查或合并。",
+      "examples": [
+        "帮我写一个 PR 正文",
+        "给这个 PR 写一段变更说明",
+        "按规范写 pull request 描述"
+      ]
+    },
+    {
+      "id": "plan_eng_review",
+      "title": "工程视角评审开发计划（落地 / 遗漏 / 风险）",
+      "priority": 60,
+      "strong": [
+        "plan-eng-review",
+        "技术评审",
+        "工程评审",
+        "技术审阅",
+        "tech review",
+        "technical review",
+        "检查计划是否可落地",
+        "计划可执行性",
+        "工程风险审查",
+        "把计划做好",
+        "计划里的遗漏",
+        "engineering review",
+        "plan engineering review",
+        "eng review"
+      ],
+      "keywords": [
+        "计划",
+        "方案",
+        "落地",
+        "实现",
+        "风险",
+        "遗漏",
+        "并行",
+        "现有数据",
+        "测试",
+        "工程"
+      ],
+      "load": [
+        "plan-eng-review"
+      ],
+      "note": "动手写代码前，把计划对照代码库检查遗漏和风险。",
+      "examples": [
+        "帮我做一次技术评审，看看这个计划能不能落地",
+        "检查这个实现方案有没有遗漏",
+        "plan engineering review"
+      ]
+    },
+    {
+      "id": "plan_ceo_review",
+      "title": "CEO / 创始人视角评审计划（范围 / 愿景 / 前提）",
+      "priority": 60,
+      "strong": [
+        "plan-ceo-review",
+        "ceo review",
+        "ceo 视角",
+        "战略评审",
+        "产品方向评审",
+        "重新思考这个计划",
+        "挑战前提",
+        "scope expansion",
+        "scope reduction",
+        "范围扩张",
+        "范围缩减",
+        "想得更大",
+        "这个计划够不够有野心"
+      ],
+      "keywords": [
+        "战略",
+        "范围",
+        "野心",
+        "产品",
+        "计划",
+        "前提",
+        "愿景",
+        "取舍",
+        "方向"
+      ],
+      "load": [
+        "plan-ceo-review"
+      ],
+      "note": "用创始人视角重审计划：要扩大、缩小还是保持范围。",
+      "examples": [
+        "用 CEO 视角审一下这个产品计划",
+        "这个方案是不是不够有野心，帮我做战略评审",
+        "挑战一下这个计划的前提"
+      ]
+    },
+    {
+      "id": "autoplan",
+      "title": "一条龙评审计划并做决定（CEO / 设计 / 工程 / DX）",
+      "priority": 62,
+      "strong": [
+        "autoplan",
+        "auto plan",
+        "自动评审",
+        "自动规划",
+        "一条龙评审",
+        "一次过审",
+        "全流程评审计划",
+        "帮我自动做决定",
+        "一把过计划",
+        "多视角评审计划",
+        "review plan",
+        "做决定",
+        "帮我做决定"
+      ],
+      "keywords": [
+        "计划",
+        "批准",
+        "review plan",
+        "auto review",
+        "决策",
+        "设计",
+        "工程",
+        "dx"
+      ],
+      "load": [
+        "autoplan"
+      ],
+      "note": "一个计划一次性过 CEO/设计/工程/DX 评审再由另一模型复核；需要用户批准一次计划。",
+      "examples": [
+        "用 autoplan 帮我自动评审这个计划",
+        "给这个功能做一个多视角评审计划",
+        "review plan 并帮我做决定"
+      ]
+    },
+    {
+      "id": "grilling",
+      "title": "拷问 / 压力测试想法、计划、决定",
+      "priority": 62,
+      "strong": [
+        "grilling",
+        "拷问",
+        "盘问",
+        "追问到底",
+        "质询",
+        "压力测试我的",
+        "挑战我的想法",
+        "逼问我",
+        "狠狠追问",
+        "挑刺这个方案",
+        "帮我把问题问透"
+      ],
+      "keywords": [
+        "计划",
+        "决定",
+        "想法",
+        "边界",
+        "问题",
+        "方案",
+        "压力测试"
+      ],
+      "load": [
+        "grilling"
+      ],
+      "note": "逐轮发问把计划/决定/想法问透；每轮等用户回答后再问下一轮，得到确认才动手。",
+      "examples": [
+        "用 grilling 拷问我的这个想法",
+        "帮我压力测试一下这个方案",
+        "把这些问题问透再动手"
+      ]
+    },
+    {
+      "id": "office_hours",
+      "title": "YC Office Hours：创业 / 产品点子验证与构思",
+      "priority": 56,
+      "strong": [
+        "office-hours",
+        "office hours",
+        "yc 模式",
+        "创业想法",
+        "产品点子",
+        "点子验证",
+        "需求验证",
+        "独立开发点子",
+        "副业项目",
+        "side project",
+        "创业方向",
+        "不知道做什么产品",
+        "产品构思"
+      ],
+      "keywords": [
+        "创业",
+        "点子",
+        "想法",
+        "验证",
+        "副业",
+        "用户需求",
+        "商业模式",
+        "demand",
+        "产品"
+      ],
+      "load": [
+        "office-hours"
+      ],
+      "note": "Startup 模式做需求验证六问；Builder 模式做副业/开源构思并产设计文档。",
+      "examples": [
+        "我有一个创业想法，帮我做需求验证",
+        "用 office-hours 帮我构思一个副业项目",
+        "帮我验证这个产品点子"
+      ]
+    },
+    {
+      "id": "prototype",
+      "title": "一次性原型 / 概念验证",
+      "priority": 50,
+      "strong": [
+        "prototype",
+        "一次性原型",
+        "原型验证",
+        "概念验证",
+        "做个原型",
+        "快速原型",
+        "验证设计问题",
+        "试做一个看看",
+        "丢掉的 demo",
+        "临时原型",
+        "样子原型"
+      ],
+      "keywords": [
+        "原型",
+        "验证",
+        "设计",
+        "想法",
+        "一次性",
+        "demo",
+        "逻辑",
+        "状态"
+      ],
+      "load": [
+        "prototype"
+      ],
+      "note": "为回答一个设计问题快速做一次性原型，用完即弃。",
+      "examples": [
+        "帮我做一个一次性原型验证这个设计问题",
+        "这个交互逻辑不确定，先做个原型试试",
+        "做个 prototype 看看效果"
+      ]
+    },
+    {
+      "id": "freeze",
+      "title": "冻结编辑范围（只允许改指定目录）",
+      "priority": 60,
+      "strong": [
+        "freeze",
+        "冻结编辑",
+        "冻结修改",
+        "锁定编辑",
+        "锁定目录",
+        "只允许编辑",
+        "只允许修改",
+        "限制编辑",
+        "只改这个目录",
+        "别让别人改别的",
+        "restrict edits",
+        "lock down edits",
+        "限制改动范围"
+      ],
+      "keywords": [
+        "目录",
+        "范围",
+        "限制",
+        "锁定",
+        "编辑",
+        "冻结",
+        "修改"
+      ],
+      "load": [
+        "freeze"
+      ],
+      "note": "把可编辑目录限制到指定路径，防止调试时改到无关文件。",
+      "examples": [
+        "用 freeze 把这个会话限制在这个目录内修改",
+        "只允许编辑这个模块，别动其他文件",
+        "冻结一下编辑范围"
+      ]
+    },
+    {
+      "id": "unfreeze",
+      "title": "解除编辑冻结",
+      "priority": 61,
+      "strong": [
+        "unfreeze",
+        "解除冻结",
+        "取消锁定",
+        "解除锁定",
+        "解锁编辑",
+        "允许所有目录",
+        "解除限制",
+        "恢复编辑所有目录",
+        "放开编辑范围",
+        "取消冻结",
+        "解除编辑限制",
+        "允许改所有文件",
+        "恢复编辑",
+        "取消限制"
+      ],
+      "keywords": [
+        "冻结",
+        "限制",
+        "解锁",
+        "编辑",
+        "目录",
+        "放开"
+      ],
+      "load": [
+        "unfreeze"
+      ],
+      "note": "解除 freeze 设置的目录边界，恢复全目录可编辑。",
+      "examples": [
+        "帮我 unfreeze，恢复全部目录的编辑权限",
+        "取消冻结，允许改所有文件",
+        "解除编辑限制"
+      ]
+    },
+    {
+      "id": "gstack_ship",
+      "title": "发布 / 上线 / 开 PR / 合并 PR",
+      "priority": 58,
+      "strong": [
+        "gstack-ship",
+        "gstack ship",
+        "ship it",
+        "提交 pr 并合并",
+        "开个 pr",
+        "创建 pr",
+        "提个 pr",
+        "打开 pull request",
+        "合并并部署",
+        "上线这个改动",
+        "push to main",
+        "发版",
+        "发布上线",
+        "直接发布",
+        "合并部署",
+        "发布吧"
+      ],
+      "keywords": [
+        "发布",
+        "部署",
+        "上线",
+        "合并",
+        "release",
+        "交付",
+        "生产",
+        "ship",
+        "pr"
+      ],
+      "load": [
+        "gstack-ship"
+      ],
+      "note": "代码就绪后的发布/开 PR/合并/上线流程；只在用户明确要求时合并或推送。",
+      "examples": [
+        "代码准备好了，帮我把这个 PR 合并并上线",
+        "开个 PR 并发布",
+        "ship it"
+      ]
+    },
+    {
+      "id": "gstack_upgrade",
+      "title": "升级 gstack 工具",
+      "priority": 64,
+      "strong": [
+        "gstack-upgrade",
+        "升级 gstack",
+        "更新 gstack",
+        "gstack 新版本",
+        "gstack 升级",
+        "升级 gstack 工具",
+        "更新 gstack 工具",
+        "gstack 有更新吗",
+        "升级这套工具",
+        "gstack 最新版本"
+      ],
+      "keywords": [
+        "gstack",
+        "升级",
+        "更新",
+        "版本",
+        "工具"
+      ],
+      "load": [
+        "gstack-upgrade"
+      ],
+      "note": "检测 gstack 是全局还是内置安装，升级并展示更新内容。",
+      "examples": [
+        "帮我升级 gstack 到最新版",
+        "看看 gstack 有没有更新",
+        "更新 gstack 工具"
+      ]
+    },
+    {
+      "id": "captain",
+      "title": "crew / 多 worker 协作与预算",
+      "priority": 57,
+      "strong": [
+        "captain",
+        "run the crew",
+        "set up a captain",
+        "start workers",
+        "run agents in parallel",
+        "crew",
+        "多 worker",
+        "分派 workers",
+        "开一个团队来干活",
+        "多个代理并行",
+        "代理团队协作",
+        "每日预算干活",
+        "给项目组几个 worker",
+        "找几个 agent 一起干"
+      ],
+      "keywords": [
+        "worker",
+        "代理",
+        "预算",
+        "团队",
+        "并行",
+        "crew",
+        "协作"
+      ],
+      "load": [
+        "captain"
+      ],
+      "note": "由 Captain 启 worker、按日预算控制并让每个 worker 自己落改动。",
+      "examples": [
+        "帮我用 crew 起几个 worker 协作做这个项目",
+        "设置一个 captain 管理多个 worker",
+        "run the crew 并给个每日预算"
+      ]
+    },
+    {
+      "id": "hyperframes",
+      "title": "做 / 改 / 渲染视频（HyperFrames HTML 视频）",
+      "priority": 55,
+      "strong": [
+        "hyperframes",
+        "做视频",
+        "做动画",
+        "渲染视频",
+        "宣传片",
+        "产品视频",
+        "教程视频",
+        "竖屏视频",
+        "动态图形",
+        "音乐视频",
+        "视频合成",
+        "一条视频",
+        "剪一个视频",
+        "生成视频",
+        "做一条片子",
+        "视频动画"
+      ],
+      "keywords": [
+        "成片",
+        "渲染",
+        "动画",
+        "视频",
+        "画面",
+        "字幕",
+        "音频",
+        "片子",
+        "体积",
+        "explainer"
+      ],
+      "load": [
+        "hyperframes"
+      ],
+      "note": "HyperFrames：先读此技能，用 HTML 做可渲染的视频；素材、CLI、组件各有专门技能。",
+      "examples": [
+        "用 hyperframes 做一条产品宣传片",
+        "帮我做一段 30 秒的视频动画",
+        "把这段文字做成竖屏视频"
+      ]
+    },
+    {
+      "id": "hyperframes_cli",
+      "title": "HyperFrames CLI：搭项目 / 检查帧 / 预览 / 渲染",
+      "priority": 66,
+      "strong": [
+        "hyperframes-cli",
+        "hyperframes cli",
+        "检查帧",
+        "预览 hyperframes",
+        "渲染 hyperframes",
+        "hyperframes 渲染",
+        "hyperframes 预览",
+        "套脚手架",
+        "搭建 hyperframes 项目",
+        "项目历史",
+        "逐帧检查",
+        "scaffold 项目"
+      ],
+      "keywords": [
+        "hyperframes",
+        "渲染",
+        "预览",
+        "项目",
+        "帧",
+        "脚手架",
+        "时间线",
+        "cli",
+        "命令"
+      ],
+      "load": [
+        "hyperframes-cli"
+      ],
+      "note": "HyperFrames 的命令行操作：脚手架、帧检查、时间线编辑、预览、渲染、分享与项目历史。",
+      "examples": [
+        "用 hyperframes cli 帮我检查每一帧",
+        "帮我搭建 hyperframes 项目并渲染",
+        "hyperframes 项目历史怎么查"
+      ]
+    },
+    {
+      "id": "hyperframes_registry",
+      "title": "HyperFrames 现成组件 / 区块 / 转场 / 字幕 / 图表",
+      "priority": 65,
+      "strong": [
+        "hyperframes-registry",
+        "现成组件",
+        "现成区块",
+        "现成模版",
+        "转场效果",
+        "标题卡",
+        "字幕样式",
+        "镜头预设",
+        "找组件",
+        "hyperframes 组件",
+        "hyperframes 注册表",
+        "组件库",
+        "动画组件",
+        "视频组件",
+        "叠加层",
+        "叠层效果",
+        "hyperframes registry",
+        "registry",
+        "转场"
+      ],
+      "keywords": [
+        "组件",
+        "区块",
+        "转场",
+        "叠层",
+        "标题",
+        "字幕",
+        "图表",
+        "地图",
+        "镜头",
+        "3d",
+        "素材"
+      ],
+      "load": [
+        "hyperframes-registry"
+      ],
+      "note": "约 450 个现成 HyperFrames blocks/组件，可编辑源码现拿现用；先加载再挑。",
+      "examples": [
+        "在 hyperframes registry 里找一个转场组件",
+        "有没有现成的字幕样式和标题卡",
+        "帮我找可以用的动画组件"
+      ]
+    },
+    {
+      "id": "slideshow",
+      "title": "幻灯片 / 交互式演示 / 演讲者模式",
+      "priority": 62,
+      "strong": [
+        "slideshow",
+        "幻灯片",
+        "演示文稿",
+        "演讲者模式",
+        "交互式演示",
+        "网页演示",
+        "演示模式",
+        "现场演示",
+        "演讲模式",
+        "翻页演示",
+        "做一份演示",
+        "放映"
+      ],
+      "keywords": [
+        "演示",
+        "展示",
+        "演讲",
+        "放映",
+        "页面",
+        "大纲",
+        "幻灯片"
+      ],
+      "load": [
+        "slideshow"
+      ],
+      "note": "用 HyperFrames present 做可现场演示的幻灯片（非成片视频）；成片走 hyperframes。",
+      "alternatives": [
+        {
+          "when": [
+            "视频",
+            "成片",
+            "渲染"
+          ],
+          "load": [
+            "hyperframes"
+          ],
+          "note": "要导出视频成片时改用 HyperFrames"
+        }
+      ],
+      "examples": [
+        "帮我做一份交互式幻灯片",
+        "做一个带演讲者模式的网页演示",
+        "把这份大纲做成演示文稿"
+      ]
+    },
+    {
+      "id": "reverse_any_video",
+      "title": "复刻 / 逆向还原一个视频为可编辑项目",
+      "priority": 64,
+      "strong": [
+        "reverse-any-video",
+        "复刻视频",
+        "复刻这个视频",
+        "照着这个视频做",
+        "模仿这个视频",
+        "还原这个视频",
+        "重建这个视频",
+        "逆向视频",
+        "视频逆向",
+        "仿造这个视频",
+        "复制这个视频的效果",
+        "复刻这段视频",
+        "仿做一条",
+        "倒推成",
+        "可编辑工程",
+        "还原成可编辑",
+        "逆向还原",
+        "可编辑"
+      ],
+      "keywords": [
+        "视频",
+        "复刻",
+        "重建",
+        "还原",
+        "原片",
+        "逐帧",
+        "模仿",
+        "成片"
+      ],
+      "load": [
+        "reverse-any-video"
+      ],
+      "note": "把任意视频文件逆向重建为可编辑 HyperFrames 项目，并逐帧对照原片。",
+      "examples": [
+        "帮我复刻这个视频",
+        "照着这个视频做一条一样的",
+        "把这个视频倒推成可编辑工程"
+      ]
+    },
+    {
+      "id": "style_sampling",
+      "title": "按某个视频风格做新的一期",
+      "priority": 63,
+      "strong": [
+        "style-sampling",
+        "风格做一集",
+        "按这个风格",
+        "视频风格",
+        "做一期",
+        "同款风格",
+        "风格采样",
+        "新的一集",
+        "做一集",
+        "系列视频",
+        "金融解说",
+        "拼贴解说",
+        "科普解说",
+        "3d 解说",
+        "按这个片的风格"
+      ],
+      "keywords": [
+        "风格",
+        "一集",
+        "系列",
+        "片头",
+        "分镜",
+        "解说",
+        "节奏"
+      ],
+      "load": [
+        "style-sampling"
+      ],
+      "note": "从一条成熟视频风格出发，为你的主题做新一期节目。",
+      "examples": [
+        "按这个视频的风格做一期科普解说",
+        "用 style-sampling 给这个主题做一集",
+        "照着这个系列风格做新的一集"
+      ]
+    },
+    {
+      "id": "remotion_to_hyperframes",
+      "title": "Remotion / Lottie / Manim / Three.js 等迁到 HyperFrames",
+      "priority": 66,
+      "strong": [
+        "remotion-to-hyperframes",
+        "remotion",
+        "迁移到 hyperframes",
+        "转成 hyperframes",
+        "搬进 hyperframes",
+        "lottie",
+        "manim",
+        "motion canvas",
+        "after effects",
+        "three.js 动画",
+        "p5.js",
+        "已有视频代码",
+        "旧视频工程迁移",
+        "渲染代码迁移"
+      ],
+      "keywords": [
+        "迁移",
+        "视频",
+        "动画",
+        "转换",
+        "代码",
+        "工程",
+        "逐帧"
+      ],
+      "load": [
+        "remotion-to-hyperframes"
+      ],
+      "note": "把已有视频代码/脚本文案导入 HyperFrames 并按帧对照验收。",
+      "examples": [
+        "把这个 Remotion 项目迁移到 HyperFrames",
+        "帮我把 Lottie 动画搬进 hyperframes",
+        "把 Manim 渲染迁移过来并逐帧核对"
+      ]
+    },
+    {
+      "id": "figma",
+      "title": "把 Figma 设计 / 品牌素材带进视频",
+      "priority": 61,
+      "strong": [
+        "figma",
+        "figma 设计稿",
+        "figma 文件",
+        "设计稿导入视频",
+        "品牌 token",
+        "设计令牌",
+        "figma 组件"
+      ],
+      "keywords": [
+        "设计稿",
+        "设计",
+        "素材",
+        "品牌",
+        "标志",
+        "logo",
+        "视频",
+        "令牌"
+      ],
+      "load": [
+        "figma"
+      ],
+      "note": "把 Figma 的设计、组件、品牌 token 渲染进 HyperFrames 视频。",
+      "examples": [
+        "把这个 Figma 设计稿用到视频里",
+        "从 figma 导入品牌 token",
+        "用 figma 的设计做片头"
+      ]
+    },
+    {
+      "id": "media_use",
+      "title": "视频素材：配乐 / 音效 / 配音 / 图片 / 图标 / 调色",
+      "priority": 56,
+      "strong": [
+        "media-use",
+        "影视配乐",
+        "找配乐",
+        "背景音乐",
+        "音效",
+        "配音",
+        "找图片",
+        "找图标",
+        "找素材",
+        "生成素材",
+        "音频素材",
+        "抠图",
+        "调色",
+        "找视频素材",
+        "生成图片",
+        "logo 设计",
+        "免版权",
+        "旁白配音",
+        "声音素材"
+      ],
+      "keywords": [
+        "音乐",
+        "图片",
+        "图标",
+        "素材",
+        "视频",
+        "音频",
+        "旁白",
+        "镜头",
+        "封面"
+      ],
+      "load": [
+        "media-use"
+      ],
+      "note": "为视频找或做音乐、音效、图片、图标、logo、配音、头像、生成视频、字幕、抠图、调色，并混音。",
+      "examples": [
+        "帮我找一段免版权的背景音乐",
+        "给这条视频配音并加音效",
+        "帮我找配图、图标和调色方案"
+      ]
+    },
+    {
+      "id": "agent_wrapped",
+      "title": "个人年度回顾 / Wrapped 视频",
+      "priority": 67,
+      "strong": [
+        "agent-wrapped",
+        "wrapped",
+        "年度回顾",
+        "年终回顾",
+        "年度总结视频",
+        "年度视频",
+        "高光回顾",
+        "今年的回顾",
+        "年度报告视频",
+        "个人年度视频",
+        "年终盘点视频",
+        "我的年度高光"
+      ],
+      "keywords": [
+        "回顾",
+        "年终",
+        "年度",
+        "视频",
+        "报告",
+        "记忆",
+        "年度总结",
+        "高光"
+      ],
+      "load": [
+        "agent-wrapped"
+      ],
+      "note": "用本地 agent 历史、记忆或给出的笔记生成可编辑年度回顾视频。",
+      "examples": [
+        "帮我做一个我的年度总结 Wrapped 视频",
+        "用本地记录生成年度回顾",
+        "做一条年终高光回顾视频"
+      ]
+    },
+    {
+      "id": "reverse_engineering",
+      "title": "逆向工程：二进制 / APK / 固件 / Electron / JS 包",
+      "priority": 58,
+      "strong": [
+        "reverse-engineer-anything",
+        "逆向工程",
+        "逆向分析",
+        "反编译",
+        "二进制分析",
+        "固件分析",
+        "逆向 apk",
+        "分析这个 exe",
+        "看看这个 exe",
+        "分析二进制",
+        "动态分析",
+        "静态分析",
+        "脱壳",
+        "逆向固件",
+        "逆向可执行文件",
+        "分析这个 apk",
+        "看看这个固件",
+        "逆向一个程序",
+        "固件",
+        "exe",
+        "apk",
+        "mach-o",
+        "二进制程序"
+      ],
+      "keywords": [
+        "exe",
+        "apk",
+        "pe",
+        "mach-o",
+        "elf",
+        "固件",
+        "二进制",
+        "反汇编",
+        "逆向",
+        "可执行文件",
+        "反编译",
+        "源码还原",
+        "electron",
+        "加壳"
+      ],
+      "load": [
+        "reverse-engineer-anything"
+      ],
+      "note": "REA 的逆向流程：分析 native / managed / Electron / 固件 / 浏览器目标并保留证据；需要本地 REA 环境。",
+      "examples": [
+        "帮我逆向分析这个 exe 是干什么的",
+        "反编译这个 APK 看看里面有什么",
+        "分析这块固件的结构和行为"
+      ]
+    },
+    {
+      "id": "research",
+      "title": "一手来源调研并沉淀 Markdown 报告",
+      "priority": 52,
+      "strong": [
+        "research",
+        "调研报告",
+        "调研一下",
+        "写调研报告",
+        "行业研究",
+        "一手来源",
+        "查资料并整理",
+        "调查一个问题",
+        "事实核查",
+        "资料搜集",
+        "深度调研",
+        "做背景研究",
+        "research 一下"
+      ],
+      "keywords": [
+        "研究",
+        "资料",
+        "来源",
+        "报告",
+        "调查",
+        "核实",
+        "文献",
+        "行业",
+        "整理"
+      ],
+      "load": [
+        "research"
+      ],
+      "note": "针对问题查高可信一手来源并把发现整理成仓库里的 Markdown；需要网页工具配合。",
+      "examples": [
+        "帮我调研一下这个问题并写报告",
+        "针对这个主题做一手来源研究",
+        "查资料整理成一份调研报告"
+      ]
+    },
+    {
+      "id": "writing_for_agents",
+      "title": "编写 / 修改 skill 与 agent 文档",
+      "priority": 65,
+      "strong": [
+        "writing-for-agents",
+        "写 skill",
+        "编写技能",
+        "修改技能",
+        "写技能",
+        "改 skill",
+        "给 agent 写文档",
+        "给智能体写文档",
+        "agents.md",
+        "claude.md",
+        "技能编写",
+        "写技能文档",
+        "优化技能描述",
+        "写 agent 指令",
+        "agent 文档",
+        "写一个 agent 文档",
+        "skill 写法",
+        "修改一个 skill",
+        "新的 skill",
+        "写一个 skill",
+        "写个 skill",
+        "编写 skill"
+      ],
+      "keywords": [
+        "skill",
+        "agent",
+        "文档",
+        "技能",
+        "指引",
+        "提示词",
+        "说明",
+        "编写",
+        "触发",
+        "写法"
+      ],
+      "load": [
+        "writing-for-agents"
+      ],
+      "note": "写 skill、AGENTS.md / CLAUDE.md 等面向 agent 的文档时加载；改本仓库还要读 CONTRIBUTING 与 skills/README。",
+      "examples": [
+        "帮我给这个仓库写一个 agent 文档",
+        "修改一个 skill 的写法，让它更容易被触发",
+        "给我写一个新的 skill"
+      ]
+    },
+    {
+      "id": "de_ai",
+      "title": "去 AI 味 / 把模板化文字改回人话",
+      "priority": 64,
+      "strong": [
+        "de-ai-flavor",
+        "去 ai 味",
+        "去ai味",
+        "降 ai 味",
+        "降ai味",
+        "去 ai 感",
+        "ai 味",
+        "ai味",
+        "机器味",
+        "ai 腔",
+        "ai腔",
+        "人味",
+        "去除模板化",
+        "模板化文本",
+        "像人写的",
+        "更像人写",
+        "套话太多",
+        "写得像 ai"
+      ],
+      "keywords": [
+        "改写",
+        "润色",
+        "模板化",
+        "套话",
+        "腔调",
+        "文本",
+        "写作",
+        "降重",
+        "去味",
+        "改稿"
+      ],
+      "load": [
+        "de-ai-flavor"
+      ],
+      "note": "先用自带零依赖扫描器诊断，再按结构→节奏→用词重写，复扫验证原意未丢。",
+      "examples": [
+        "帮我把这段文字去 AI 味",
+        "把这段套话改得更像人写的",
+        "这段产品介绍机器味太重，帮我重写"
+      ]
+    },
+    {
+      "id": "firecrawl_core",
+      "title": "Firecrawl 通用入口：实时网页任务",
+      "priority": 50,
+      "strong": [
+        "实时网页任务",
+        "网页数据任务",
+        "抓取网站数据",
+        "网页自动化",
+        "firecrawl-cli",
+        "firecrawl 怎么用",
+        "实时网页",
+        "firecrawl 通用",
+        "网页抓取任务"
+      ],
+      "keywords": [
+        "网页",
+        "抓取",
+        "爬取",
+        "网站",
+        "实时",
+        "在线",
+        "链接"
+      ],
+      "load": [
+        "firecrawl"
+      ],
+      "note": "任何实时网页任务的入口技能；按具体需求下钻 scrape/search/crawl/interact 等细分子技能。本地文件走 firecrawl-parse。",
+      "alternatives": [
+        {
+          "when": [
+            "本地文件",
+            "pdf",
+            "docx",
+            "xlsx",
+            "文件路径"
+          ],
+          "load": [
+            "firecrawl-parse"
+          ],
+          "note": "输入是本地文件而不是网址时"
+        }
+      ],
+      "examples": [
+        "用 firecrawl 做一次实时网页任务",
+        "帮我抓取网站数据",
+        "firecrawl 怎么用在网页数据任务里"
+      ]
+    },
+    {
+      "id": "firecrawl_search",
+      "title": "Firecrawl 网页搜索：找来源、摘录、检索网页",
+      "priority": 72,
+      "strong": [
+        "firecrawl-search",
+        "网页搜索",
+        "搜索网页",
+        "网上搜索",
+        "搜一下",
+        "网络搜索",
+        "搜索来源",
+        "找来源",
+        "搜索资料",
+        "搜资料",
+        "检索网页",
+        "搜相关信息",
+        "搜一搜网页",
+        "在线搜索",
+        "网页来源",
+        "搜集资料",
+        "搜网页"
+      ],
+      "keywords": [
+        "搜索",
+        "来源",
+        "网页",
+        "资料",
+        "信息",
+        "查询",
+        "检索"
+      ],
+      "load": [
+        "firecrawl-search"
+      ],
+      "note": "用查询找网页来源、相关摘录和可选的整页内容，并发现 workflows / data APIs / indexes。",
+      "examples": [
+        "搜索网页上关于这个产品的资料",
+        "网上搜索一下最新的相关消息",
+        "帮我搜集一下这个主题的网页来源"
+      ]
+    },
+    {
+      "id": "firecrawl_scrape",
+      "title": "Firecrawl 读取已知网页 / 单页提取",
+      "priority": 72,
+      "strong": [
+        "firecrawl-scrape",
+        "读取这个网页",
+        "抓这个网页",
+        "读取网页内容",
+        "抓取单页",
+        "抓取这个页面",
+        "网页正文",
+        "提取页面内容",
+        "抓页面内容",
+        "scrape 这个页面",
+        "抓取这个链接",
+        "读一下这个链接",
+        "把网页内容抓下来",
+        "提取网页正文",
+        "抓下来",
+        "网页内容抓",
+        "抓取下来"
+      ],
+      "keywords": [
+        "页面",
+        "正文",
+        "单页",
+        "已知网页",
+        "内容",
+        "提取",
+        "链接",
+        "url"
+      ],
+      "load": [
+        "firecrawl-scrape"
+      ],
+      "note": "读取已知 URL 或执行已发现的工作流：单页 markdown / HTML / 截图 / 结构化提取。",
+      "examples": [
+        "读取这个网页的正文内容",
+        "抓取单页的数据",
+        "帮我把这个链接的网页内容抓下来"
+      ]
+    },
+    {
+      "id": "firecrawl_map",
+      "title": "Firecrawl 站点地图：列出站点 URL",
+      "priority": 73,
+      "strong": [
+        "firecrawl-map",
+        "站点地图",
+        "网站地图",
+        "列出网站的所有页面",
+        "站点所有 url",
+        "网站 url 列表",
+        "site map",
+        "网站结构",
+        "发现网站 url",
+        "找这个网站下的页面",
+        "列一下站点的页面",
+        "网站有哪些页面",
+        "列出",
+        "所有页面 url",
+        "页面列表",
+        "url 列表",
+        "列出所有页面"
+      ],
+      "keywords": [
+        "url",
+        "站点",
+        "目录",
+        "页面",
+        "链接",
+        "结构",
+        "地图"
+      ],
+      "load": [
+        "firecrawl-map"
+      ],
+      "note": "发现并列出站点的 URL，可按搜索词过滤；用于找某个具体页面的地址或看站点结构。",
+      "examples": [
+        "帮我列出这个网站的所有页面 url",
+        "生成这个站的站点地图",
+        "看看这个网站的结构和页面列表"
+      ]
+    },
+    {
+      "id": "firecrawl_crawl",
+      "title": "Firecrawl 整站 / 批量爬取多页",
+      "priority": 73,
+      "strong": [
+        "firecrawl-crawl",
+        "爬取整个网站",
+        "整站抓取",
+        "批量抓取多页",
+        "批量提取多个页面",
+        "抓取整个文档站",
+        "crawl 整个站",
+        "爬整个站",
+        "抓这个站所有页面",
+        "批量爬取",
+        "抓整个站",
+        "爬取整个站点",
+        "抓取整站",
+        "crawl",
+        "整个网站",
+        "批量抓取",
+        "抓取文档站",
+        "抓取这个文档站"
+      ],
+      "keywords": [
+        "批量",
+        "多页",
+        "整站",
+        "文档站",
+        "爬取",
+        "整个",
+        "所有页面",
+        "链接页"
+      ],
+      "load": [
+        "firecrawl-crawl"
+      ],
+      "note": "从一个站点或文档路径下批量抓取多页内容。",
+      "examples": [
+        "批量抓取这个文档站的所有页面",
+        "crawl 整个网站的内容",
+        "整站抓取下来做分析"
+      ]
+    },
+    {
+      "id": "firecrawl_download",
+      "title": "Firecrawl 下载站点 / 保存为本地离线文件",
+      "priority": 73,
+      "strong": [
+        "firecrawl-download",
+        "下载整个网站",
+        "下载站点",
+        "下载这个站",
+        "下载到本地",
+        "保存网站到本地",
+        "保存网站为本地",
+        "离线保存网页",
+        "离线文档",
+        "网站副本",
+        "把网站保存下来"
+      ],
+      "keywords": [
+        "下载",
+        "离线",
+        "本地",
+        "保存",
+        "副本",
+        "网页备份"
+      ],
+      "load": [
+        "firecrawl-download"
+      ],
+      "note": "把站点或其中一段保存为本地 markdown / 截图，做离线文档或本地副本。",
+      "examples": [
+        "把这个网站下载到本地做离线文档",
+        "保存这个站点为本地副本",
+        "下载站点以便离线查看"
+      ]
+    },
+    {
+      "id": "firecrawl_interact",
+      "title": "Firecrawl 浏览器交互：点击 / 登录 / 表单 / 翻页",
+      "priority": 74,
+      "strong": [
+        "firecrawl-interact",
+        "页面需要点击",
+        "点击页面",
+        "登录网站",
+        "需要登录才能看",
+        "填写表单",
+        "处理弹窗",
+        "无限滚动",
+        "翻页抓取",
+        "交互抓取",
+        "模拟点击",
+        "自动填表",
+        "操作浏览器抓取",
+        "下一页点不动",
+        "登录后才能看",
+        "填表",
+        "表单填好",
+        "填好表单",
+        "自动填"
+      ],
+      "keywords": [
+        "点击",
+        "登录",
+        "表单",
+        "滚动",
+        "翻页",
+        "交互",
+        "弹窗",
+        "验证码",
+        "浏览器",
+        "填表",
+        "填好"
+      ],
+      "load": [
+        "firecrawl-interact"
+      ],
+      "note": "抓取内容需要点击、填表、登录、翻页、无限滚动等实时浏览器交互时加载。",
+      "examples": [
+        "这个页面需要登录才能看，帮我抓取内容",
+        "自动点击下一页并翻页抓取",
+        "把表单填好然后抓取结果"
+      ]
+    },
+    {
+      "id": "firecrawl_monitor",
+      "title": "Firecrawl 网页监控 / 变更提醒",
+      "priority": 74,
+      "strong": [
+        "firecrawl-monitor",
+        "监控网页",
+        "监控这个页面",
+        "网页变化提醒",
+        "网站变更通知",
+        "价格变动监控",
+        "定时监控",
+        "watch 这个网页",
+        "盯一下这个页面",
+        "订阅网页更新",
+        "一有变化就提醒",
+        "有更新通知我",
+        "网页变了我怎么知道",
+        "监控这个网页",
+        "价格变化",
+        "提醒我"
+      ],
+      "keywords": [
+        "监控",
+        "提醒",
+        "变化",
+        "通知",
+        "更新",
+        "webhook",
+        "订阅",
+        "盯"
+      ],
+      "load": [
+        "firecrawl-monitor"
+      ],
+      "note": "用 webhook / email 在网页变化时告警；重复检查已知 URL 或全站 watch 用此技能。",
+      "examples": [
+        "监控这个网页的价格变化并提醒我",
+        "一有新内容就通知我",
+        "每周盯着这个页面，变了就发 webhook"
+      ]
+    },
+    {
+      "id": "firecrawl_parse",
+      "title": "Firecrawl 解析本地文件（PDF / DOCX / XLSX 等）→ Markdown",
+      "priority": 74,
+      "strong": [
+        "firecrawl-parse",
+        "解析 pdf",
+        "解析本地文件",
+        "把 pdf 转成 markdown",
+        "pdf 转 markdown",
+        "读取这个文件内容",
+        "docx 转 markdown",
+        "解析这个表格文件",
+        "本地文件解析",
+        "文件内容提取",
+        "解析 docx",
+        "解析 xlsx",
+        "读取本地文件",
+        "提取这个文档内容",
+        "本地文件",
+        "解析这个文件",
+        "解析文件",
+        "读取文件内容",
+        "文件路径"
+      ],
+      "keywords": [
+        "pdf",
+        "docx",
+        "xlsx",
+        "本地文件",
+        "markdown",
+        "文档",
+        "解析",
+        "转换",
+        "表格",
+        "内容",
+        "读取"
+      ],
+      "load": [
+        "firecrawl-parse"
+      ],
+      "note": "输入是本地文件路径而不是网址时加载：转 Markdown 或基于内容回答问题。",
+      "examples": [
+        "把这个 PDF 解析成 markdown",
+        "读取这个本地文件的内容并回答问题",
+        "帮我把这个 docx 转成 markdown"
+      ]
+    },
+    {
+      "id": "firecrawl_agent",
+      "title": "Firecrawl Agent：自主浏览网站并跨页提取结构化数据",
+      "priority": 75,
+      "strong": [
+        "firecrawl-agent",
+        "自主导航网站",
+        "自动浏览网站",
+        "跨页面提取",
+        "自主完成网页任务",
+        "自动操作网站找数据",
+        "自动浏览并提取",
+        "多页交互提取数据",
+        "自主代理浏览",
+        "让 agent 自己浏览网站"
+      ],
+      "keywords": [
+        "导航",
+        "跨页",
+        "自动",
+        "浏览",
+        "结构化数据",
+        "自主",
+        "代理"
+      ],
+      "load": [
+        "firecrawl-agent"
+      ],
+      "note": "需要自主导航或多步页面操作、又没有现成工作流或数据提供方时加载。",
+      "examples": [
+        "让 agent 自动浏览网站并提取需要的数据",
+        "跨页面自动提取结构化数据",
+        "自动操作这个网站找齐信息"
+      ]
+    },
+    {
+      "id": "firecrawl_alexandria",
+      "title": "Firecrawl Alexandria：找现成的工作流 / 数据 API / 索引",
+      "priority": 75,
+      "strong": [
+        "firecrawl-alexandria",
+        "alexandria",
+        "现成数据 api",
+        "找现成数据源",
+        "现成工作流",
+        "数据提供方",
+        "现成工具",
+        "现成索引",
+        "有没有现成的数据源",
+        "现成数据服务",
+        "现成的工作流",
+        "现成的数据源",
+        "现成的数据",
+        "现成的 api",
+        "现成的索引",
+        "现成的"
+      ],
+      "keywords": [
+        "数据源",
+        "工作流",
+        "api",
+        "索引",
+        "工具",
+        "数据 api",
+        "提供方"
+      ],
+      "load": [
+        "firecrawl-alexandria"
+      ],
+      "note": "先找现成 workflow / data API / index，再执行，不要从抓网页开始重造。",
+      "examples": [
+        "用 alexandria 找现成的数据 API",
+        "有没有现成的工作流能直接拿到结构化数据",
+        "帮我找现成的数据源和索引"
+      ]
+    },
+    {
+      "id": "firecrawl_workflows",
+      "title": "Firecrawl Workflows：聚焦场景的工作流入口",
+      "priority": 70,
+      "strong": [
+        "firecrawl-workflows",
+        "firecrawl 工作流",
+        "firecrawl 工作流",
+        "跑一个工作流",
+        "聚焦工作流",
+        "现成 workflows",
+        "workflows 技能"
+      ],
+      "keywords": [
+        "工作流",
+        "流程",
+        "workflows",
+        "场景"
+      ],
+      "load": [
+        "firecrawl-workflows"
+      ],
+      "note": "当任务是一条龙调研、文档查阅、SEO、QA、线索、招聘等聚焦场景的交付时用；具体场景还有更细技能。",
+      "examples": [
+        "用 firecrawl-workflows 跑一个调研工作流",
+        "firecrawl 工作流帮我做资料查询"
+      ]
+    },
+    {
+      "id": "firecrawl_build",
+      "title": "Firecrawl 接入产品代码（通用入口）",
+      "priority": 71,
+      "strong": [
+        "firecrawl-build",
+        "集成 firecrawl",
+        "在应用里集成",
+        "在应用里调用 firecrawl",
+        "代码里调用 firecrawl",
+        "集成网页抓取",
+        "产品里接 firecrawl",
+        "应用接入 firecrawl",
+        "接入爬虫到应用",
+        "产品代码集成 firecrawl",
+        "sdk 集成 firecrawl",
+        "firecrawl 接入",
+        "把 firecrawl 接入",
+        "firecrawl sdk",
+        "集成到应用",
+        "集成到产品",
+        "设计集成",
+        "需要 firecrawl",
+        "代码需要 firecrawl",
+        "在代码里集成",
+        "在代码里调用"
+      ],
+      "keywords": [
+        "集成",
+        "sdk",
+        "应用",
+        "代码",
+        "产品",
+        "接入",
+        "api",
+        "网页数据",
+        "能力"
+      ],
+      "load": [
+        "firecrawl-build"
+      ],
+      "note": "在应用、agent 或工作流代码里集成 Firecrawl 做搜索、抓取、提取或浏览器交互。",
+      "examples": [
+        "在我的应用里集成 Firecrawl 做网页抓取",
+        "把 Firecrawl 接入产品代码",
+        "代码里需要 Firecrawl，帮我设计集成"
+      ]
+    },
+    {
+      "id": "firecrawl_build_scrape",
+      "title": "Firecrawl 产品代码集成：/scrape 单页提取",
+      "priority": 76,
+      "strong": [
+        "firecrawl-build-scrape",
+        "集成 scrape",
+        "scrape 集成",
+        "代码集成 scrape",
+        "产品代码 scrape",
+        "应用里调用 scrape",
+        "接入 scrape 接口",
+        "集成单页提取",
+        "scrape api 集成",
+        "单页提取",
+        "scrape 单页提取",
+        "scrape 单页"
+      ],
+      "keywords": [
+        "scrape",
+        "单页",
+        "sdk",
+        "提取",
+        "markdown",
+        "结构化",
+        "集成",
+        "产品代码",
+        "应用",
+        "产品",
+        "代码",
+        "单页提取"
+      ],
+      "load": [
+        "firecrawl-build-scrape"
+      ],
+      "note": "产品代码里已有一个 URL，要接单页提取（markdown/HTML/链接/截图/元数据/结构化）。",
+      "examples": [
+        "在产品代码里集成 Firecrawl 的 scrape 单页提取",
+        "帮我接入 scrape 接口并支持结构化输出"
+      ]
+    },
+    {
+      "id": "firecrawl_build_search",
+      "title": "Firecrawl 产品代码集成：/search 搜索",
+      "priority": 76,
+      "strong": [
+        "firecrawl-build-search",
+        "集成 search",
+        "搜索接口集成",
+        "代码集成搜索",
+        "产品里接搜索",
+        "应用里调用 search",
+        "接入 search 接口",
+        "search api 集成",
+        "search 搜索接口",
+        "search 搜索",
+        "搜索接口"
+      ],
+      "keywords": [
+        "search",
+        "搜索",
+        "sdk",
+        "接口",
+        "查询",
+        "集成",
+        "产品代码",
+        "应用",
+        "产品",
+        "接入"
+      ],
+      "load": [
+        "firecrawl-build-search"
+      ],
+      "note": "应用需要搜索能力、从查询开始再按需抓取内容时加载。",
+      "examples": [
+        "在应用里集成 Firecrawl 的 search 搜索接口",
+        "把 search 接口接入产品代码"
+      ]
+    },
+    {
+      "id": "firecrawl_build_interact",
+      "title": "Firecrawl 产品代码集成：/interact 浏览器交互",
+      "priority": 76,
+      "strong": [
+        "firecrawl-build-interact",
+        "集成 interact",
+        "interact 接口",
+        "interact api",
+        "产品代码交互",
+        "应用里做浏览器交互",
+        "动态页面交互集成",
+        "集成浏览器交互",
+        "interact 浏览器交互"
+      ],
+      "keywords": [
+        "interact",
+        "交互",
+        "动态页",
+        "表单",
+        "点击",
+        "sdk",
+        "集成",
+        "产品代码",
+        "应用",
+        "接入",
+        "登录",
+        "动态页面",
+        "浏览器"
+      ],
+      "load": [
+        "firecrawl-build-interact"
+      ],
+      "note": "接 /interact 做点击、填表、分页、登录等动作；纯 /scrape 搞不定的动态页面。",
+      "examples": [
+        "在产品代码里集成 Firecrawl 的 interact 浏览器交互",
+        "应用里接入 interact 接口处理登录表单"
+      ]
+    },
+    {
+      "id": "firecrawl_build_onboarding",
+      "title": "Firecrawl 接入准备：API Key / SDK / 环境变量",
+      "priority": 78,
+      "strong": [
+        "firecrawl-build-onboarding",
+        "firecrawl 凭证",
+        "配置 firecrawl api key",
+        "获取 firecrawl key",
+        "firecrawl 安装 sdk",
+        "firecrawl 环境变量",
+        "设置 firecrawl",
+        "firecrawl onboarding",
+        "firecrawl 怎么接入",
+        "配一下 firecrawl",
+        "配置 firecrawl",
+        "firecrawl 配置",
+        "firecrawl_api_key",
+        "环境变量",
+        "接入准备"
+      ],
+      "keywords": [
+        "api key",
+        "凭证",
+        "环境变量",
+        ".env",
+        "sdk",
+        "配置",
+        "FIRECRAWL_API_KEY",
+        "onboarding",
+        "firecrawl_api_key",
+        "接入准备",
+        "接入"
+      ],
+      "load": [
+        "firecrawl-build-onboarding"
+      ],
+      "note": "把 Firecrawl 凭证和 SDK 装进项目：获取 FIRECRAWL_API_KEY、写 .env、选 SDK 和文档。",
+      "examples": [
+        "帮我在项目里配置 Firecrawl 的 API Key 和 SDK",
+        "怎么获取 FIRECRAWL_API_KEY 并写到环境变量",
+        "给这个项目做 Firecrawl 接入准备"
+      ]
+    },
+    {
+      "id": "firecrawl_business_contacts",
+      "title": "Firecrawl 商务联系方式（公司邮箱 / 电话 / 表单）",
+      "priority": 75,
+      "strong": [
+        "firecrawl-business-contacts",
+        "business contacts",
+        "商务联系方式",
+        "找公司联系方式",
+        "公司联系邮箱",
+        "找公司联系电话",
+        "联系公司",
+        "媒体联系邮箱",
+        "合作邮箱",
+        "销售联系方式",
+        "客服联系方式",
+        "官方联系表单",
+        "怎么联系这家公司",
+        "公司的联系电话"
+      ],
+      "keywords": [
+        "联系方式",
+        "邮箱",
+        "电话",
+        "公司",
+        "联系",
+        "媒体",
+        "商务",
+        "表单",
+        "客服"
+      ],
+      "load": [
+        "firecrawl-business-contacts"
+      ],
+      "note": "找公司公开的商务联系方式（媒体、销售、合作、客服），来源须来自公司官网。",
+      "examples": [
+        "找这几家公司的商务联系邮箱",
+        "查一下这些公司的官方联系电话和联系表单",
+        "帮我找公司对外发布的媒体和合作联系方式"
+      ]
+    },
+    {
+      "id": "firecrawl_company_directories",
+      "title": "Firecrawl 公司名单提取（加速器 / VC / 交易所 / 目录）",
+      "priority": 75,
+      "strong": [
+        "firecrawl-company-directories",
+        "公司名单",
+        "公司列表",
+        "企业名单",
+        "公司名录",
+        "投资组合公司",
+        "accelerator 公司",
+        "yc 公司名单",
+        "提取公司清单",
+        "公司目录",
+        "portfolio 公司",
+        "startup 名单",
+        "提取企业名单"
+      ],
+      "keywords": [
+        "公司",
+        "名单",
+        "列表",
+        "目录",
+        "投资",
+        "企业",
+        "portfolio",
+        "加速器"
+      ],
+      "load": [
+        "firecrawl-company-directories"
+      ],
+      "note": "从任何列出公司的页面或站点提取结构化公司名单（CSV/JSON/CRM-ready）。",
+      "examples": [
+        "从网页里提取公司名单做成 CSV",
+        "整理 vc 投资组合的公司列表",
+        "提取这份 accelerator 批次的初创公司名单"
+      ]
+    },
+    {
+      "id": "firecrawl_competitive_intel",
+      "title": "Firecrawl 竞品情报与变化监控",
+      "priority": 76,
+      "strong": [
+        "firecrawl-competitive-intel",
+        "竞品监控",
+        "竞品分析",
+        "竞争对手变化",
+        "竞品定价跟踪",
+        "功能更新监控",
+        "竞品动态",
+        "竞争情报",
+        "竞品价格监控",
+        "竞争对手动态",
+        "跟踪竞品"
+      ],
+      "keywords": [
+        "竞品",
+        "竞争对手",
+        "定价",
+        "变化",
+        "监控",
+        "跟踪",
+        "情报",
+        "功能",
+        "changelog"
+      ],
+      "load": [
+        "firecrawl-competitive-intel"
+      ],
+      "note": "持续监控竞品定价、功能、changelog、dashboard 等变化并输出提醒。",
+      "examples": [
+        "持续监控竞品的定价和功能变化",
+        "帮我做竞品情报跟踪",
+        "竞争对手更新了定价怎么第一时间知道"
+      ]
+    },
+    {
+      "id": "firecrawl_dashboard_reporting",
+      "title": "Firecrawl 仪表盘 / 看板指标读取成报告",
+      "priority": 75,
+      "strong": [
+        "firecrawl-dashboard-reporting",
+        "仪表盘数据",
+        "读 dashboard",
+        "看板数据",
+        "读取指标",
+        "dashboard 报告",
+        "后台数据导出",
+        "报表数据提取",
+        "数据看板",
+        "统计页数据",
+        "dashboard 指标",
+        "分析看板",
+        "监控盘",
+        "监控仪表盘",
+        "看板",
+        "仪表盘"
+      ],
+      "keywords": [
+        "dashboard",
+        "仪表盘",
+        "看板",
+        "指标",
+        "报表",
+        "kpi",
+        "数据",
+        "图表",
+        "统计",
+        "报告"
+      ],
+      "load": [
+        "firecrawl-dashboard-reporting"
+      ],
+      "note": "用浏览器读取公开展示页或已登录的 analytics 看板，把指标做成报告或区间表。",
+      "examples": [
+        "帮我读取这个数据看板的指标并做成报表",
+        "从 dashboard 提取本周 KPI 数据",
+        "分析这个监控盘的数据并写报告"
+      ]
+    },
+    {
+      "id": "firecrawl_deep_research",
+      "title": "Firecrawl 深度研究：带引用的正式分析报告",
+      "priority": 77,
+      "strong": [
+        "firecrawl-deep-research",
+        "deep research",
+        "深度研究报告",
+        "深度分析报告",
+        "深度研究并写报告",
+        "多角度分析",
+        "行业深度报告",
+        "深度调研报告",
+        "正式研究报告",
+        "写深度报告"
+      ],
+      "keywords": [
+        "深度",
+        "报告",
+        "分析",
+        "引用",
+        "观点",
+        "综合",
+        "研究",
+        "反方"
+      ],
+      "load": [
+        "firecrawl-deep-research"
+      ],
+      "note": "需要严谨的综合、多角度发现、反方观点与完整来源的正式报告时才用；不适合短查询或推荐清单。",
+      "examples": [
+        "就这个行业做一份深度研究报告",
+        "写一篇带引用的深度分析报告",
+        "做一次 deep research 并输出正式报告"
+      ]
+    },
+    {
+      "id": "firecrawl_demo_walkthrough",
+      "title": "Firecrawl 产品走查 / 首用体验体验报告",
+      "priority": 75,
+      "strong": [
+        "firecrawl-demo-walkthrough",
+        "产品走查",
+        "演示流程走查",
+        "用户体验走查",
+        "注册流程体验",
+        "onboarding 体验",
+        "产品体验报告",
+        "demo 走查",
+        "走查产品流程",
+        "首用体验",
+        "体验走查",
+        "流程走查"
+      ],
+      "keywords": [
+        "走查",
+        "体验",
+        "流程",
+        "演示",
+        "上手",
+        "注册",
+        "产品",
+        "onboarding"
+      ],
+      "load": [
+        "firecrawl-demo-walkthrough"
+      ],
+      "note": "用浏览器走一遍产品关键流程（注册、引导、定价、控制台等），产出结构化 UX/产品走查。",
+      "examples": [
+        "帮我走查一下注册和引导流程的用户体验",
+        "做一次产品 demo 走查报告",
+        "体验一下这个网站的定价和引导流程"
+      ]
+    },
+    {
+      "id": "firecrawl_fantasy_sports",
+      "title": "Firecrawl Fantasy Sports 首发 / 交易 / 选秀决策",
+      "priority": 75,
+      "strong": [
+        "firecrawl-fantasy-sports",
+        "fantasy sports",
+        "fantasy 体育",
+        "fantasy",
+        "梦幻体育",
+        "梦幻联赛",
+        "首发选择",
+        "waiver",
+        "该选谁上场",
+        "球员选择",
+        "阵容决策",
+        "选谁首发",
+        "梦幻阵容",
+        "选谁",
+        "该选谁",
+        "选谁上场",
+        "waivers",
+        "梦幻"
+      ],
+      "keywords": [
+        "球员",
+        "阵容",
+        "联赛",
+        "交易",
+        "选秀",
+        "体育",
+        "球队",
+        "伤病",
+        "得分"
+      ],
+      "load": [
+        "firecrawl-fantasy-sports"
+      ],
+      "note": "用当前球员新闻、对阵、使用率做 fantasy 的 start/sit、waiver、trade、draft、keeper 决策。",
+      "examples": [
+        "帮我做 fantasy 体育的球员首发选择",
+        "这轮 waivers 该选谁",
+        "帮我根据对阵安排梦幻联赛阵容"
+      ]
+    },
+    {
+      "id": "firecrawl_job_postings",
+      "title": "Firecrawl 招聘信息 / 在招职位",
+      "priority": 75,
+      "strong": [
+        "firecrawl-job-postings",
+        "job postings",
+        "招聘信息",
+        "在招职位",
+        "招聘岗位",
+        "找工作的职位",
+        "职位列表",
+        "招聘启事",
+        "最近在招什么",
+        "哪些公司在招",
+        "招人信息",
+        "最新岗位",
+        "查招聘页",
+        "在招",
+        "招人",
+        "哪些公司最近在招",
+        "招聘"
+      ],
+      "keywords": [
+        "招聘",
+        "职位",
+        "岗位",
+        "求职",
+        "工作",
+        "雇主",
+        "career"
+      ],
+      "load": [
+        "firecrawl-job-postings"
+      ],
+      "note": "从雇主招聘页或招聘板找当前职位，按角色、地点、经验、薪资等条件筛选。",
+      "examples": [
+        "查一下这些公司最新的招聘岗位",
+        "帮我找招聘页上的在招职位",
+        "哪些公司最近在招这个方向的岗位"
+      ]
+    },
+    {
+      "id": "firecrawl_knowledge_base",
+      "title": "Firecrawl 知识库 / RAG 语料 / 数据集",
+      "priority": 74,
+      "strong": [
+        "firecrawl-knowledge-base",
+        "知识库",
+        "语料库",
+        "rag 数据",
+        "微调数据集",
+        "专题语料",
+        "组织成知识库",
+        "knowledge base",
+        "llm 可读",
+        "建知识库",
+        "训练语料",
+        "语料整理"
+      ],
+      "keywords": [
+        "语料",
+        "rag",
+        "数据集",
+        "文档",
+        "资料",
+        "知识",
+        "微调",
+        "chunks"
+      ],
+      "load": [
+        "firecrawl-knowledge-base"
+      ],
+      "note": "把网页内容整理成本地参考文档、RAG-ready chunks、微调数据集或专题语料库。",
+      "examples": [
+        "用这些网页内容建一个知识库",
+        "整理成 RAG 可用的语料库",
+        "把这些资料做成一个微调数据集"
+      ]
+    },
+    {
+      "id": "firecrawl_knowledge_ingest",
+      "title": "Firecrawl 文档站 / 帮助中心 / API 文档导出为本地",
+      "priority": 76,
+      "strong": [
+        "firecrawl-knowledge-ingest",
+        "导出文档站",
+        "导出帮助中心",
+        "镜像文档",
+        "文档站转 markdown",
+        "导出 api 文档",
+        "导出知识门户",
+        "批量导出文档",
+        "docs 导出本地",
+        "导出 api 参考",
+        "把文档站搬下来",
+        "帮助中心导出",
+        "导出文档门户",
+        "导出文档",
+        "批量导出",
+        "文档导出",
+        "导出成 json",
+        "导出成 markdown"
+      ],
+      "keywords": [
+        "文档站",
+        "帮助中心",
+        "api 参考",
+        "文档门户",
+        "导出",
+        "镜像",
+        "本地",
+        "portal",
+        "批量",
+        "文档",
+        "导出成"
+      ],
+      "load": [
+        "firecrawl-knowledge-ingest"
+      ],
+      "note": "用浏览器导出需要 JS 渲染、折叠导航或分页的文档站 / 帮助中心 / API 参考为 markdown / JSON。",
+      "examples": [
+        "把这个帮助中心导出成本地 markdown",
+        "镜像这个文档门户的 API 参考",
+        "把这份 api 文档批量导出成 json"
+      ]
+    },
+    {
+      "id": "firecrawl_lead_gen",
+      "title": "Firecrawl 潜在客户 / 销售线索名单",
+      "priority": 75,
+      "strong": [
+        "firecrawl-lead-gen",
+        "潜在客户",
+        "销售线索",
+        "获客名单",
+        "目标客户名单",
+        "找线索",
+        "客户线索",
+        "leads 列表",
+        "prospects",
+        "lead gen",
+        "找新客户",
+        "拓客名单",
+        "找潜在客户"
+      ],
+      "keywords": [
+        "线索",
+        "客户",
+        "销售",
+        "名单",
+        "获客",
+        "公司",
+        "人物",
+        "拓客",
+        "prospect"
+      ],
+      "load": [
+        "firecrawl-lead-gen"
+      ],
+      "note": "用 Alexandria 的人物/公司数据找并筛选潜在客户，输出带来源的排序表或 CSV。",
+      "examples": [
+        "帮我找一批目标客户名单",
+        "生成销售线索列表",
+        "帮我拓客，找出符合画像的潜在客户"
+      ]
+    },
+    {
+      "id": "firecrawl_lead_research",
+      "title": "Firecrawl 人物 / 公司背景调研与名单补全",
+      "priority": 75,
+      "strong": [
+        "firecrawl-lead-research",
+        "背景调查",
+        "人物背景",
+        "公司背景调查",
+        "会前简报",
+        "客户资料补全",
+        "补全表格里的人",
+        "调查这个人",
+        "补充公司信息",
+        "lead research",
+        "人物调研",
+        "查这个人的背景",
+        "补齐这列资料",
+        "补全",
+        "补充信息",
+        "补全信息",
+        "补全资料",
+        "补齐资料"
+      ],
+      "keywords": [
+        "背景",
+        "人物",
+        "补全",
+        "调研",
+        "简报",
+        "资信",
+        "profile",
+        "enrich"
+      ],
+      "load": [
+        "firecrawl-lead-research"
+      ],
+      "note": "对指定人物或公司做背景、职位、履历、业务与缺口补全，用于会前简报或补表格。",
+      "examples": [
+        "帮我调查一下这个人并做背景调查",
+        "给这份名单补全公司和人物信息",
+        "开会前给我做一份这个客户的会前简报"
+      ]
+    },
+    {
+      "id": "firecrawl_market_research",
+      "title": "Firecrawl 市场研究：规模 / 增长 / 趋势 / 财务",
+      "priority": 75,
+      "strong": [
+        "firecrawl-market-research",
+        "市场调研",
+        "市场规模",
+        "市场研究",
+        "行业分析",
+        "市场份额",
+        "市场增长",
+        "市场增长趋势",
+        "竞争格局",
+        "市场研究报告",
+        "行业趋势",
+        "market research",
+        "行业规模"
+      ],
+      "keywords": [
+        "市场",
+        "行业",
+        "规模",
+        "增长",
+        "趋势",
+        "财务",
+        "份额",
+        "格局",
+        "调研"
+      ],
+      "load": [
+        "firecrawl-market-research"
+      ],
+      "note": "用当前、带引用的数据研究市场规模、增长、趋势、公司财务与财报。",
+      "examples": [
+        "分析一下这个行业的市场规模和增长趋势",
+        "帮我做一份市场调研报告",
+        "查这个行业的市场份额和公司财报数据"
+      ]
+    },
+    {
+      "id": "firecrawl_qa",
+      "title": "Firecrawl 网站 QA：坏链 / 表单 / 移动端 / 性能",
+      "priority": 75,
+      "strong": [
+        "firecrawl-qa",
+        "网站测试",
+        "网站可用性测试",
+        "测试线上网站",
+        "找网站的 bug",
+        "上线前网站检查",
+        "网站质量检查",
+        "表单能不能提交",
+        "检查链接是否失效",
+        "qa 测试",
+        "链接检查",
+        "网站线上检查"
+      ],
+      "keywords": [
+        "bug",
+        "坏链",
+        "链接",
+        "表单",
+        "移动端",
+        "性能",
+        "console",
+        "可用性",
+        "上线前"
+      ],
+      "load": [
+        "firecrawl-qa"
+      ],
+      "note": "用浏览器测线上网站并写清问题：坏链、表单、移动布局、性能与 console 报错。",
+      "examples": [
+        "帮我测试这个线上网站有没有坏链和表单问题",
+        "做一次网站可用性 QA 检查",
+        "上线前检查这个网站的链接和表单"
+      ]
+    },
+    {
+      "id": "firecrawl_research_papers",
+      "title": "Firecrawl 文献综述 / 论文与白皮书综合",
+      "priority": 75,
+      "strong": [
+        "firecrawl-research-papers",
+        "文献综述",
+        "论文调研",
+        "文献调研",
+        "系统综述",
+        "论文总结",
+        "写综述",
+        "research papers",
+        "论文综述",
+        "学术综述",
+        "文献回顾",
+        "whitepaper 综合",
+        "论文与报告"
+      ],
+      "keywords": [
+        "论文",
+        "综述",
+        "研究",
+        "学术",
+        "引用",
+        "白皮书",
+        "survey",
+        "literature"
+      ],
+      "load": [
+        "firecrawl-research-papers"
+      ],
+      "note": "用 Firecrawl Research 找并综合论文、白皮书、PDF、技术报告；适合文献综述与系统综述。",
+      "examples": [
+        "帮我写一篇这个主题的文献综述",
+        "做一个文献调研并总结相关论文",
+        "整理一份系统综述和参考来源"
+      ]
+    },
+    {
+      "id": "firecrawl_seo_audit",
+      "title": "Firecrawl SEO 审计：标题 / 描述 / 结构化数据 / 内链",
+      "priority": 75,
+      "strong": [
+        "firecrawl-seo-audit",
+        "seo 审计",
+        "seo 检查",
+        "seo 优化",
+        "搜索引擎优化检查",
+        "标题标签检查",
+        "meta 描述",
+        "结构化数据检查",
+        "canonical 检查",
+        "站点 seo",
+        "seo 问题",
+        "关键词排名检查",
+        "内链检查"
+      ],
+      "keywords": [
+        "seo",
+        "meta",
+        "canonical",
+        "标题",
+        "描述",
+        "收录",
+        "优化",
+        "结构化数据",
+        "内链",
+        "关键词"
+      ],
+      "load": [
+        "firecrawl-seo-audit"
+      ],
+      "note": "检查标题、meta 描述、标题层级、canonical、结构化数据、内链，输出可操作审计。",
+      "examples": [
+        "帮我做一次网站的 SEO 审计",
+        "检查页面的 meta 描述和标题标签",
+        "分析这个网站的 seo 问题并给修复建议"
+      ]
+    },
+    {
+      "id": "firecrawl_shop",
+      "title": "Firecrawl 购物研究：跨店比价与产品推荐",
+      "priority": 74,
+      "strong": [
+        "firecrawl-shop",
+        "购物推荐",
+        "买什么",
+        "买哪款",
+        "选购",
+        "推荐产品",
+        "选购建议",
+        "产品对比",
+        "性价比",
+        "购物",
+        "对比价格",
+        "哪个值得买",
+        "选哪个型号"
+      ],
+      "keywords": [
+        "购买",
+        "价格",
+        "推荐",
+        "对比",
+        "预算",
+        "产品",
+        "评测",
+        "商品",
+        "型号"
+      ],
+      "load": [
+        "firecrawl-shop"
+      ],
+      "note": "跨零售商和评测站研究产品，按预算与偏好给出带当前价格和来源的推荐。",
+      "examples": [
+        "帮我选购一款预算内的产品",
+        "对比几款相似商品的价格和评测",
+        "这个需求买哪款性价比高"
+      ]
+    },
+    {
+      "id": "firecrawl_website_design_clone",
+      "title": "Firecrawl 提取现有网站的设计系统 / 配色 / 字体 / logo",
+      "priority": 86,
+      "strong": [
+        "firecrawl-website-design-clone",
+        "提取网站设计",
+        "网站设计系统",
+        "提取视觉风格",
+        "提取设计系统",
+        "提取品牌视觉",
+        "设计规范提取",
+        "design.md",
+        "提取配色",
+        "提取 logo",
+        "网站配色",
+        "复刻网站设计",
+        "收集官网的设计",
+        "提取这个网站的",
+        "官网视觉"
+      ],
+      "keywords": [
+        "设计系统",
+        "配色",
+        "字体",
+        "logo",
+        "品牌",
+        "视觉",
+        "设计规范",
+        "官网"
+      ],
+      "load": [
+        "firecrawl-website-design-clone"
+      ],
+      "note": "把一个现有网站的设计系统、logo、配色、字体、首页文案抽成 DESIGN.md 或用于参考实现。",
+      "examples": [
+        "提取这个网站的设计系统生成 DESIGN.md",
+        "帮我收集这个官网的配色和字体",
+        "提取现有网站的视觉风格"
+      ]
+    },
+    {
+      "id": "firecrawl_research_index",
+      "title": "Firecrawl 论文索引：语义检索 + 正文验证",
+      "priority": 75,
+      "strong": [
+        "firecrawl-research-index",
+        "检索论文",
+        "找论文",
+        "论文检索",
+        "搜论文",
+        "research index",
+        "论文索引",
+        "找学术论文",
+        "语义检索论文",
+        "论文语义搜索",
+        "找相关论文",
+        "查论文"
+      ],
+      "keywords": [
+        "论文",
+        "检索",
+        "搜索",
+        "学术",
+        "摘要",
+        "文献",
+        "语义",
+        "生物医学"
+      ],
+      "load": [
+        "firecrawl-research-index"
+      ],
+      "note": "在论文摘要语料（PubMed/bioRxiv/medRxiv + arXiv）里做语义搜索、扩展和正文验证，用于找论文。",
+      "examples": [
+        "在这个论文索引里找相关论文",
+        "帮我检索论文并用语义搜索找答案",
+        "找几篇相关的生物医学论文"
+      ]
+    },
+    {
+      "id": "firecrawl_developer_index",
+      "title": "Firecrawl 开发者索引：查库 / 框架 / API 的最新文档与发布说明",
+      "priority": 76,
+      "strong": [
+        "firecrawl-developer-index",
+        "firecrawl developer",
+        "查最新文档",
+        "查官方文档",
+        "查 api 文档",
+        "查开发文档",
+        "库的文档",
+        "版本发布说明",
+        "release notes",
+        "查这个库的用法",
+        "查某个库的报错",
+        "开发者索引",
+        "查框架文档",
+        "查 api 参考",
+        "这个库怎么用",
+        "最新 api 变化",
+        "查这个库",
+        "查一下这个库",
+        "这个库的"
+      ],
+      "keywords": [
+        "文档",
+        "版本",
+        "发布说明",
+        "api",
+        "报错",
+        "框架",
+        "升级",
+        "changelog",
+        "开发"
+      ],
+      "load": [
+        "firecrawl-developer-index"
+      ],
+      "note": "涉及具体库/框架/API 的版本、升级、报错、用法时，先查当前文档、发布说明与公开 issue。",
+      "examples": [
+        "用 firecrawl developer 查一下这个库最新文档",
+        "帮我查这个框架的发布说明和 API 更新",
+        "这个库升级后报错，查最新的用法和 issue"
+      ]
+    }
+  ]
+}

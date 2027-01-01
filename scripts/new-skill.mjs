@@ -77,6 +77,6 @@ writeFileSync(join(dir, 'SKILL.md'), skillMd, 'utf8');
 console.log(`已创建 skills/${name}/SKILL.md`);
 console.log('下一步：');
 console.log(`  1. 编辑 skills/${name}/SKILL.md，把 <...> 占位符换成真实内容；`);
-console.log('  2. 在 README.md / README.en.md 的「产物目录」和 skills/README.md 的一览表里加一行；');
+console.log('  2. 在 README.md / README.en.md 的说明和 skills/README.md 的一览表里加一行；');
 console.log('  3. 跑 npm test，确认没有破坏现有测试；');
 console.log(`  4. 要上架 SkillHub 时，把 skills/${name}/ 整个目录打成 zip 上传。`);

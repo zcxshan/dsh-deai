@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - run: npm run validate:skills
       - run: node lib/cli.js scan test/fixtures/ai-zh.txt --json > /dev/null
         if: runner.os != 'Windows'
       - run: node lib/cli.js scan test/fixtures/ai-zh.txt --json | Out-Null

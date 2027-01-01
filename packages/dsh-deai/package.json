@@ -1,0 +1,69 @@
+{
+  "name": "dsh-deai",
+  "version": "0.1.0",
+  "description": "DSH 去 AI 味插件：内置 de-ai-flavor skill 与零模型调用的中英双语扫描器。不是换词，而是把话写回人话。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./scan": "./lib/scan.js",
+    "./rewrite": "./lib/rewrite.js",
+    "./cli": "./lib/cli.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./skills/*": "./skills/*",
+    "./icon": "./assets/icon.png"
+  },
+  "bin": {
+    "de-ai-flavor": "./lib/cli.js"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "locale",
+    "assets",
+    "cordis.patch.yml",
+    "README.md",
+    "PUBLISHING.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "deepseek",
+    "de-ai",
+    "de-ai-flavor",
+    "humanize",
+    "ai-writing",
+    "writing",
+    "editing",
+    "去AI味",
+    "去ai味",
+    "润色",
+    "人味",
+    "中文写作"
+  ],
+  "author": "zcx",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zcxshan/myall-skills.git",
+    "directory": "packages/dsh-deai"
+  },
+  "homepage": "https://github.com/zcxshan/myall-skills/tree/main/packages/dsh-deai#readme",
+  "bugs": {
+    "url": "https://github.com/zcxshan/myall-skills/issues"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.3 <1.0.0"
+  },
+  "icon": "./assets/icon.png",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
