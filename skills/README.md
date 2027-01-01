@@ -24,6 +24,6 @@ Or copy `skills/<name>/` into your host's skills directory (for example `~/.agen
 - `references/` — text references, rule data and examples.
 - `lib/` — generated copies of the repository's shared scanner core, synced by `npm run sync:skill-lib`. Do not edit them by hand; edit root `lib/` and run the sync.
 
-The full handbook (curated ranking, all 78 catalogued portable skills, 84 routing rules, Firecrawl workflows, rewrite comparison) is generated at [../docs/guide.html](../docs/guide.html) by `npm run build:guide`.
+The full handbook (curated ranking, all 78 catalogued portable skills, 85 routing rules, Firecrawl workflows, rewrite comparison) is generated at [../docs/guide.html](../docs/guide.html) by `npm run build:guide`.
 
 See [../CONTRIBUTING.md](../CONTRIBUTING.md) for how to add or change a skill.

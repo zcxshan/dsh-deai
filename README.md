@@ -9,7 +9,7 @@
 | 目录 | 内容 | 说明 |
 |---|---|---|
 | `skills/de-ai-flavor/` | 去 AI 味技能 | 先体检、再按「结构 → 句长 → 用词」改写、改完复扫对照；自带零依赖中英双语扫描器（`lib/cli.js`），**不依赖 DeepSeek Harness** |
-| `skills/xcskill-hub/` | 技能与插件总入口、自动路由器 | 78 个可移植技能的分级精选（另有 28 个宿主附带技能，合计 106）+ 84 条可机读路由规则；零依赖 `scripts/route.mjs` 按任务原话给出应先加载的技能；`references/` 提供文字手册、工作流与规则数据，`docs/guide.html` 是可搜索的图文版本 |
+| `skills/xcskill-hub/` | 技能与插件总入口、自动路由器 | 78 个可移植技能的分级精选（另有 28 个宿主附带技能，合计 106）+ 85 条可机读路由规则；零依赖 `scripts/route.mjs` 按任务原话归一、加权打分并给出置信度和应先加载的技能；`references/` 提供文字手册、工作流与规则数据，`docs/guide.html` 是可搜索的图文版本 |
 | `lib/` | 扫描器共享核心（唯一真源） | `scan.js` / `rewrite.js` / `render.js` / `lexicons.js` / `cli.js` |
 | `packages/dsh-deai/` | 可选插件：DeepSeek Harness 适配层 | 仅负责在 DSH 中注册 `de-ai-flavor` 技能与 `deai_scan` 工具（薄封装）；可独立 `npm pack` 发布 |
 | `scripts/` | 维护脚本 | `sync-skill-lib.mjs`（同步技能内 `lib/`）、`validate-skills.mjs`（技能与路由校验）、`audit-skills.mjs`（本机盘点与文档对账）、`build-guide.mjs`（生成手册）、`new-skill.mjs`（技能脚手架） |
@@ -76,7 +76,7 @@ node skills/xcskill-hub/scripts/route.mjs --json "把这份 PDF 转成 markdown"
 node skills/xcskill-hub/scripts/route.mjs --list
 ```
 
-输出第一行给出任务与排名，随后是命中的关键词、按序应加载的技能、说明与例子。`--json` 输出带分数的结构化结果；`--top N` 控制返回条数。
+输出第一行给出任务与置信度判定，随后是排名、命中的强信号与加权关键词、按序应加载的技能、说明与例子。路由先做全半角/大小写/空白归一，`strong` 命中每个 +4 且不受停用词影响，`keywords` 按稀有度加权并过滤 `stopwords` 泛词，`exclude`（普通子串或 `re:` 正则）排除冲突任务；只有 1 个弱词命中且很常见时不会触发规则。`--json` 输出含 `confidence`、分数与命中词的结构化结果；`--top N` 控制返回条数，无命中时退出码为 1。
 
 盘点并核对文档（本机技能是否都写进了清单与精选分级）：
 

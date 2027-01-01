@@ -27,14 +27,15 @@ Windows PowerShell：
 node "$env:USERPROFILE\.agents\skills\xcskill-hub\scripts\route.mjs" "<用户任务原话>"
 ```
 
-常用参数：`--top N`（最多列 N 条，默认 5，上限 50）、`--json`（给脚本/二次处理）、`--list`（列出全部规则 id 与要加载的技能）、`--help`。
+常用参数：`--top N`（最多列 N 条，默认 5，上限 50）、`--json`（给脚本/二次处理，含 `confidence` 与每条命中的强度/关键词权重）、`--list`（列出全部规则 id 与要加载的技能）、`--help`。没有任何命中时退出码为 1。
 
 `routing.json` 的路径是相对 `route.mjs` 的；在仓库里也可直接运行 `node skills/xcskill-hub/scripts/route.mjs "<任务>"`。
 
 ### 读输出
 
-- `排名（分数 = strong×4 + keywords×1）`：按分数从高到低；同分时 `priority` 大者在前，再按 `id` 字典序。
-- `命中：` 列出命中的强触发词与关键词。
+- `判定：高/中/低置信度`：看第一名与第二名的分差。高分差大（第一名 ≥4 分且领先 ≥2 分）为高置信度；领先 ≥1 或第一名 ≥4 分为中置信度；否则低置信度。高置信度直接按第 1 项执行，中/低置信度先对照标题，必要时补一句任务描述再路由。
+- `排名（分数 = 强信号×4 + 稀有度加权关键词）`：先把任务原话做全半角、大小写与空白归一（`PDF` 与 `pdf`、中英文间有无空格都等价）；`exclude` 命中的任务直接排除该规则；关键词按稀有度加权（只在 1 条规则里出现 ×1，2 条 ×0.8，3–4 条 ×0.6，5–8 条 ×0.4，更多 ×0.25），并过滤 `stopwords` 里的常用泛词（如「设计」「优化」「文件」「生成」）。只有 1 个弱关键词命中且该词极常见时，单靠它不会触发规则。排序依次为分数、特异常度（更长、更稀有的强信号与关键词更高）、`priority`（大者在前）、`id`。JSON 里 `strong`/`keywords` 只保留真正命中的词。
+- `命中：` 列出命中的强触发词与关键词（关键词带权重）。
 - `先加载（按序）：a → b`：要依次读取的技能名；顺序有讲究（先总入口或总方法，再专项技能）。若显示 `（无需加载，直接处理）`，说明这一步不需要技能，直接作答即可。
 - `备选：当出现 [...] 时 → 技能名（说明）`：只在命中括号里的条件时才改用备选技能，否则按主结果执行。
 - 没有命中时输出固定提示：不编造技能名，查看 `references/skills.md` 或 `references/curated.md` 人工匹配，或问用户要哪个能力。
@@ -43,7 +44,7 @@ node "$env:USERPROFILE\.agents\skills\xcskill-hub\scripts\route.mjs" "<用户任
 
 1. 用你的技能加载方式读取排名第 1 的技能的 `SKILL.md`（全文），按其指示执行。
 2. 还有第 2、3 个时依次读取；若前一个技能已经把任务做完或给出明确不适用，可停止。
-3. 若命中 0 条或明显不匹配：打开 `references/skills.md` 或 `references/curated.md` 按目录人工找，仍不确定就向用户说明「没有匹配到已装技能」，并问用户想用哪个。
+3. 若命中 0 条、低置信度且第 1 项明显不贴切、或语义与命中标题不符：把任务改写得更具体（补上对象/动作/场景，如「把 PDF 转成 Markdown」「把代码提交并推送」）再路由一次；仍不行就打开 `references/skills.md` 或 `references/curated.md` 按目录人工找，或向用户说明「没有匹配到已装技能」并问用户想用哪个。
 
 ### 例子
 
@@ -55,6 +56,8 @@ node "$env:USERPROFILE\.agents\skills\xcskill-hub\scripts\route.mjs" "<用户任
 - 「测试挂了，帮我系统排查一下原因」→ 命中 `dev_debug` 规则 → 先加载 `systematic-debugging`。
 - 「改完了，声称完成之前先验证一下」→ 命中 `dev_verify` 规则 → 先加载 `verification-before-completion`。
 - 「我最近是不是装了很多技能？」→ `xcskill_hub` 规则 → 本技能，按下方清单回答。
+- 「把这段代码提交并推送」→ `gstack_ship` 规则 → 先加载 `gstack-ship`。
+- 「帮我把这个 PDF 转成 Markdown」→ `firecrawl_parse` 规则 → 先加载 `firecrawl-parse`。
 
 ## 全部技能（78）
 
@@ -95,7 +98,7 @@ node "$env:USERPROFILE\.agents\skills\xcskill-hub\scripts\route.mjs" "<用户任
 ## 维护
 
 - 新增技能：`node scripts/new-skill.mjs <name> "<一句话描述>"` 生成骨架（`name` 必须等于目录名，`description` 写清作用与触发条件）；把技能放进 `skills/<name>/`，需要同步到本机时跑 `npm run sync:skill`。
-- 改路由规则：只改 `skills/xcskill-hub/references/routing.json`。每条规则的字段：`id`（唯一）、`title`（中文名）、`priority`（同分时**越大越优先**）、`strong`（强触发短语，命中 +4，尽量用完整短语）、`keywords`（弱触发词，命中 +1，可用短词）、`load`（按顺序要加载的技能名数组）、`note`（适用/不适用条件）、`examples`（用户会怎么说的回归样例）、`alternatives`（可选，出现某条件时改加载什么技能及说明）、`examples` 一律应被本规则自身命中（`examples[0]` 必含 strong）。改完跑 `node scripts/route.mjs "<example>"` 自检，再跑 `npm test`。
+- 改路由规则：只改 `skills/xcskill-hub/references/routing.json`。每条规则的字段：`id`（唯一）、`title`（中文名）、`priority`（同分时**越大越优先**）、`strong`（强触发短语，命中 +4 且不受 stopwords 影响，尽量写完整短语与常见口语变体）、`keywords`（弱触发词，按稀有度加权；不要放「设计」「文件」「优化」「代码」这类几乎每条任务都有的词，它们归入顶层 `stopwords`）、`exclude`（可选，命中其中任一项就排除该规则；支持普通子串或 `re:` 开头的正则）、`load`（按顺序要加载的技能名数组）、`note`（适用/不适用条件）、`examples`（用户会怎么说的回归样例）、`alternatives`（可选，出现某条件时改加载什么技能及说明）；`examples` 一律应被本规则自身命中。顶层 `stopwords` 是只对 `keywords` 生效的泛词黑名单；`exclude` 给易冲突规则做精确防误触（例如「做数据看板」不归仪表盘读数，「生成 PDF」不归 PDF 解析）。改完跑 `node scripts/route.mjs "<example>"` 自检，再跑 `npm test`。
 - 避免抢路由：不要把「代码」「文件」「分析」这类泛词设为 `strong`；`strong` 命中一家就好；`load` 写技能名（`SKILL.md` 里的 `name`）。指向宿主附带技能时，在 `note` 里说明该技能是否可用取决于宿主/插件，并给出可移植的备选（如 `slideshow`、`office`）。
 - 盘点与对账：`npm run audit:skills`（可加 `-- --json`、`-- --extra-root <宿主技能目录>`）扫描本机技能目录，报告未路由、仅手动却被路由、目录名/`name` 不一致、路由目标缺失，以及 `skills.md`/`curated.md` 的覆盖缺口。
 - 更新盘点后：同步修改 `references/skills.md`、`references/curated.md`、`references/routing.json`（必要时）并重跑测试与指南生成。

@@ -86,6 +86,8 @@ else {
   if (routing) {
     if (routing.schema !== 1) fail('routing.json: schema 应为 1');
     if (!Array.isArray(routing.rules) || routing.rules.length === 0) fail('routing.json: rules 为空');
+    if (!Array.isArray(routing.stopwords) || routing.stopwords.length === 0) fail('routing.json: stopwords 为空');
+    for (const word of routing.stopwords || []) if (typeof word !== 'string' || !word.trim()) fail('routing.json: stopwords 含非法项');
     const { routeText } = await import(pathToFileURL(join(skillsDir, 'xcskill-hub', 'scripts', 'route.mjs')).href);
     const seen = new Set();
     const RULE_ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
@@ -99,6 +101,18 @@ else {
       if (typeof rule.priority !== 'number') fail(`${where}: priority 不是数字`);
       if (!Array.isArray(rule.strong) || rule.strong.length === 0) fail(`${where}: strong 为空`);
       if (!Array.isArray(rule.keywords) || rule.keywords.length === 0) fail(`${where}: keywords 为空`);
+      for (const term of [...(rule.strong || []), ...(rule.keywords || [])]) {
+        if (typeof term !== 'string' || !term.trim()) fail(`${where}: strong/keywords 含非法项`);
+      }
+      if (rule.exclude !== undefined) {
+        if (!Array.isArray(rule.exclude)) fail(`${where}: exclude 必须是数组`);
+        else for (const term of rule.exclude) {
+          if (typeof term !== 'string' || !term.trim()) { fail(`${where}: exclude 含非法项`); continue; }
+          if (term.startsWith('re:')) {
+            try { new RegExp(term.slice(3), 'u'); } catch (err) { fail(`${where}: exclude 正则非法「${term}」: ${err.message}`); }
+          }
+        }
+      }
       if (!Array.isArray(rule.load) || rule.load.length === 0) fail(`${where}: load 为空`);
       for (const name of rule.load || []) if (!NAME_RE.test(name)) fail(`${where}: load 名称非法「${name}」`);
       if (typeof rule.note !== 'string' || !rule.note.trim()) fail(`${where}: note 为空`);

@@ -14,8 +14,10 @@ const routing = JSON.parse(readFileSync(routingPath, 'utf8'));
 
 function routeText(query, top = 5) {
   const run = spawnSync(process.execPath, [routeScript, query, '--json', '--top', String(top)], { encoding: 'utf8' });
-  assert.equal(run.status, 0, run.stderr);
-  return JSON.parse(run.stdout).matches;
+  assert.ok(run.status === 0 || run.status === 1, run.stderr);
+  const parsed = JSON.parse(run.stdout);
+  if (run.status === 1) assert.equal(parsed.matches.length, 0, '只有无命中时才返回退出码 1');
+  return parsed.matches;
 }
 
 test('routing.json 结构完整且示例都能路由回自身', async () => {
@@ -85,10 +87,11 @@ test('命令行文字模式与列表、帮助可用', () => {
   const single = spawnSync(process.execPath, [routeScript, '帮我 review 一下这个 PR'], { encoding: 'utf8' });
   assert.equal(single.status, 0, single.stderr);
   assert.match(single.stdout, /^任务: 帮我 review 一下这个 PR/);
-  assert.match(single.stdout, /1\. \[6\] diff_review — /);
+  assert.match(single.stdout, /1\. \[8\] diff_review — /);
+  assert.match(single.stdout, /判定: 高置信度/);
   assert.match(single.stdout, /先加载（按序）: review/);
 
-  const top = spawnSync(process.execPath, [routeScript, '帮我 review 一下这个 PR', '--top', '3'], { encoding: 'utf8' });
+  const top = spawnSync(process.execPath, [routeScript, '先头脑风暴设计新功能，再写实现计划，然后按计划实现', '--top', '3'], { encoding: 'utf8' });
   assert.equal(top.status, 0, top.stderr);
   assert.equal(top.stdout.match(/^\d+\. \[\d+\] /gm)?.length, 3);
 
@@ -98,18 +101,56 @@ test('命令行文字模式与列表、帮助可用', () => {
 });
 
 test('JSON 输出包含查询、命中列表和排序依据', () => {
-  const many = routeText('帮我写一个 PR 描述', 3);
+  const many = routeText('先头脑风暴设计新功能，再写实现计划，然后按计划实现', 3);
   assert.ok(Array.isArray(many));
   assert.equal(many.length, 3);
   for (const hit of many) {
     assert.ok(hit.id && hit.title && hit.score > 0);
     assert.ok(Array.isArray(hit.load));
     assert.equal(typeof hit.note, 'string');
+    assert.ok(Array.isArray(hit.strong) && Array.isArray(hit.keywords));
+    assert.equal(typeof hit.specificity, 'number');
   }
+  assert.ok(['high', 'medium', 'low'].includes(many[0].confidence));
 
   const single = routeText('帮我写一个 PR 描述', 1);
   assert.equal(single.length, 1);
   assert.equal(single[0].id, 'pr_body');
+});
+
+test('口语与噪声任务：强信号优先、泛词不误触发', () => {
+  const cases = [
+    ['把代码提交并推送', 'gstack_ship'],
+    ['一有新内容就通知我', 'firecrawl_monitor'],
+    ['读一下这个数据看板里的指标', 'firecrawl_dashboard_reporting'],
+    ['帮我把这个 PDF 转成 markdown', 'firecrawl_parse'],
+    ['帮我把这个想法变成方案再写实现计划', 'dev_brainstorm'],
+    ['帮我整理一下这个 Word 文档，统一格式', 'office'],
+    ['帮我把这个想法做成一个可扩展的模块', 'codebase_design'],
+    ['这个库升级后报错，怎么配置', 'firecrawl_developer_index'],
+    ['帮我把 Firecrawl 集成到我的应用中', 'firecrawl_build'],
+    ['把整个网站下载下来', 'firecrawl_download'],
+  ];
+  for (const [query, expected] of cases) {
+    const hits = routeText(query, 3);
+    assert.equal(hits[0]?.id, expected, `「${query}」命中了 ${hits[0]?.id}`);
+  }
+  for (const query of ['帮我设计一个 logo', '帮我做一个数据看板', '帮我分析一下这份销售数据', '把 markdown 转成 PDF', '帮我把这段文字翻译成英文']) {
+    assert.deepEqual(routeText(query, 3), [], `「${query}」不应命中`);
+  }
+});
+
+test('规则支持 exclude 排除冲突任务，routing.json 声明 stopwords 与 exclude', async () => {
+  assert.ok(Array.isArray(routing.stopwords) && routing.stopwords.length > 0);
+  for (const rule of routing.rules) {
+    if (rule.exclude !== undefined) assert.ok(Array.isArray(rule.exclude), `${rule.id} exclude`);
+  }
+  const { route, loadRouting } = await import(new URL('../skills/xcskill-hub/scripts/route.mjs', import.meta.url).href);
+  const decision = route('读一下这个数据看板里的指标', loadRouting(), { top: 3 });
+  assert.equal(decision.matches[0].id, 'firecrawl_dashboard_reporting');
+  assert.equal(decision.confidence, 'high');
+  assert.equal(decision.matches[0].confidence, 'high');
+  assert.deepEqual(route('帮我做一个数据看板', loadRouting(), { top: 3 }).matches, []);
 });
 
 test('SKILL.md 指向路由脚本并写清执行顺序', () => {

@@ -71,7 +71,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
     <p>78 个可移植技能（41 个通用，含去 AI 味 <code>de-ai-flavor</code> 与总入口 <code>xcskill-hub</code>；37 个 Firecrawl 网络技能）+ 28 个宿主附带技能。先看 <code>curated.md</code> 的人工分级精选，再到 <code>routing.json</code> 查按原话如何自动路由；本页由 <code>npm run build:guide</code> 生成。</p>
     <div class="pills">
       <span class="pill"><b>78</b> 个技能</span>
-      <span class="pill"><b>84</b> 条路由规则</span>
+      <span class="pill"><b>85</b> 条路由规则</span>
       <span class="pill"><b>6</b> 个仅手动技能</span>
       <span class="pill"><b>37</b> 个 Firecrawl 技能</span>
       <span class="pill"><b>106</b> 项人工分级（含宿主附带 28 个）</span>
@@ -96,7 +96,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
   <p class="lead">本仓库以 <code>skills/*</code> 为发布主体；宿主插件放在可选的 <code>packages/</code>。</p>
   <div class="stat-grid">
     <div class="stat"><div class="n">78</div><div class="t">可移植技能（78 = 41 通用 + 37 Firecrawl）</div></div>
-    <div class="stat"><div class="n">84</div><div class="t">路由规则（<code>routing.json</code>）</div></div>
+    <div class="stat"><div class="n">85</div><div class="t">路由规则（<code>routing.json</code>）</div></div>
     <div class="stat"><div class="n">106</div><div class="t">人工精选分级（78 可移植 + 28 宿主附带）</div></div>
     <div class="stat"><div class="n">2</div><div class="t">仓库内置：<code>xcskill-hub</code>、<code>de-ai-flavor</code></div></div>
     <div class="stat"><div class="n">6</div><div class="t">仅手动技能（<code>/handoff</code>、<code>/teach</code> 等）</div></div>
@@ -114,7 +114,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 └─ scripts/                # 同步、校验、脚手架、生成本页</code></pre>
   <h3>怎么读本页</h3>
   <ul>
-    <li><b>路由规则</b>：模型拿到任务原话后怎么选技能；规则顺序即优先级。</li>
+    <li><b>路由规则</b>：模型拿到任务原话后怎么选技能；按强信号短语、稀有度加权关键词与排除条件打分，不靠规则顺序。</li>
     <li><b>精选分级</b>：哪些先看、哪些重叠、哪些需要谨慎（来自 <code>curated.md</code>）。</li>
     <li><b>技能逐个说明</b>：每个技能是什么、什么时候用（来自 <code>skills.md</code>）。</li>
     <li><b>组合工作流</b>：多技能如何按序接力（来自 <code>workflows.md</code>）。</li>
@@ -144,10 +144,10 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 
 <section class="card" id="routing">
   <h2>路由规则</h2>
-  <p class="lead">共 <strong>84</strong> 条规则：<code>strong</code> 命中 +4 分，<code>keywords</code> 每词 +1 分，多条命中才可靠；<code>load</code> 给出要按序加载的技能。输入一句话可实时过滤。</p>
+  <p class="lead">共 <strong>85</strong> 条规则：先做全半角/大小写/空白归一，<code>strong</code> 强信号每个 +4 分且不受停用词影响，<code>keywords</code> 按稀有度加权（泛词进 <code>stopwords</code> 过滤），<code>exclude</code> 排除冲突任务（普通子串或 <code>re:</code> 正则）；按分数与特异常度给出高/中/低置信度和 <code>load</code> 加载顺序。输入一句话可实时过滤。</p>
   <div class="toolbar">
     <input id="ruleFilter" type="search" placeholder="比如：去 AI 味 / 网页设计 / 文献综述 / 监控网页" aria-label="过滤路由规则">
-    <span class="count" id="ruleCount">84 / 84</span>
+    <span class="count" id="ruleCount">85 / 85</span>
   </div>
   <div class="rule-list" id="ruleList"></div>
 </section>
@@ -155,7 +155,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <section class="card" id="curated">
   <h2>精选分级与取舍</h2>
   <p class="lead">来自 <code>skills/xcskill-hub/references/curated.md</code>：先看核心精选，再按场景取用；重叠项与缺口都有说明。</p>
-  <h2 id="h-oaueii">精选技能清单（人工整理）</h2>
+  <h2 id="h-99vhs8">精选技能清单（人工整理）</h2>
 <p>本文件是对当前本机技能目录的人工分级与取舍建议，和覆盖面更全的逐个说明（<code>skills.md</code>）互补：<code>skills.md</code> 回答「每个技能是什么」，本文件回答「先看哪个、哪些重叠、哪些不要抱太高期待」。</p>
 <p>整理范围（2027-01-02）：</p>
 <ul>
@@ -164,30 +164,30 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>合计 <strong>106 个技能</strong>。Firecrawl 技能版本来自 <code>firecrawl-cli 1.32.0</code>。</li>
 </ul>
 <p>分级只看四件事：触发是否清楚、内容是否可执行、有没有验证/验收闭环、与已有技能的重叠与加载成本。<strong>分级代表建议，不代表官方质量结论</strong>；上游维护活跃度没有逐个核实。</p>
-<h3 id="h-r4a275">一、核心精选（优先记住这 12 个）</h3>
+<h3 id="h-ansd5g">一、核心精选（优先记住这 12 个）</h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">领域</th><th style="text-align:left">选它的理由</th><th style="text-align:left">边界 / 注意</th></tr></thead><tbody><tr><td style="text-align:left"><code>xcskill-hub</code></td><td style="text-align:left">总入口</td><td style="text-align:left">先读规则再加载，避免一次塞入过多无关技能；支持问答、任务路由与清单查询</td><td style="text-align:left">规则是关键词匹配，命中不理想时看第二名或手动选</td></tr><tr><td style="text-align:left"><code>de-ai-flavor</code></td><td style="text-align:left">中文写作</td><td style="text-align:left">零依赖、可离线复扫；先诊断再改写，避免同义词替换</td><td style="text-align:left">只改文风，不替你核实事实</td></tr><tr><td style="text-align:left"><code>writing-for-agents</code></td><td style="text-align:left">技能与代理文档</td><td style="text-align:left">聚焦「给智能体读的文本」：触发条件、措辞、AGENTS.md/技能文档结构</td><td style="text-align:left">新建可测试的技能时配合宿主附带的 <code>writing-skills</code></td></tr><tr><td style="text-align:left"><code>grilling</code></td><td style="text-align:left">决策压力测试</td><td style="text-align:left">一轮轮追问把计划、预算、边界的模糊点逼出来</td><td style="text-align:left">适合已有方案；从零发散先用 <code>brainstorming</code>（宿主附带）</td></tr><tr><td style="text-align:left"><code>graphify</code></td><td style="text-align:left">代码库理解</td><td style="text-align:left">把代码、文档、论文、视频做成持久知识图谱；发现「god 节点」、社区与问答路径</td><td style="text-align:left">首建图较慢；一次性简单搜索可先 grep/read，架构图用 <code>archify</code></td></tr><tr><td style="text-align:left"><code>archify</code></td><td style="text-align:left">架构/流程可视化</td><td style="text-align:left">独立 HTML 产物，带证据卡、导出与 guided video</td><td style="text-align:left">装饰性插画、数据看板不归它</td></tr><tr><td style="text-align:left"><code>code-review</code></td><td style="text-align:left">代码评审</td><td style="text-align:left">固定两个轴：Standards（是否守规范）+ Spec（是否实现需求），并行子审查</td><td style="text-align:left">评的是「改动自某固定点以来」；上线前找 bug 用 <code>review</code></td></tr><tr><td style="text-align:left"><code>impeccable</code></td><td style="text-align:left">前端界面</td><td style="text-align:left">覆盖设计、重设计、评审、打磨、动效、UX 文案、无障碍与响应式，产出可留档的设计规范</td><td style="text-align:left">偏成品界面；从零做视觉体系可配合 <code>firecrawl-website-design-clone</code> 提取参考站</td></tr><tr><td style="text-align:left"><code>hyperframes</code></td><td style="text-align:left">HTML 视频</td><td style="text-align:left">把视频当代码：脚手架、逐帧检查、渲染、分享的完整契约</td><td style="text-align:left">简单剪辑/合成不必用它；先读 <code>hyperframes</code> 再进子技能</td></tr><tr><td style="text-align:left"><code>hyperframes-registry</code></td><td style="text-align:left">视频素材库</td><td style="text-align:left">约 450 个现成可编辑区块/组件，先找现成再手搓</td><td style="text-align:left">按需挑，别整库读入上下文</td></tr><tr><td style="text-align:left"><code>media-use</code></td><td style="text-align:left">素材获取</td><td style="text-align:left">音乐、音效、图片、图标、logo、旁白、生成视频、转写、抠图、调色，一套素材工作流</td><td style="text-align:left">第三方生成服务可能需要密钥/额度</td></tr><tr><td style="text-align:left"><code>reverse-engineer-anything</code></td><td style="text-align:left">二进制逆向</td><td style="text-align:left">REA 的完整方法论：产物证据优先、区分观察/推导/未知、覆盖原生/托管/固件/Electron/浏览器</td><td style="text-align:left">体量很大（39K）；普通源码仓库分析别用它；执行类操作要确认范围与授权</td></tr></tbody></table></div>
-<h3 id="h-ghasnv">二、推荐（场景命中时优先）</h3>
-<h4 id="h-9k9wfb">规划、决策与设计</h4>
+<h3 id="h-gjd6rh">二、推荐（场景命中时优先）</h3>
+<h4 id="h-s4zdp4">规划、决策与设计</h4>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">分级</th><th style="text-align:left">什么时候用</th><th style="text-align:left">提醒</th></tr></thead><tbody><tr><td style="text-align:left"><code>autoplan</code></td><td style="text-align:left">★★</td><td style="text-align:left">一个计划想一次过完 CEO/设计/工程/DX 四视角并拍板</td><td style="text-align:left">产出是决策材料，不替你写代码</td></tr><tr><td style="text-align:left"><code>plan-ceo-review</code></td><td style="text-align:left">★★</td><td style="text-align:left">想把范围放大/收紧、挑战前提、找 10 星产品</td><td style="text-align:left">与 <code>plan-eng-review</code> 视角不同，可串联</td></tr><tr><td style="text-align:left"><code>plan-eng-review</code></td><td style="text-align:left">★★</td><td style="text-align:left">计划要落地：找遗漏的现有数据、并行、半失败步骤</td><td style="text-align:left">审「实现计划」不是审代码</td></tr><tr><td style="text-align:left"><code>office-hours</code></td><td style="text-align:left">★★</td><td style="text-align:left">产品/副业点子验证、从想法到设计文档</td><td style="text-align:left">不接窄的代码/架构问答</td></tr><tr><td style="text-align:left"><code>prototype</code></td><td style="text-align:left">★★</td><td style="text-align:left">用一次性原型回答一个设计问题</td><td style="text-align:left">原型是要丢的；结论留下、代码别当产品</td></tr><tr><td style="text-align:left"><code>freeze</code> / <code>unfreeze</code></td><td style="text-align:left">★★</td><td style="text-align:left">调试时把编辑锁在某个目录；放开边界</td><td style="text-align:left">只作用于能读该设置的编辑工具</td></tr><tr><td style="text-align:left"><code>captain</code></td><td style="text-align:left">★★</td><td style="text-align:left">多个代理分工、每日预算、各自落自己的改动</td><td style="text-align:left">依赖宿主能派子代理；单机多任务可看 <code>dispatching-parallel-agents</code></td></tr></tbody></table></div>
-<h4 id="h-iwtw4r">架构、领域与交付</h4>
+<h4 id="h-lgn7fb">架构、领域与交付</h4>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">分级</th><th style="text-align:left">什么时候用</th><th style="text-align:left">提醒</th></tr></thead><tbody><tr><td style="text-align:left"><code>codebase-design</code></td><td style="text-align:left">★★</td><td style="text-align:left">讨论模块接口、深模块、测试接缝、信息隐藏</td><td style="text-align:left">只提供词汇和设计判断，不替代 <code>graphify</code> 的图谱</td></tr><tr><td style="text-align:left"><code>domain-modeling</code></td><td style="text-align:left">★★</td><td style="text-align:left">统一术语、写 GLOSSARY.md / ADR</td><td style="text-align:left">不负责画图；图用 <code>archify</code></td></tr><tr><td style="text-align:left"><code>archify-pr</code></td><td style="text-align:left">★★</td><td style="text-align:left">把分支/MR 改动讲成图，可生成故事或静态图</td><td style="text-align:left">发布故事/图要先获授权；依赖 <code>archify</code></td></tr><tr><td style="text-align:left"><code>review</code></td><td style="text-align:left">★★★</td><td style="text-align:left">合并前找「过得了 CI、到线上才炸」的 bug（gstack 的 /review）</td><td style="text-align:left">目录名 <code>gstack-review</code>；与 <code>code-review</code> 两轴审查互补，不要为了同一改动同时开两条重流程</td></tr><tr><td style="text-align:left"><code>gstack-ship</code></td><td style="text-align:left">★★</td><td style="text-align:left">开/更新 PR，获授权后合并、上线并回看</td><td style="text-align:left">名为 <code>gstack-ship</code>，会直接触碰发布链路，先确认授权</td></tr><tr><td style="text-align:left"><code>gstack-upgrade</code></td><td style="text-align:left">★</td><td style="text-align:left">仅维护 gstack 自身版本</td><td style="text-align:left">与日常任务无关，很少需要</td></tr><tr><td style="text-align:left"><code>pr</code></td><td style="text-align:left">★★</td><td style="text-align:left">写 PR 正文（结构、测试说明、风险）</td><td style="text-align:left">只写文案；提交、开 PR、合并交给 <code>gstack-ship</code> 或用户</td></tr></tbody></table></div>
-<h4 id="h-wjcwu5">视频、演示与设计</h4>
+<h4 id="h-mfr82y">视频、演示与设计</h4>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">分级</th><th style="text-align:left">什么时候用</th><th style="text-align:left">提醒</th></tr></thead><tbody><tr><td style="text-align:left"><code>hyperframes-cli</code></td><td style="text-align:left">★★</td><td style="text-align:left">搭脚手架、查帧、预览、渲染、查项目历史</td><td style="text-align:left">先读 <code>hyperframes</code> 主契约；纯操作细节再进 CLI</td></tr><tr><td style="text-align:left"><code>slideshow</code></td><td style="text-align:left">★★</td><td style="text-align:left">现场演示/交互式幻灯片（热点、逐段揭示、演讲者备注）</td><td style="text-align:left">要 <code>.pptx</code>/可编辑母版改用宿主附带 <code>ppt-master</code></td></tr><tr><td style="text-align:left"><code>reverse-any-video</code></td><td style="text-align:left">★★</td><td style="text-align:left">拿一支已有视频反向重建为可编辑工程，逐帧对照</td><td style="text-align:left">需要源视频可获取；不是简单剪辑</td></tr><tr><td style="text-align:left"><code>style-sampling</code></td><td style="text-align:left">★★</td><td style="text-align:left">按已验证的视频风格做新一集（解说、拼贴、3D 等）</td><td style="text-align:left">需要风格样例；做原创风格先用 <code>hyperframes</code></td></tr><tr><td style="text-align:left"><code>remotion-to-hyperframes</code></td><td style="text-align:left">★★</td><td style="text-align:left">把 Remotion/Motion Canvas/Lottie/Three/p5/Manim/AE 产物迁到 HyperFrames</td><td style="text-align:left">只迁已有代码/素材，不是创作入口</td></tr><tr><td style="text-align:left"><code>figma</code></td><td style="text-align:left">★★</td><td style="text-align:left">把 Figma 设计稿、品牌 token、组件搬进视频</td><td style="text-align:left">需要 Figma 通路；纯平面设计稿不进视频则不必</td></tr><tr><td style="text-align:left"><code>agent-wrapped</code></td><td style="text-align:left">★★</td><td style="text-align:left">用本地代理历史/记忆/笔记做年度 Wrapped 视频</td><td style="text-align:left">隐私数据留在本地；可配 <code>hyperframes</code> 渲染</td></tr></tbody></table></div>
-<h4 id="h-a26qul">研究与文本</h4>
+<h4 id="h-81p8ig">研究与文本</h4>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">分级</th><th style="text-align:left">什么时候用</th><th style="text-align:left">提醒</th></tr></thead><tbody><tr><td style="text-align:left"><code>research</code></td><td style="text-align:left">★★</td><td style="text-align:left">拿一手来源做调研并落成 Markdown 文件</td><td style="text-align:left">偏本地仓库资料与高可信一手来源；需要实时网页搜索/抓取时配 <code>firecrawl-search</code>/<code>firecrawl-scrape</code></td></tr><tr><td style="text-align:left"><code>de-ai-flavor</code>（再次强调）</td><td style="text-align:left">★★★</td><td style="text-align:left">中文稿子去模板腔、复扫验证</td><td style="text-align:left">在改写后一定复扫，数字与结论别动</td></tr></tbody></table></div>
-<h4 id="h-28542z">Firecrawl 系列（37 个）</h4>
+<h4 id="h-0daykq">Firecrawl 系列（37 个）</h4>
 <p>优先记住入口 <code>firecrawl</code>：它负责「先选对子技能」；多数网页任务最终落到下面这些高频技能。</p>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">分级</th><th style="text-align:left">什么时候用</th><th style="text-align:left">提醒</th></tr></thead><tbody><tr><td style="text-align:left"><code>firecrawl</code></td><td style="text-align:left">★★★</td><td style="text-align:left">实时网页任务的通用入口，决定用哪个 Firecrawl 子能力</td><td style="text-align:left">已知工具时直接进子技能更快</td></tr><tr><td style="text-align:left"><code>firecrawl-search</code></td><td style="text-align:left">★★★</td><td style="text-align:left">带摘录的网页搜索、找来源</td><td style="text-align:left">需要全文再配 <code>firecrawl-scrape</code></td></tr><tr><td style="text-align:left"><code>firecrawl-scrape</code></td><td style="text-align:left">★★★</td><td style="text-align:left">读已知 URL/单页正文、结构化结果</td><td style="text-align:left">JS 重页面或要点击再配 <code>firecrawl-interact</code></td></tr><tr><td style="text-align:left"><code>firecrawl-map</code></td><td style="text-align:left">★★★</td><td style="text-align:left">先列出站点所有 URL/结构</td><td style="text-align:left">只要 URL 清单，不抓内容</td></tr><tr><td style="text-align:left"><code>firecrawl-crawl</code></td><td style="text-align:left">★★★</td><td style="text-align:left">批量抓同一站点/文档站多页</td><td style="text-align:left">成本随页数涨；先 <code>firecrawl-map</code> 圈范围</td></tr><tr><td style="text-align:left"><code>firecrawl-parse</code></td><td style="text-align:left">★★★</td><td style="text-align:left">本地 PDF/DOCX/XLSX 转 Markdown 或问答</td><td style="text-align:left">输入是文件路径而非 URL</td></tr><tr><td style="text-align:left"><code>firecrawl-download</code></td><td style="text-align:left">★★</td><td style="text-align:left">把站点或栏目保存为本地 Markdown/截图</td><td style="text-align:left">离线副本，注意体积与授权</td></tr><tr><td style="text-align:left"><code>firecrawl-interact</code></td><td style="text-align:left">★★</td><td style="text-align:left">页面要点击、填表、登录、无限滚动</td><td style="text-align:left">有账号操作时先确认</td></tr><tr><td style="text-align:left"><code>firecrawl-monitor</code></td><td style="text-align:left">★★</td><td style="text-align:left">定时监控网页变化、价格变动、变动通知</td><td style="text-align:left">用 webhook/邮件前确认凭据与频率</td></tr><tr><td style="text-align:left"><code>firecrawl-developer-index</code></td><td style="text-align:left">★★★</td><td style="text-align:left">查库/框架/API 的最新文档、版本说明、报错</td><td style="text-align:left">不要凭训练知识猜版本；优先查它</td></tr><tr><td style="text-align:left"><code>firecrawl-research-index</code></td><td style="text-align:left">★★★</td><td style="text-align:left">找论文/语义检索/相关论文扩展</td><td style="text-align:left">生命科学与 arXiv 为主</td></tr><tr><td style="text-align:left"><code>firecrawl-research-papers</code></td><td style="text-align:left">★★★</td><td style="text-align:left">文献综述、系统综述、论文总结</td><td style="text-align:left">与 <code>firecrawl-research-index</code> 的区别：这里要综合成文</td></tr><tr><td style="text-align:left"><code>firecrawl-deep-research</code></td><td style="text-align:left">★★</td><td style="text-align:left">要一份多角度、带引用、有反方观点的正式深度报告</td><td style="text-align:left">重、慢、贵；轻量事实核对别用</td></tr><tr><td style="text-align:left"><code>firecrawl-agent</code></td><td style="text-align:left">★★</td><td style="text-align:left">跨页面自主浏览、需要导航后提取结构化数据</td><td style="text-align:left">交互复杂时配合 <code>firecrawl-interact</code></td></tr><tr><td style="text-align:left"><code>firecrawl-alexandria</code></td><td style="text-align:left">★★</td><td style="text-align:left">找现成工作流/API/数据源/索引</td><td style="text-align:left">是「发现现成能力」，不下载数据本身</td></tr><tr><td style="text-align:left"><code>firecrawl-workflows</code></td><td style="text-align:left">★★</td><td style="text-align:left">想跑打包好的聚焦工作流，不想逐个子技能拼</td><td style="text-align:left">选一条工作流，不要全量加载</td></tr><tr><td style="text-align:left"><code>firecrawl-build</code></td><td style="text-align:left">★★</td><td style="text-align:left">在产品代码里接 Firecrawl（搜索/抓取/交互/结构化提取）</td><td style="text-align:left">拆到 <code>firecrawl-build-search</code>、<code>firecrawl-build-scrape</code>、<code>firecrawl-build-interact</code>、<code>firecrawl-build-onboarding</code> 使用</td></tr><tr><td style="text-align:left"><code>firecrawl-build-search</code></td><td style="text-align:left">★★</td><td style="text-align:left">产品代码集成 <code>/search</code></td><td style="text-align:left">先读 <code>firecrawl-build</code> 总览</td></tr><tr><td style="text-align:left"><code>firecrawl-build-scrape</code></td><td style="text-align:left">★★</td><td style="text-align:left">产品代码集成 <code>/scrape</code></td><td style="text-align:left">同上</td></tr><tr><td style="text-align:left"><code>firecrawl-build-interact</code></td><td style="text-align:left">★★</td><td style="text-align:left">产品代码集成 <code>/interact</code>（点击、表单、多步交互）</td><td style="text-align:left">同上</td></tr><tr><td style="text-align:left"><code>firecrawl-build-onboarding</code></td><td style="text-align:left">★★</td><td style="text-align:left">配 <code>FIRECRAWL_API_KEY</code>、SDK 与 <code>.env</code></td><td style="text-align:left">凭据只给用户自己填，别写进仓库</td></tr><tr><td style="text-align:left"><code>firecrawl-market-research</code></td><td style="text-align:left">★★</td><td style="text-align:left">市场规模、增长、行业格局、财报数字</td><td style="text-align:left">需要实时引用；与 <code>research</code> 的分工是「网络当前数据 vs 一手资料成文」</td></tr><tr><td style="text-align:left"><code>firecrawl-competitive-intel</code></td><td style="text-align:left">★★</td><td style="text-align:left">竞品定价/功能/更新持续监控</td><td style="text-align:left">周期性任务要确认通知方式</td></tr><tr><td style="text-align:left"><code>firecrawl-lead-gen</code></td><td style="text-align:left">★★</td><td style="text-align:left">按画像找潜客/决策人，输出名单或 CSV</td><td style="text-align:left">涉个人信息与合规，遵守来源网站条款</td></tr><tr><td style="text-align:left"><code>firecrawl-lead-research</code></td><td style="text-align:left">★★</td><td style="text-align:left">给已有人员/公司补背景、职位、行业、会前简报</td><td style="text-align:left">只查公开信息并保留来源</td></tr><tr><td style="text-align:left"><code>firecrawl-business-contacts</code></td><td style="text-align:left">★</td><td style="text-align:left">从公司官网找公开商务联系邮箱/电话/表单</td><td style="text-align:left">只取公开商务联络方式，别用于群发骚扰</td></tr><tr><td style="text-align:left"><code>firecrawl-company-directories</code></td><td style="text-align:left">★★</td><td style="text-align:left">从 YC/投资组合/榜单页抽公司名单</td><td style="text-align:left">名单须回源核对</td></tr><tr><td style="text-align:left"><code>firecrawl-job-postings</code></td><td style="text-align:left">★★</td><td style="text-align:left">查在招职位、招聘页</td><td style="text-align:left">时效强，需标注检索日期</td></tr><tr><td style="text-align:left"><code>firecrawl-knowledge-base</code></td><td style="text-align:left">★★</td><td style="text-align:left">把网页内容组织成 RAG/微调语料</td><td style="text-align:left">语料来源与许可要记录</td></tr><tr><td style="text-align:left"><code>firecrawl-knowledge-ingest</code></td><td style="text-align:left">★★</td><td style="text-align:left">把文档站/帮助中心导出为本地 Markdown/JSON</td><td style="text-align:left">与 <code>firecrawl-download</code> 相比偏文档门户</td></tr><tr><td style="text-align:left"><code>firecrawl-dashboard-reporting</code></td><td style="text-align:left">★★</td><td style="text-align:left">读公开或已登录的 dashboards/KPI/状态页</td><td style="text-align:left">需登录态时先确认用户授权</td></tr><tr><td style="text-align:left"><code>firecrawl-demo-walkthrough</code></td><td style="text-align:left">★★</td><td style="text-align:left">走查注册/上手/定价/核心流程，产出 UX 报告</td><td style="text-align:left">是产品体验走查，不是自动化测试 <code>firecrawl-qa</code></td></tr><tr><td style="text-align:left"><code>firecrawl-qa</code></td><td style="text-align:left">★★</td><td style="text-align:left">线上站点体检：坏链、表单、移动端、性能、控制台错误</td><td style="text-align:left">只报告不改站点；修复走代码流程</td></tr><tr><td style="text-align:left"><code>firecrawl-seo-audit</code></td><td style="text-align:left">★★</td><td style="text-align:left">标题/meta/canonical/结构化数据/内链的 on-page 审计</td><td style="text-align:left">不是排名预测工具</td></tr><tr><td style="text-align:left"><code>firecrawl-website-design-clone</code></td><td style="text-align:left">★★★</td><td style="text-align:left">把参考站点的视觉体系抽成 DESIGN.md / token / 配色字体</td><td style="text-align:left">只提设计系统；复刻落地界面用 <code>impeccable</code></td></tr><tr><td style="text-align:left"><code>firecrawl-shop</code></td><td style="text-align:left">★</td><td style="text-align:left">按预算/偏好做购物对比与推荐</td><td style="text-align:left">价格时效强，必须给来源；别自动下单</td></tr><tr><td style="text-align:left"><code>firecrawl-fantasy-sports</code></td><td style="text-align:left">★</td><td style="text-align:left">梦幻体育阵容/首发/交易决策</td><td style="text-align:left">小众且强时效，非体育场景不加载</td></tr></tbody></table></div>
-<h3 id="h-lzjylp">三、仅手动调用（6 个）</h3>
+<h3 id="h-r5r5t2">三、仅手动调用（6 个）</h3>
 <p>这 6 个带 <code>disable-model-invocation: true</code>，模型不会自动加载，需要用户自己输入 <code>/技能名</code>。它们不参与 <code>routing.json</code>。</p>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">用途</th><th style="text-align:left">建议</th></tr></thead><tbody><tr><td style="text-align:left"><code>handoff</code></td><td style="text-align:left">把当前对话压缩成交接文档，供下一个代理接续</td><td style="text-align:left">长任务换人/换会话时用；文档写到临时目录</td></tr><tr><td style="text-align:left"><code>teach</code></td><td style="text-align:left">用工作区作教学环境，分步教一个概念</td><td style="text-align:left">想系统学新知识时手动调</td></tr><tr><td style="text-align:left"><code>to-spec</code></td><td style="text-align:left">把当前对话/讨论整理成规格说明</td><td style="text-align:left">计划进入实现前整理共识</td></tr><tr><td style="text-align:left"><code>to-tickets</code></td><td style="text-align:left">把计划拆成可独立领取的工单</td><td style="text-align:left">多代理并行前拆任务</td></tr><tr><td style="text-align:left"><code>wait-what</code></td><td style="text-align:left">让代理重讲刚说过的内容，用更清楚的话说明上下文</td><td style="text-align:left">解释太绕时用</td></tr><tr><td style="text-align:left"><code>setup-matt-pocock-skills</code></td><td style="text-align:left">初始化 Matt Pocock 系列技能需要的文档/配置</td><td style="text-align:left">仅在第一次配置这套工作流时用</td></tr></tbody></table></div>
-<h3 id="h-wbky4s">四、宿主附带技能（28 个，不进入本仓库路由表）</h3>
+<h3 id="h-9l12g1">四、宿主附带技能（28 个，不进入本仓库路由表）</h3>
 <p>这些技能由宿主或已装插件提供，不在 <code>~/.agents/skills</code> 目录里，也不是本仓库发布的文件。它们的加载规则归宿主/插件自己管；这里只做质量分级，方便知道「本机到底还有哪些能用的」。</p>
-<h4 id="h-65x28y">工程方法与协作（superpowers 系列，15 个）</h4>
+<h4 id="h-znvpdn">工程方法与协作（superpowers 系列，15 个）</h4>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">分级</th><th style="text-align:left">什么时候用</th><th style="text-align:left">提醒</th></tr></thead><tbody><tr><td style="text-align:left"><code>brainstorming</code></td><td style="text-align:left">★★★</td><td style="text-align:left">任何创造性工作之前：新功能、组件、行为改动、新项目</td><td style="text-align:left">必须先过需求澄清与设计批准，再进入实现</td></tr><tr><td style="text-align:left"><code>writing-plans</code></td><td style="text-align:left">★★★</td><td style="text-align:left">设计批准后写可执行实现计划，交给没上下文的人照做</td><td style="text-align:left">计划落到 <code>docs/superpowers/plans/</code>，小步 TDD</td></tr><tr><td style="text-align:left"><code>executing-plans</code></td><td style="text-align:left">★★★</td><td style="text-align:left">按已写好的计划在当前会话里逐批实现、设检查点</td><td style="text-align:left">单会话执行；没上下文子代理原则不同</td></tr><tr><td style="text-align:left"><code>subagent-driven-development</code></td><td style="text-align:left">★★★</td><td style="text-align:left">有多子代理时：每任务派实现者 + 两阶段审查</td><td style="text-align:left">体量较大（76K），需要子代理工具；任务要拆到可独立验收</td></tr><tr><td style="text-align:left"><code>dispatching-parallel-agents</code></td><td style="text-align:left">★★</td><td style="text-align:left">2 个以上互不依赖的任务要同时查/改</td><td style="text-align:left">写入范围必须互不重叠；有依赖就串行</td></tr><tr><td style="text-align:left"><code>test-driven-development</code></td><td style="text-align:left">★★★</td><td style="text-align:left">实现任何功能/修 bug 前：先写失败测试（RED），最小实现（GREEN），再重构</td><td style="text-align:left">没有 TDD 就写代码算违背流程；测试框架按宿主</td></tr><tr><td style="text-align:left"><code>systematic-debugging</code></td><td style="text-align:left">★★★</td><td style="text-align:left">遇到任何 bug、测试失败、异常行为，先系统定位根因</td><td style="text-align:left">不要凭猜修症状；四阶段根因分析</td></tr><tr><td style="text-align:left"><code>verification-before-completion</code></td><td style="text-align:left">★★★</td><td style="text-align:left">声称「完成/修好/测试通过」或开 PR 之前</td><td style="text-align:left">必须实际跑验证命令并读输出；证据先于断言</td></tr><tr><td style="text-align:left"><code>requesting-code-review</code></td><td style="text-align:left">★★</td><td style="text-align:left">完成一个任务/大改动后主动请求评审（作者视角）</td><td style="text-align:left">与 <code>code-review</code>/<code>review</code> 的审查者视角互补</td></tr><tr><td style="text-align:left"><code>receiving-code-review</code></td><td style="text-align:left">★★</td><td style="text-align:left">收到评审反馈后逐条核实再改（接收者视角）</td><td style="text-align:left">不要盲从，也不要表演式同意；有疑问先澄清</td></tr><tr><td style="text-align:left"><code>using-git-worktrees</code></td><td style="text-align:left">★★</td><td style="text-align:left">开发前要隔离工作区，保护当前分支</td><td style="text-align:left">需要 git worktree 支持；清理前确认改动已落</td></tr><tr><td style="text-align:left"><code>finishing-a-development-branch</code></td><td style="text-align:left">★★★</td><td style="text-align:left">开发完成、测试通过后决定怎么整合：合并/开 PR/清理</td><td style="text-align:left">先验证；合并、推送、删分支要用户拍板</td></tr><tr><td style="text-align:left"><code>writing-skills</code></td><td style="text-align:left">★★★</td><td style="text-align:left">新建或修改技能，用 TDD 思路先写会失败的测试/压力场景</td><td style="text-align:left">与 <code>writing-for-agents</code> 重叠：写「可被触发、可被验证」的技能优先 <code>writing-skills</code>；写 AGENTS.md 或调触发描述用 <code>writing-for-agents</code></td></tr><tr><td style="text-align:left"><code>using-superpowers</code></td><td style="text-align:left">★★</td><td style="text-align:left">第一次进入 superpowers 工作流时了解如何找技能与优先级</td><td style="text-align:left">仅做入门说明，不必每次重复加载</td></tr><tr><td style="text-align:left"><code>diagnosing-superpowers</code></td><td style="text-align:left">★</td><td style="text-align:left">superpowers 会话自己出问题（重复劳动、技能没触发、太贵）时诊断</td><td style="text-align:left">维护排障用，日常任务不加载</td></tr></tbody></table></div>
-<h4 id="h-b2t08v">其他宿主/插件附带（13 个）</h4>
+<h4 id="h-uby37r">其他宿主/插件附带（13 个）</h4>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">技能</th><th style="text-align:left">分级</th><th style="text-align:left">什么时候用</th><th style="text-align:left">提醒</th></tr></thead><tbody><tr><td style="text-align:left"><code>archlens</code></td><td style="text-align:left">★★★</td><td style="text-align:left">确定性依赖分析：TS/JS/Python/Go/Rust 的依赖图、N 跳重构影响面、Tarjan 环检测、分层违规、死代码导出、5 步代码导览</td><td style="text-align:left">与 <code>graphify</code> 区别：ArchLens 算确定的调用/依赖/风险分数；<code>graphify</code> 是通用知识图谱问答；画图用 <code>archify</code></td></tr><tr><td style="text-align:left"><code>blender-modeling</code></td><td style="text-align:left">★★★</td><td style="text-align:left">Blender 建模交付：按参考图选形、白模、修改器、装配验收、QC、导出；覆盖 228 个建模 op</td><td style="text-align:left">体量巨大（10 文件/149K），只在 Blender 任务加载；纯概念建模或数据建模别误用</td></tr><tr><td style="text-align:left"><code>ppt-master</code></td><td style="text-align:left">★★★</td><td style="text-align:left">创建/重建设计可编辑的 PPTX：个人模板、品牌/版式、填装、美化</td><td style="text-align:left">强制先加载 <code>ppt-master-env</code>；一次只选一条主路由（生成/美化互斥）；硬套模板/构建顺序别自创</td></tr><tr><td style="text-align:left"><code>ppt-master-env</code></td><td style="text-align:left">★★</td><td style="text-align:left"><code>ppt-master</code> 的解释器与准备状态路由入口</td><td style="text-align:left">任何 <code>ppt-master</code> 路由前先读；Windows 上 py launcher 未就绪时按它给的提示处理</td></tr><tr><td style="text-align:left"><code>ppt-create-template</code></td><td style="text-align:left">★</td><td style="text-align:left">新建/改写个人 PPT 母版与模板</td><td style="text-align:left">只有做模板时才用；日常生成用 <code>ppt-master</code></td></tr><tr><td style="text-align:left"><code>office</code></td><td style="text-align:left">★★★</td><td style="text-align:left">创建、读取、编辑、校验 Word/Excel/PPT 文件；渲染 Office/PDF；转换与重算</td><td style="text-align:left">与 <code>ppt-master</code> 区别：<code>office</code> 是通用文件处理；「从零做出可编辑的好看 deck」用 <code>ppt-master</code>；只读表格/改数据用 <code>office</code></td></tr><tr><td style="text-align:left"><code>computer-use</code></td><td style="text-align:left">★★★</td><td style="text-align:left">真的操作桌面应用/GUI（点、拖、截图、窗口）</td><td style="text-align:left">任何桌面自动化工具调用前必须先读；注意权限与隐私，能用 CLI/API 就别开 GUI</td></tr><tr><td style="text-align:left"><code>official-plugins</code></td><td style="text-align:left">★★★</td><td style="text-align:left">回答本宿主「某功能怎么用/插件怎么装/有什么能力」；飞书、企业微信、钉钉、腾讯会议、Notion、腾讯文档、Linear 等连接器问题</td><td style="text-align:left">是宿主功能问题入口，不是开发插件；纯开发问题看 <code>dsh-doc</code></td></tr><tr><td style="text-align:left"><code>dsh-doc</code></td><td style="text-align:left">★★★</td><td style="text-align:left">查本宿主自身的机制、设置、插件、Cordis API、工具/技能/预设设计</td><td style="text-align:left">只给事实，不授予改文件权限；不要用于普通外部任务</td></tr><tr><td style="text-align:left"><code>personalized-pages</code></td><td style="text-align:left">★★</td><td style="text-align:left">想在这个应用里加一个个人页面/小工具/可复用的实时视图</td><td style="text-align:left">先提提案，别直接改宿主源码</td></tr><tr><td style="text-align:left"><code>dsh-upgrade-plugin</code></td><td style="text-align:left">★★</td><td style="text-align:left">宿主升级后插件加载失败，需要修复/升级/兼容性检查</td><td style="text-align:left">维护类，平时不用</td></tr><tr><td style="text-align:left"><code>dsh-market-install-card</code></td><td style="text-align:left">★★</td><td style="text-align:left">推荐市场插件时给用户一张可点击安装卡</td><td style="text-align:left">只在推荐插件时加载</td></tr><tr><td style="text-align:left"><code>diagnose-windows-sandbox-acl</code></td><td style="text-align:left">★★</td><td style="text-align:left">Windows 上沙箱意外拒绝访问：写/列目录失败，或平常可读路径读不了</td><td style="text-align:left">只修被证实的 ACL 问题；预期内的沙箱拒绝不要修</td></tr></tbody></table></div>
-<h3 id="h-w83ous">五、重叠与取舍</h3>
+<h3 id="h-ti77n8">五、重叠与取舍</h3>
 <ul>
 <li><strong>写计划还是直接动手</strong>：创意/功能设计 → <code>brainstorming</code>（宿主附带）；计划 → <code>writing-plans</code>；单会话执行 → <code>executing-plans</code>；有多子代理且任务可独立验收 → <code>subagent-driven-development</code>；任务互不依赖可并行 → <code>dispatching-parallel-agents</code>。不要一次把所有这些都加载。</li>
 <li><strong>规划评审四个入口</strong>：想被追问 → <code>grilling</code>；四视角全流程一次拍板 → <code>autoplan</code>；战略/产品野心 → <code>plan-ceo-review</code>；工程落地风险 → <code>plan-eng-review</code>。它们都在 <code>routing.json</code> 里，按用户原话取最贴切的一到两条即可。</li>
@@ -199,7 +199,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li><strong>设计</strong>：改界面/体验/视觉体系 → <code>impeccable</code>；抽参考站设计系统 → <code>firecrawl-website-design-clone</code>；做图/架构图 → <code>archify</code>。</li>
 <li><strong>技能维护</strong>：写/改技能 → 优先 <code>writing-skills</code>（宿主附带，TDD 验证）；写 AGENTS.md、调触发描述 → <code>writing-for-agents</code>；想看清本机到底有多少技能 → 回到 <code>xcskill-hub</code> 和本文件。</li>
 </ul>
-<h3 id="h-9c95p0">六、缺口、坑与建议</h3>
+<h3 id="h-nb6rzr">六、缺口、坑与建议</h3>
 <ol>
 <li><strong>可移植 78 个里没有 Word/Excel/PPT 文件处理技能</strong>：表格/文档本体操作由宿主附带的 <code>office</code> 补位；<code>.pptx</code> 制作由 <code>ppt-master</code> 补位。若换到没有这些插件的宿主，涉及 Office 文件时只能退回到本地库/脚本，能力会下降。</li>
 <li><strong>目录名与技能名不一致</strong>：8 个 gstack 技能目录名带 <code>gstack-</code> 前缀，而调用名不带（如目录 <code>gstack-review</code> 的技能名是 <code>review</code>）；<code>gstack-ship</code> 与 <code>gstack-upgrade</code> 则两边一致。按「技能名」调用、按「目录」安装/更新，重命名目录前先查引用。</li>
@@ -210,7 +210,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li><strong>升级维护</strong>：Firecrawl 技能随 <code>firecrawl-cli</code> 更新；gstack 系列有 <code>gstack-upgrade</code>；宿主插件自带更新通道。本仓库只锁定 <code>curated.md</code> 的盘点日期和路由规则，不锁上游版本。</li>
 <li><strong>可重跑的盘点</strong>：在本仓库运行 <code>npm run audit:skills</code>（可加 <code>--json</code>、<code>--extra-root DIR</code> 一并扫描宿主/插件技能目录）会扫描本机技能目录，对照 <code>routing.json</code>、<code>skills.md</code> 和本文件，报告缺失条目、未路由技能、目录/名称不一致与未安装但被路由的目标。</li>
 </ol>
-<h3 id="h-eg4u1o">七、维护</h3>
+<h3 id="h-7pgzn2">七、维护</h3>
 <ul>
 <li>新增/移除本机技能后：先跑 <code>npm run audit:skills</code> 看缺口 → 更新本文件与 <code>skills.md</code> → 需要自动路由时补 <code>routing.json</code> 规则（每条至少一个自测示例能路由回自己）→ 跑 <code>npm run validate:skills</code>、<code>npm test</code>、<code>npm run build:guide</code>。</li>
 <li>本文件只描述清单与取舍，不复制各技能正文；技能具体步骤以对应 <code>SKILL.md</code> 为准。</li>
@@ -220,416 +220,416 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <section class="card" id="skills-ref">
   <h2>技能逐个说明</h2>
   <p class="lead">按类别列出 78 个可移植技能（来源：<code>skills/xcskill-hub/references/skills.md</code>）；宿主附带的 28 个见上一节与 <code>curated.md</code>。</p>
-  <h2 id="h-mse9i2">技能逐个说明</h2>
+  <h2 id="h-volmxr">技能逐个说明</h2>
 <p>本清单覆盖可移植的 <strong>78 个技能</strong>：41 个通用技能（含 <code>xcskill-hub</code> 自身与 <code>de-ai-flavor</code>）+ 37 个 Firecrawl 官方技能。 所有技能都装在 <code>~/.agents/skills/&lt;目录&gt;</code>；<code>name</code> 与目录名不一致时在条目里注明「目录名」。 标「仅手动」的 6 个技能带 <code>disable-model-invocation: true</code>，模型不会自动加载（也不在 <code>routing.json</code> 的路由目标里），需要用户自己输入 <code>/技能名</code> 调用。 按质量与常用度分级、连同宿主附带的 28 个技能一起整理的完整口径见 <code>curated.md</code>（合计 106 个）；本文件只做逐个说明。</p>
-<h3 id="h-sdo5ey">一、总入口与元技能</h3>
-<h4 id="h-fkza7d">xcskill-hub</h4>
+<h3 id="h-jqttb5">一、总入口与元技能</h3>
+<h4 id="h-xxl8r6">xcskill-hub</h4>
 <ul>
 <li>作用：技能与工具的自动路由总入口；读规则、给出应先加载哪些技能、列出全部已装技能与能力边界。</li>
 <li>何时用：任何非平凡任务开始时；用户问「装了哪些技能」「该用哪个技能」「某个技能怎么用」。</li>
 <li>备注：本仓库自带，<code>name</code> = <code>xcskill-hub</code>；规则数据在 <code>references/routing.json</code>，本文件是人工可读的技能清单。</li>
 </ul>
-<h3 id="h-hol333">二、规划、决策与评审</h3>
-<h4 id="h-noqhtb">grilling</h4>
+<h3 id="h-b4267v">二、规划、决策与评审</h3>
+<h4 id="h-zlibo5">grilling</h4>
 <ul>
 <li>作用：用一轮轮追问压力测试一个计划、决定或想法，逼出模糊点与取舍。</li>
 <li>何时用：用户说「拷问我」「grill me」「帮我用拷问的方式检验这个方案」。</li>
 </ul>
-<h4 id="h-qaoh2q">autoplan</h4>
+<h4 id="h-wklc2u">autoplan</h4>
 <ul>
 <li>作用：一次跑完 CEO、设计、工程、DX 四个视角的评审，再让另一个模型读一遍，给出一个可拍板的计划。</li>
 <li>何时用：用户说「autoplan」「帮我审一下计划」「帮我做决定」「把该决定的都定了」；对代码 diff 的评审用 <code>code-review</code> / <code>review</code>。</li>
 </ul>
-<h4 id="h-bp64ac">plan-ceo-review</h4>
+<h4 id="h-y5dc6q">plan-ceo-review</h4>
 <ul>
 <li>作用：以 CEO/创始人视角重审计划：重新定义问题、找 10 星产品、挑战前提、按四种模式扩/守/减范围。</li>
 <li>何时用：用户说「想大一点」「战略评审」「重新想」「这个规划够不够有野心」。</li>
 </ul>
-<h4 id="h-r8qqes">plan-eng-review</h4>
+<h4 id="h-l8a2ve">plan-eng-review</h4>
 <ul>
 <li>作用：在开工前把工程计划审到可执行：对照代码找遗漏（已有数据、并行运行、半失败步骤）并补齐。</li>
 <li>何时用：用户说「技术评审」「审一下工程方案」「这个计划能落地吗」；口头简称 tech review。</li>
 </ul>
-<h4 id="h-cnvbbb">office-hours</h4>
+<h4 id="h-2hidj5">office-hours</h4>
 <ul>
 <li>作用：YC Office Hours 式提问：创业模式用六个逼问检验需求与切入点；Builder 模式做副业/开源点子与设计文档。</li>
 <li>何时用：用户说「我有个想法」「帮我推敲这个产品」「office hours」。</li>
 </ul>
-<h4 id="h-fpsk86">prototype</h4>
+<h4 id="h-43zw1v">prototype</h4>
 <ul>
 <li>作用：快速做一个可丢弃的原型，回答设计问题或验证状态模型、逻辑、界面手感。</li>
 <li>何时用：需求里存在「先试一下才知道」的不确定点，且不需要保留代码。</li>
 </ul>
-<h3 id="h-jjcs2a">三、架构、领域与代码理解</h3>
-<h4 id="h-bu3jz8">codebase-design</h4>
+<h3 id="h-dyb84p">三、架构、领域与代码理解</h3>
+<h4 id="h-xhdyv1">codebase-design</h4>
 <ul>
 <li>作用：深模块设计的共同词汇：接口与实现的深度、信息隐藏、可测试性、接缝位置、AI/代理可导航性。</li>
 <li>何时用：讨论模块接口怎么设计、哪里该加抽象/接缝、怎么让代码更好测。</li>
 </ul>
-<h4 id="h-y45th1">domain-modeling</h4>
+<h4 id="h-xw7nbd">domain-modeling</h4>
 <ul>
 <li>作用：建立并打磨项目的领域模型：术语表、通用语言、边界与 ADR。</li>
 <li>何时用：讨论代码库术语、要写或改 GLOSSARY.md、要记录设计决策。</li>
 </ul>
-<h4 id="h-n4qofy">graphify</h4>
+<h4 id="h-8ffzs5">graphify</h4>
 <ul>
 <li>作用：把代码库、文档、论文、图片、视频变成持久的知识图谱（社群、枢纽节点、查询、路径解释）。</li>
 <li>何时用：任何关于代码库结构、架构、文件关系或项目内容的问题，尤其当 <code>graphify-out/</code> 已存在时。</li>
 </ul>
-<h4 id="h-50lkvn">archify</h4>
+<h4 id="h-tfwtiv">archify</h4>
 <ul>
 <li>作用：把需求、Mermaid、代码或架构流程画成可交付的架构/流程/时序/生命周期/ERD/类/树/时间线图，输出独立 HTML 并支持图片、SVG、WebM 导出。</li>
 <li>何时用：需要把复杂结构讲清楚、画出来给人看时。</li>
 </ul>
-<h4 id="h-q7goxo">archify-pr</h4>
+<h4 id="h-4zlha1">archify-pr</h4>
 <ul>
 <li>作用：把 git 分支变更、diff、GitHub PR / GitLab MR 讲成架构、流程、时序、ERD 或生命周期图，默认产出本地包。</li>
 <li>何时用：解释一次变更、评审一个 PR/MR 的影响面与流程。</li>
 </ul>
-<h4 id="h-p0w9ao">reverse-engineer-anything</h4>
+<h4 id="h-xbk41w">reverse-engineer-anything</h4>
 <ul>
 <li>作用：用 REA 对原生、托管、Electron/JavaScript、打包产物、固件与浏览器目标做逆向：用产物证据解释功能、比较版本、反编译代码；也可从实机或抓包构建 AgentEnv 环境包。</li>
 <li>何时用：用户说「逆向分析」「反编译」「分析这个 exe/apk/固件/二进制」「对比两个版本」「看看这个产物实现了什么」；普通源码仓库架构分析不要用它。</li>
 <li>备注：体量较大（约 39K），只在逆向类任务加载；需要具体工具能力时再按技能说明读引用。</li>
 </ul>
-<h3 id="h-y3fkrn">四、代码审查与交付流程</h3>
-<h4 id="h-iddgwe">code-review</h4>
+<h3 id="h-asyto0">四、代码审查与交付流程</h3>
+<h4 id="h-i2c6n5">code-review</h4>
 <ul>
 <li>作用：从一个固定基点（提交、分支、标签或 merge-base）切入，并行做「规范（代码是否遵守仓库标准）」与「规格（是否满足来源 issue/规格）」两轴审查，并排汇报。</li>
 <li>何时用：用户要评审分支、PR、进行中的改动，或说「review since X」。</li>
 </ul>
-<h4 id="h-fgj9ix">review</h4>
+<h4 id="h-pabdj8">review</h4>
 <ul>
 <li>作用：在改动落地前做 diff 预审（本地改动、分支或 PR），专找能过 CI 却会在线上出问题的 bug。</li>
 <li>何时用：用户说「review 这个 PR」「看看我的 diff」「改完了把关一下」。</li>
 <li>备注：目录名 <code>gstack-review</code>。</li>
 </ul>
-<h4 id="h-s2mfad">gstack-ship</h4>
+<h4 id="h-q7y6pe">gstack-ship</h4>
 <ul>
 <li>作用：一键交付：开或更新 PR、按要求合并、查看上线后的站点；也处理「推 main」「建 PR」「open a pull request」。</li>
 <li>何时用：用户说「ship」「ship it」「push to main」「代码可以了」「帮我提 PR」。</li>
 <li>备注：目录名与 <code>name</code> 相同。</li>
 </ul>
-<h4 id="h-shxrin">gstack-upgrade</h4>
+<h4 id="h-p5z4fp">gstack-upgrade</h4>
 <ul>
 <li>作用：把已装工具升级到最新版（识别全局/内置安装并执行升级，展示更新内容）。</li>
 <li>何时用：用户说「升级工具」「upgrade gstack」「g stack upgrade」。</li>
 </ul>
-<h4 id="h-pz3res">freeze</h4>
+<h4 id="h-q8yger">freeze</h4>
 <ul>
 <li>作用：把本次会话的文件编辑限制在指定目录内，防止误改无关文件。</li>
 <li>何时用：调试或小改动时想锁住编辑范围。</li>
 </ul>
-<h4 id="h-l2hphn">unfreeze</h4>
+<h4 id="h-5x7bve">unfreeze</h4>
 <ul>
 <li>作用：解除 <code>freeze</code> 设置的边界，恢复对全部目录的编辑。</li>
 <li>何时用：用户说「解冻」「允许改所有目录」「解除编辑限制」。</li>
 </ul>
-<h4 id="h-6lch50">captain</h4>
+<h4 id="h-jt7r5d">captain</h4>
 <ul>
 <li>作用：运行一组编程 agent（<code>/crew</code>）：一名 Captain 在每日花费上限内拉起工人，每个工人各自落自己的改动。</li>
 <li>何时用：用户说「run the crew」「搭一个 captain」「让多个 agent 并行干活」。</li>
 </ul>
-<h3 id="h-q7ed6z">五、前端与界面设计</h3>
-<h4 id="h-6j6eb8">impeccable</h4>
+<h3 id="h-gge7a9">五、前端与界面设计</h3>
+<h4 id="h-wghz1w">impeccable</h4>
 <ul>
 <li>作用：设计、改版、审阅、打磨与增强前端界面（网站、落地页、仪表盘、产品 UI、组件、表单、设置、空状态、引导流程及 iOS/Android 界面），覆盖 UX 评审、信息层级、排版、配色、动效、可访问性与响应式。</li>
 <li>何时用：用户要「把这个网页做得更高级」「界面美化」「改版」「设计评审」「DESIGN.md / 设计 token」。</li>
 </ul>
-<h3 id="h-umztxu">六、视频、演示与媒体</h3>
-<h4 id="h-9jnp9x">hyperframes</h4>
+<h3 id="h-za134d">六、视频、演示与媒体</h3>
+<h4 id="h-1xflb0">hyperframes</h4>
 <ul>
 <li>作用：用 HTML 制作、编辑、动画化并渲染任意视频（HyperFrames）；含发布片、讲解片、音乐视频、图表、地图、竖版短片、标题卡、字幕与叠加层。动手前先读它，遵守渲染契约。</li>
 <li>何时用：任何「做一个视频」「渲染一下」「加字幕/动效」的需求。</li>
 </ul>
-<h4 id="h-ok8y67">hyperframes-cli</h4>
+<h4 id="h-urlvuv">hyperframes-cli</h4>
 <ul>
 <li>作用：HyperFrames 命令行手册：脚手架、检查帧、编辑时间线、预览、渲染、分享与项目历史，以及读 JSON 与从失败中恢复。</li>
 <li>何时用：调用或排查 <code>hyperframes</code> CLI 时。</li>
 </ul>
-<h4 id="h-likubc">hyperframes-registry</h4>
+<h4 id="h-flvi1x">hyperframes-registry</h4>
 <ul>
 <li>作用：约 450 个现成的 HyperFrames 方块与组件（转场、叠加层、标题、动效字、字幕、图表、地图、3D、摄影机运动），以可编辑源码安装。</li>
 <li>何时用：要用任何已有名字的视觉效果，或执行 <code>hyperframes add</code> 与查看 catalog；目录名 = <code>hyperframes-registry</code>。</li>
 </ul>
-<h4 id="h-e0tze6">slideshow</h4>
+<h4 id="h-q1s5zr">slideshow</h4>
 <ul>
 <li>作用：把 HTML 工程变成可现场演示的幻灯片（逐步显现、分支热区、讲者模式、讲者备注），由 <code>hyperframes present</code> 或现有页面驱动。</li>
 <li>何时用：用户要「做一套能演示的幻灯」「现场讲」「pitch deck 演示版」。</li>
 </ul>
-<h4 id="h-s7vzlb">reverse-any-video</h4>
+<h4 id="h-ngbjge">reverse-any-video</h4>
 <ul>
 <li>作用：把任意视频文件重建成可编辑的 HyperFrames 工程（动效、口播、实拍、AI 生成素材），逐帧对照原片校验；也含「复刻这个视频」「照着这个视频做一个」。</li>
 <li>何时用：用户给了一个视频要照着做或要可编辑工程时。</li>
 </ul>
-<h4 id="h-3uxem2">style-sampling</h4>
+<h4 id="h-x11p1z">style-sampling</h4>
 <ul>
 <li>作用：学会一种已经验证过的视频风格，并用它做一期新内容：拼贴讲解、金融讲解、动画科学讲解、3D 品牌讲解、3D 真案讲解。</li>
 <li>何时用：用户说「用这个风格做一期」「模仿这种风格讲 X」；要复刻整支视频用 <code>reverse-any-video</code>。</li>
 </ul>
-<h4 id="h-acpix4">remotion-to-hyperframes</h4>
+<h4 id="h-kh4jng">remotion-to-hyperframes</h4>
 <ul>
 <li>作用：把现有视频代码或素材迁入 HyperFrames 并逐帧对照原片验证：Remotion 优先，也支持 Motion Canvas、Lottie、Three.js、p5.js、canvas、HTML/CSS 动画、Manim、After Effects、Blender。</li>
 <li>何时用：用户已有 Remotion/其他工具的视频工程，想迁移或复用。</li>
 </ul>
-<h4 id="h-v5z34t">figma</h4>
+<h4 id="h-luuxjs">figma</h4>
 <ul>
 <li>作用：把 Figma 的设计资产（标注、品牌 token、组件、分镜帧）带进 HyperFrames 视频，作为重构后的动效使用。</li>
 <li>何时用：用户想用 Figma 的设计稿、品牌、logo 做视频；只发一个 figma.com 链接不算。</li>
 </ul>
-<h4 id="h-qedbf4">media-use</h4>
+<h4 id="h-21p4xh">media-use</h4>
 <ul>
 <li>作用：为 HyperFrames 视频获取或制作素材：音乐、音效、图片、图标、logo、配音、头像、生成视频、转写、抠图、调色；也处理素材偏暗、发灰、需要风格化的画面。</li>
 <li>何时用：视频缺素材、或素材要加工处理时。</li>
 </ul>
-<h4 id="h-q9odam">agent-wrapped</h4>
+<h4 id="h-i7goix">agent-wrapped</h4>
 <ul>
 <li>作用：用本地 agent 历史、记忆或给定笔记做一支个人年度回顾（Wrapped）视频；含 Claude Wrapped、Claude Code Wrapped、Codex Wrapped 等可编辑 HyperFrames 视频。</li>
 <li>何时用：用户要「做一个我的年度回顾视频」「agent wrapped」。</li>
 </ul>
-<h3 id="h-b88ac3">七、研究、写作与文档</h3>
-<h4 id="h-mkjoe0">research</h4>
+<h3 id="h-mza6ap">七、研究、写作与文档</h3>
+<h4 id="h-w95bmz">research</h4>
 <ul>
 <li>作用：针对一个问题查高可信一手来源，把发现写成仓库里的 Markdown 研究报告。</li>
 <li>何时用：用户想调研某个话题、找文档或 API 事实、需要有人把阅读工作做掉。</li>
 </ul>
-<h4 id="h-ft4yul">writing-for-agents</h4>
+<h4 id="h-ykhkn6">writing-for-agents</h4>
 <ul>
 <li>作用：写给人机的文档：技能（SKILL.md）、AGENTS.md、CLAUDE.md 的写法与校验。</li>
 <li>何时用：新建或修改技能、修改 AGENTS.md/CLAUDE.md、想让文档更容易被 agent 正确触发与遵循。</li>
 </ul>
-<h4 id="h-tiakzi">de-ai-flavor</h4>
+<h4 id="h-ya7pgo">de-ai-flavor</h4>
 <ul>
 <li>作用：去掉文本的 AI 味：先扫描套话、空泛抽象、对举排比、段尾升华、公式化结构，再从结构 → 节奏 → 用词改写并复扫验证。自带 <code>node &lt;技能目录&gt;/lib/cli.js scan|fix|rewrite</code>，也可直接引用 <code>scripts/scan.mjs</code>。</li>
 <li>何时用：用户说「去 AI 味」「humanize」「这段话太机器味」「改得像人写的」。</li>
 <li>备注：目录名 <code>de-ai-flavor</code>；本仓库自带；其扫描库与仓库内随附的插件包共用同一份源码，由同步脚本保持一致。</li>
 </ul>
-<h4 id="h-rtuhi8">pr</h4>
+<h4 id="h-as0xuh">pr</h4>
 <ul>
 <li>作用：写 PR 描述。</li>
 <li>何时用：准备提交 pull request、需要生成 PR 正文时。</li>
 </ul>
-<h3 id="h-rkrrxa">八、仅手动调用（6 个）</h3>
+<h3 id="h-pzolx6">八、仅手动调用（6 个）</h3>
 <p>以下技能 <code>disable-model-invocation: true</code>，模型不会也不该自动加载，只能由用户输入 <code>/技能名</code> 触发。</p>
-<h4 id="h-skarup">handoff</h4>
+<h4 id="h-b0adt7">handoff</h4>
 <ul>
 <li>作用：把当前对话压缩成交接文档，供另一个 agent 接手。</li>
 <li>何时用：用户输入 <code>/handoff</code>。</li>
 </ul>
-<h4 id="h-6eurh1">setup-matt-pocock-skills</h4>
+<h4 id="h-np8d2f">setup-matt-pocock-skills</h4>
 <ul>
 <li>作用：首次使用工程类技能前，为仓库配置 issue 跟踪器、分诊标签词汇与领域文档布局。</li>
 <li>何时用：用户输入 <code>/setup-matt-pocock-skills</code>。</li>
 </ul>
-<h4 id="h-2axg7n">teach</h4>
+<h4 id="h-4i3eak">teach</h4>
 <ul>
 <li>作用：在工作区里教用户一个新技能或新概念。</li>
 <li>何时用：用户输入 <code>/teach</code>。</li>
 </ul>
-<h4 id="h-15gw9b">to-spec</h4>
+<h4 id="h-he41lg">to-spec</h4>
 <ul>
 <li>作用：把当前对话整理成规格并发布到项目的 issue 跟踪器（不做访谈，只做归纳）。</li>
 <li>何时用：用户输入 <code>/to-spec</code>。</li>
 </ul>
-<h4 id="h-6eguiu">to-tickets</h4>
+<h4 id="h-ivtlad">to-tickets</h4>
 <ul>
 <li>作用：把计划、规格或当前对话拆成一组带阻塞边的「曳光弹」工单，发布到已配置的跟踪器。</li>
 <li>何时用：用户输入 <code>/to-tickets</code>。</li>
 </ul>
-<h4 id="h-5v5y27">wait-what</h4>
+<h4 id="h-o8ch1d">wait-what</h4>
 <ul>
 <li>作用：叫停并让上一段话重新讲一遍——「刚才那句没听懂/没落地」。</li>
 <li>何时用：用户输入 <code>/wait-what</code>。</li>
 </ul>
-<h3 id="h-y55n05">九、Firecrawl 系列（37 个）</h3>
+<h3 id="h-6xr3bk">九、Firecrawl 系列（37 个）</h3>
 <p>Firecrawl 官方技能，由 <code>firecrawl setup &lt;group&gt; -y -g</code> 安装（core / build / workflows 三组），大多通过 <code>firecrawl</code> CLI 执行；需要 <code>FIRECRAWL_API_KEY</code> 的技能已在各条注明。</p>
-<h4 id="h-dgz6t4">firecrawl</h4>
+<h4 id="h-tn5ocu">firecrawl</h4>
 <ul>
 <li>作用：任意实时网页任务的总入口：搜索网页、阅读或提取页面、采集来源、发现站点 URL、批量提取、下载整站、变更提醒，以及需要点击/登录的页面。</li>
 <li>何时用：网页上的研究、抓取、爬取、监控任务；本地文件改走 <code>firecrawl-parse</code>；美国法律或监管问题用 gov 类工具；论文用 <code>firecrawl-research-index</code>；库、API、报错或 bug 问题用 <code>firecrawl-developer-index</code>。</li>
 <li>备注：需要 <code>FIRECRAWL_API_KEY</code>（无密钥时 <code>firecrawl scrape</code> 有免费额度）。</li>
 </ul>
-<h4 id="h-tqxt4c">firecrawl-parse</h4>
+<h4 id="h-gbbcew">firecrawl-parse</h4>
 <ul>
 <li>作用：把本地文件（PDF、DOCX、XLSX、HTML 等）转成 Markdown，或就文件内容回答问题。</li>
 <li>何时用：输入是本地文件路径而不是网址时。</li>
 </ul>
-<h4 id="h-dgkrhg">firecrawl-developer-index</h4>
+<h4 id="h-vkfh7g">firecrawl-developer-index</h4>
 <ul>
 <li>作用：检索最新的开发文档、发布说明、API 参考与公开仓库 issue，覆盖库、框架、SDK、API 与 CLI 工具（<code>firecrawl developer</code>）。</li>
 <li>何时用：用户提到版本号、正在升级、贴了某库或工具的报错、问某库/API 怎么用、怎么配置或迁移。</li>
 </ul>
-<h4 id="h-tx278n">firecrawl-build</h4>
+<h4 id="h-vfn70k">firecrawl-build</h4>
 <ul>
 <li>作用：把 Firecrawl 集成进产品代码，让功能在代码里获得网页数据：网页搜索、实时搜索结果、页面抓取、结构化提取或浏览器交互。</li>
 <li>何时用：要在应用里写需要网页数据的代码（搜索、抓取、爬取、交互），即使用户没提 Firecrawl。需要 <code>FIRECRAWL_API_KEY</code>。</li>
 </ul>
-<h4 id="h-gj2jmp">firecrawl-build-scrape</h4>
+<h4 id="h-x2pov6">firecrawl-build-scrape</h4>
 <ul>
 <li>作用：在产品代码里集成 Firecrawl <code>/scrape</code>，用于单页提取（Markdown、HTML、链接、截图、元数据、结构化页面输出）。</li>
 <li>何时用：应用已有 URL、只需要页面级输出时。</li>
 </ul>
-<h4 id="h-2l3ru0">firecrawl-build-search</h4>
+<h4 id="h-4mcayn">firecrawl-build-search</h4>
 <ul>
 <li>作用：在产品代码里集成 Firecrawl <code>/search</code>，用于先发现再提取、或需要搜索并附带结果内容的场景。</li>
 <li>何时用：功能从查询开始而不是从 URL 开始时。</li>
 </ul>
-<h4 id="h-xaevv3">firecrawl-build-interact</h4>
+<h4 id="h-8z89v5">firecrawl-build-interact</h4>
 <ul>
 <li>作用：在产品代码里集成 Firecrawl <code>/interact</code>，用于动态页面与浏览器动作：点击、填表、翻页、登录态流程等 <code>/scrape</code> 做不了的多步交互。</li>
 <li>何时用：抓取之后还需要在页面上操作时。</li>
 </ul>
-<h4 id="h-mwoucf">firecrawl-build-onboarding</h4>
+<h4 id="h-c6guz8">firecrawl-build-onboarding</h4>
 <ul>
 <li>作用：为项目接入 Firecrawl 凭据与 SDK：<code>FIRECRAWL_API_KEY</code>、写 <code>.env</code>、选择首个 SDK 与查文档；自带浏览器授权流程。</li>
 <li>何时用：应用需要 <code>FIRECRAWL_API_KEY</code>、要给项目配 Firecrawl 认证或做首次接入准备时。</li>
 </ul>
-<h4 id="h-c9dnso">firecrawl-search</h4>
+<h4 id="h-emn0sz">firecrawl-search</h4>
 <ul>
 <li>作用：用查询找网页来源（带相关页面摘录，可选整页内容），并发现工作流、数据 API 与索引。</li>
 <li>何时用：网页研究或寻找结构化记录、列表、转写与数据集；支持语义工具发现与渐进式目录浏览。</li>
 </ul>
-<h4 id="h-2ruo4w">firecrawl-scrape</h4>
+<h4 id="h-gdwzr7">firecrawl-scrape</h4>
 <ul>
 <li>作用：阅读已知网页，或执行已发现的工作流/数据提供方能力（现成的爬取方案与结构化结果）。</li>
 <li>何时用：已经知道 URL 或已选定工具，只要页面内容或结构化结果时。</li>
 </ul>
-<h4 id="h-wks4tc">firecrawl-map</h4>
+<h4 id="h-6udrz8">firecrawl-map</h4>
 <ul>
 <li>作用：发现并列出站点 URL，可带搜索过滤。</li>
 <li>何时用：用户说「把站点地图列出来」「找某内容的 URL」，知道站点但不知道具体页面或想看站点结构。</li>
 </ul>
-<h4 id="h-y0mbv7">firecrawl-crawl</h4>
+<h4 id="h-zmgf5b">firecrawl-crawl</h4>
 <ul>
 <li>作用：从一个站点或一个栏目批量提取多页内容。</li>
 <li>何时用：用户说「crawl」「整个站点」「某目录下全部内容」或内容跨多个链接页面时。</li>
 </ul>
-<h4 id="h-gjw2ib">firecrawl-download</h4>
+<h4 id="h-avdjl3">firecrawl-download</h4>
 <ul>
 <li>作用：把站点或栏目保存成本地文件（Markdown、截图）。</li>
 <li>何时用：用户说「把站点下载下来」「离线文档」「本地留一份参考」。</li>
 </ul>
-<h4 id="h-ryf0cy">firecrawl-interact</h4>
+<h4 id="h-sr40y6">firecrawl-interact</h4>
 <ul>
 <li>作用：在抓取到的页面上驱动真实浏览器：点击、填表、登录、翻页、无限滚动。</li>
 <li>何时用：内容需要交互才能出现，或者一次抓取失败/内容不完整时。</li>
 </ul>
-<h4 id="h-jalzs0">firecrawl-monitor</h4>
+<h4 id="h-6g5la6">firecrawl-monitor</h4>
 <ul>
 <li>作用：按 webhook/邮件在网页变化时告警：对已知 URL 周期检查，或对整网做查询+目标式监测。</li>
 <li>何时用：用户说「监控/盯着/有变化就提醒我」；重复的一次性抓取不如用它。</li>
 </ul>
-<h4 id="h-kzmmal">firecrawl-agent</h4>
+<h4 id="h-4t1kw9">firecrawl-agent</h4>
 <ul>
 <li>作用：自主在网站上导航并跨页提取结构化数据。</li>
 <li>何时用：任务需要多步导航，且没有现成的工作流或数据提供方覆盖。</li>
 </ul>
-<h4 id="h-3d3o86">firecrawl-alexandria</h4>
+<h4 id="h-1qokml">firecrawl-alexandria</h4>
 <ul>
 <li>作用：通过现成的工作流、数据 API 与索引，找直达结构化数据的捷径。</li>
 <li>何时用：用户说「有没有现成的」「能不能直接拿到结构化数据」；先按搜索技能发现并检查工具，再用抓取技能执行。</li>
 </ul>
-<h4 id="h-7rxvc8">firecrawl-workflows</h4>
+<h4 id="h-om0vtt">firecrawl-workflows</h4>
 <ul>
 <li>作用：按主题运行成套 Firecrawl 工作流，直接产出有来源依据的结果或交付物：研究、文档查询、SEO 审计、QA、线索发现与补充、商务联系人、当前职位、梦幻体育决策、品牌素材、知识库、网站设计系统。</li>
 <li>何时用：用户要的是某个工作流的结论或交付物，而不是原始抓取。</li>
 </ul>
-<h4 id="h-kuivsy">firecrawl-deep-research</h4>
+<h4 id="h-atfkty">firecrawl-deep-research</h4>
 <ul>
 <li>作用：产出密集、带引用的深度分析报告：执行摘要、多角度发现、反方观点、开放问题与完整来源。</li>
 <li>何时用：用户需要严谨综合的复杂主题分析（科学、技术、商业、市场分析），且要正式书面报告；不适合产品推荐清单、Top N 列表、快速查询或「了解一下 X」。</li>
 </ul>
-<h4 id="h-jpzyv2">firecrawl-market-research</h4>
+<h4 id="h-x4dpcc">firecrawl-market-research</h4>
 <ul>
 <li>作用：用 Firecrawl 做市场与公司研究，给出当前有引用的事实：市场规模、增长、趋势、财务与财报。</li>
 <li>何时用：用户要市场研究、行业概览、按数字比较公司。</li>
 </ul>
-<h4 id="h-krlihs">firecrawl-competitive-intel</h4>
+<h4 id="h-d659o3">firecrawl-competitive-intel</h4>
 <ul>
 <li>作用：用 Firecrawl 追踪竞品定价、功能、更新日志、仪表盘与产品变化。</li>
 <li>何时用：周期性竞品情报、定价档位提取、功能变化跟踪或结构化竞品预警。</li>
 </ul>
-<h4 id="h-6e0iuw">firecrawl-research-index</h4>
+<h4 id="h-m6g2qu">firecrawl-research-index</h4>
 <ul>
 <li>作用：用语义搜索、语义/结构扩展与正文核验，在 Firecrawl 的论文索引里找能回答研究问题的论文（索引以生物医学与生命科学居多：PubMed、bioRxiv、medRxiv，另含 arXiv 的 CS、物理、数学预印本）。</li>
 <li>何时用：任何文献检索与论文获取任务，包括临床、生物医学、药物、基因、疾病与生命科学问题。</li>
 </ul>
-<h4 id="h-hp5han">firecrawl-research-papers</h4>
+<h4 id="h-jo7q2r">firecrawl-research-papers</h4>
 <ul>
 <li>作用：用 Firecrawl Research 查找并综合研究论文、白皮书、PDF、技术报告与学术来源（语义论文搜索、相关论文扩展、正文核验）。</li>
 <li>何时用：用户要文献综述、系统综述、调研、论文摘要、研究全景或带来源的综合。</li>
 </ul>
-<h4 id="h-riomfb">firecrawl-lead-gen</h4>
+<h4 id="h-lh97eg">firecrawl-lead-gen</h4>
 <ul>
 <li>作用：用 Firecrawl Alexandria 人与公司数据找并筛选潜在客户：按角色、资历、公司、行业、规模、地区、技术、目标客户等条件产出排序且带来源的表格或 CSV；也能从用户指定的数据库或目录提取线索、只保留新匹配。</li>
 <li>何时用：用户要线索名单、潜客、目标客户、要联系的人。</li>
 </ul>
-<h4 id="h-pgj5j2">firecrawl-lead-research</h4>
+<h4 id="h-caevca">firecrawl-lead-research</h4>
 <ul>
 <li>作用：用 Firecrawl Alexandria 补充并研究用户点名或提供的个人与公司：人物背景、职业档案 URL 查验、是否仍在任、表格缺失列、公司 firmographics（行业、人数、融资、地点）与会前简报。</li>
 <li>何时用：请求涉及具体人物或公司，即使没说「补充/查询」——因为职位、人数、融资等变化很快。</li>
 </ul>
-<h4 id="h-drtxsf">firecrawl-business-contacts</h4>
+<h4 id="h-c8l7qo">firecrawl-business-contacts</h4>
 <ul>
 <li>作用：查找公司公开的商务联系方式：媒体、销售、合作与支持邮箱、公开商务电话与官方联系表单，来源是公司自己的网站。</li>
 <li>何时用：用户问怎么联系某公司，或要公开商务邮箱、电话、合作与销售联系人。</li>
 </ul>
-<h4 id="h-36y266">firecrawl-company-directories</h4>
+<h4 id="h-76uxf6">firecrawl-company-directories</h4>
 <ul>
 <li>作用：从任何列出公司的页面或站点批量提取结构化公司列表：加速器批次、VC 组合、会员与赞助商名单、市场与应用目录、YC、Crunchbase、Product Hunt、G2。</li>
 <li>何时用：用户要这些公司组成 CSV、JSON、可直接进 CRM 的列表或研究表格，即使没明说要抓取。</li>
 </ul>
-<h4 id="h-dcbrjf">firecrawl-job-postings</h4>
+<h4 id="h-xehct5">firecrawl-job-postings</h4>
 <ul>
 <li>作用：在雇主招聘页与招聘板上找当前职位。</li>
 <li>何时用：用户问「谁在招」「哪有远程/本地岗位」「有什么适合我的岗位」，或要按角色、经验、技能、薪资偏好匹配的职位。</li>
 </ul>
-<h4 id="h-srdlqt">firecrawl-fantasy-sports</h4>
+<h4 id="h-br5f1h">firecrawl-fantasy-sports</h4>
 <ul>
 <li>作用：用最新球员新闻、出场与对位数据帮助幻想体育玩家做首发/替补、弃权与交易、选秀与保留决策。</li>
 <li>何时用：用户问选谁、弃谁、交易、填补阵容，即使只是泛泛的体育研究请求。只覆盖幻想体育，不含普通比分、博彩与改阵容。</li>
 </ul>
-<h4 id="h-pb5jvw">firecrawl-knowledge-base</h4>
+<h4 id="h-9mtok4">firecrawl-knowledge-base</h4>
 <ul>
 <li>作用：用 Firecrawl 把网页内容建成知识库：本地参考文档、RAG 分块、微调数据集、文档镜像、主题语料、按来源组织成 LLM 友好的 Markdown。</li>
 <li>何时用：用户要基于网页内容做本地知识库或资料集。</li>
 </ul>
-<h4 id="h-ul05ar">firecrawl-knowledge-ingest</h4>
+<h4 id="h-2l3ow7">firecrawl-knowledge-ingest</h4>
 <ul>
 <li>作用：用 Firecrawl 浏览器把文档门户、帮助中心、API 参考站导出为本地 Markdown 或 JSON，包括需要 JS 渲染、折叠导航或分页的页面。</li>
 <li>何时用：用户要把文档站、帮助中心或支持知识库保存为文件，即使没明说要抓取。</li>
 </ul>
-<h4 id="h-t7ya74">firecrawl-dashboard-reporting</h4>
+<h4 id="h-u6yqy4">firecrawl-dashboard-reporting</h4>
 <ul>
 <li>作用：用 Firecrawl 浏览器读取网页仪表盘指标：公开统计、状态与透明度页，以及用户已登录的分析工具。</li>
 <li>何时用：用户要仪表盘、KPI 或图表变成报告、摘要或按日期区间的表格，即使没明说要抓取。</li>
 </ul>
-<h4 id="h-1x61q4">firecrawl-demo-walkthrough</h4>
+<h4 id="h-5lkomh">firecrawl-demo-walkthrough</h4>
 <ul>
 <li>作用：用 Firecrawl 浏览器走查一个产品的关键流程，产出结构化 UX/产品走查报告。</li>
 <li>何时用：注册、引导、定价、文档、仪表盘、产品演示准备、UX 拆解与首次体验分析。</li>
 </ul>
-<h4 id="h-wiu69y">firecrawl-qa</h4>
+<h4 id="h-uk9rq9">firecrawl-qa</h4>
 <ul>
 <li>作用：用 Firecrawl 浏览器测试线上网站并撰写问题报告：链接、表单、移动端布局、性能与控制台错误。</li>
 <li>何时用：上线前检查、找 bug、确认已部署站点是否正常。</li>
 </ul>
-<h4 id="h-v3njvg">firecrawl-seo-audit</h4>
+<h4 id="h-012wdm">firecrawl-seo-audit</h4>
 <ul>
 <li>作用：检查网站标题、元描述、标题层级、canonical、结构化数据与内链，找页面与技术的 SEO 问题。</li>
 <li>何时用：SEO 审计、页面源码检查、死链评审、按目标关键字对比页面，即使没明说要抓取。不含泛泛的 SEO 科普、纯文案写作与功能测试。</li>
 </ul>
-<h4 id="h-l77z5o">firecrawl-website-design-clone</h4>
+<h4 id="h-csnl97">firecrawl-website-design-clone</h4>
 <ul>
 <li>作用：把现有网站的视觉系统提炼成 DESIGN.md，或收集其现有 logo、配色、字体与首页文案用于文档。</li>
 <li>何时用：基于参考站做 UI 实现、记录设计模式、让演示稿对齐某公司官网；不负责发明新品牌或品牌定位。</li>
 </ul>
-<h4 id="h-g2japh">firecrawl-shop</h4>
+<h4 id="h-zntu51">firecrawl-shop</h4>
 <ul>
 <li>作用：用 Firecrawl 跨零售商与评测网站研究产品，并在用户预算与偏好内推荐买什么。</li>
 <li>何时用：用户要对比产品、查当前价格与来源再决定购买；只有用户明确要求且已有登录态浏览器档案时才加购物车。</li>
 </ul>
-<h3 id="h-0sg15l">维护提示</h3>
+<h3 id="h-wpsdgv">维护提示</h3>
 <ul>
 <li>新增或删除已装技能后同步更新本文件与 <code>references/routing.json</code>，再跑 <code>node scripts/route.mjs --list</code> 与 <code>npm test</code>。</li>
 <li>Firecrawl 技能由官方 <code>firecrawl setup</code> 安装，升级后描述若变化，按新描述更新对应条目即可。</li>
@@ -640,9 +640,9 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <section class="card" id="workflows">
   <h2>组合工作流</h2>
   <p class="lead">多技能接力时的推荐顺序（来源：<code>skills/xcskill-hub/references/workflows.md</code>）。</p>
-  <h2 id="h-ebz2mm">组合工作流</h2>
+  <h2 id="h-ir2g2u">组合工作流</h2>
 <p>一个任务里常常要串好几个技能。下面的组合按场景给出「先加载谁 → 再加载谁 → 产出什么」，每一行的名字都在 <code>skills.md</code> 里，且都在 <code>~/.agents/skills/</code> 下装好。 任何一条流程都从 <code>xcskill-hub</code> 开始：先用它路由，再按顺序加载命中的技能；每一步如果发现另一项能力，回到路由再查一次即可。</p>
-<h3 id="h-m2fyuw">1. 从一个模糊想法到可开工的计划</h3>
+<h3 id="h-4j7ktv">1. 从一个模糊想法到可开工的计划</h3>
 <ol>
 <li><code>grilling</code>：连环追问，逼出目标、边界、验收标准与取舍。</li>
 <li><code>office-hours</code> 或 <code>plan-ceo-review</code>：检验这事值不值得做、有没有更小的切入点。</li>
@@ -651,7 +651,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>可选 <code>prototype</code>：不确定的地方先做一个可丢弃的原型验证。</li>
 </ol>
 <p>产出：一份边界清楚、可直接开工的计划或结论。</p>
-<h3 id="h-8is7dz">2. 大改动从立项到合并</h3>
+<h3 id="h-nvc2q3">2. 大改动从立项到合并</h3>
 <ol>
 <li><code>grilling</code> → <code>autoplan</code>（或只跑 <code>plan-eng-review</code>）。</li>
 <li><code>codebase-design</code> / <code>domain-modeling</code>：需要决定模块接口、术语与边界时。</li>
@@ -660,21 +660,21 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li><code>pr</code> 写 PR 正文 → <code>gstack-ship</code> 提交 PR、按需合并并复查上线。</li>
 </ol>
 <p>产出：可审查、可合并的改动与 PR。</p>
-<h3 id="h-dd6jyg">3. 读懂一个陌生代码库</h3>
+<h3 id="h-d79hgz">3. 读懂一个陌生代码库</h3>
 <ol>
 <li><code>graphify</code>：生成持久知识图谱，问架构、文件关系、社群、关键路径。</li>
 <li><code>archify</code>：把结构或流程画成可交付的图或独立 HTML。</li>
 <li><code>codebase-design</code>：要动接口或找接缝时，用深模块词汇做设计判断。</li>
 </ol>
 <p>产出：一张图、一份结构解读与下一步建议。</p>
-<h3 id="h-v1sigh">4. 把一次改动讲给团队</h3>
+<h3 id="h-d6ur8n">4. 把一次改动讲给团队</h3>
 <ol>
 <li><code>code-review</code> 或 <code>review</code> 先过一遍改动。</li>
 <li><code>archify-pr</code>：把 diff / 分支 / PR 变成架构、流程、时序或 ERD 图。</li>
 <li><code>pr</code>：写成 PR 正文。</li>
 </ol>
 <p>产出：图 + 文字，评审者不用先读完整 diff 也能懂。</p>
-<h3 id="h-4qzvvl">5. 做/改一个网页、落地页或产品界面</h3>
+<h3 id="h-i4g479">5. 做/改一个网页、落地页或产品界面</h3>
 <ol>
 <li><code>grilling</code> 明确目标用户、页面目的与验收标准。</li>
 <li>有参考站时 <code>firecrawl-website-design-clone</code>：把对方的视觉系统提炼成 DESIGN.md，不照抄品牌。</li>
@@ -683,7 +683,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>需要发布片、演示片时接第 7 条视频流程。</li>
 </ol>
 <p>产出：可上线的页面、DESIGN.md、SEO 与 QA 报告。</p>
-<h3 id="h-11my0e">6. 做一个产品或课程的演示/讲解视频</h3>
+<h3 id="h-6x5arp">6. 做一个产品或课程的演示/讲解视频</h3>
 <ol>
 <li><code>style-sampling</code>（学一种已验证的风格）或 <code>reverse-any-video</code>（照着给定视频复刻）。</li>
 <li><code>media-use</code>：找或做音乐、音效、图片、图标、配音、转场素材与调色。</li>
@@ -692,7 +692,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>要现场讲而不是放视频时 <code>slideshow</code>；年度回顾类内容用 <code>agent-wrapped</code>。</li>
 </ol>
 <p>产出：可渲染、可复刻、逐帧对照校验过的视频或现场演示。</p>
-<h3 id="h-453wsw">7. 论文、文献与深度调研</h3>
+<h3 id="h-jgetgh">7. 论文、文献与深度调研</h3>
 <ol>
 <li><code>firecrawl-research-index</code>：语义检索论文索引（生物医学与生命科学为主，含 arXiv 的 CS、物理、数学）。</li>
 <li><code>firecrawl-research-papers</code>：找并综合论文、白皮书、PDF 与技术报告。</li>
@@ -701,7 +701,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>可选 <code>de-ai-flavor</code>：如果报告要公开给人读，扫描并改写套话与公式化结构。</li>
 </ol>
 <p>产出：带引用的综合报告或研究文档。</p>
-<h3 id="h-rvw16p">8. 市场、竞品与线索</h3>
+<h3 id="h-vrjwu1">8. 市场、竞品与线索</h3>
 <ul>
 <li>市场与数字：<code>firecrawl-search</code> → <code>firecrawl-market-research</code>（当前有引用的事实：规模、增长、趋势、财务）。</li>
 <li>竞品盯盘：<code>firecrawl-competitive-intel</code> → 要周期性提醒时 <code>firecrawl-monitor</code>。</li>
@@ -710,7 +710,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>仪表盘数字：<code>firecrawl-dashboard-reporting</code>。</li>
 </ul>
 <p>产出：排序且带来源的清单、对比表或带引用的结论。</p>
-<h3 id="h-hqe2ol">9. 网页抓取、整站与监控</h3>
+<h3 id="h-170pk7">9. 网页抓取、整站与监控</h3>
 <ol>
 <li>先定位：<code>firecrawl-search</code>（查来源）、<code>firecrawl-map</code>（列站点 URL）、<code>firecrawl-alexandria</code>（有没有现成工作流/数据源）。</li>
 <li>再提取：<code>firecrawl-scrape</code>（已知页面）→ 需要翻页/填表/登录时 <code>firecrawl-interact</code> → 跨多页时 <code>firecrawl-crawl</code> → 要整站离线存档时 <code>firecrawl-download</code>。</li>
@@ -719,7 +719,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>本地文件：<code>firecrawl-parse</code>（PDF、DOCX、XLSX、HTML 转 Markdown 或就内容问答）。</li>
 </ol>
 <p>产出：页面内容、站点清单、离线存档、变化告警或运行的工作流结果。</p>
-<h3 id="h-e00upt">10. 文档站变知识库</h3>
+<h3 id="h-hh3n3b">10. 文档站变知识库</h3>
 <ol>
 <li><code>firecrawl-knowledge-ingest</code>（文档门户、帮助中心、API 参考站，含 JS 渲染、折叠导航、分页）或 <code>firecrawl-map</code> + <code>firecrawl-crawl</code>。</li>
 <li><code>firecrawl-knowledge-base</code>：把抓到的内容做成 RAG 分块、微调数据集、文档镜像或主题语料（LLM 友好 Markdown）。</li>
@@ -727,7 +727,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>遇到库、API、报错、版本问题先用 <code>firecrawl-developer-index</code> 查最新文档。</li>
 </ol>
 <p>产出：本地 Markdown / JSON 语料或可直接入库的知识库。</p>
-<h3 id="h-engehl">11. 把 Firecrawl 集成进产品代码</h3>
+<h3 id="h-d9uo4f">11. 把 Firecrawl 集成进产品代码</h3>
 <ol>
 <li><code>firecrawl-build-onboarding</code>：拿 <code>FIRECRAWL_API_KEY</code>、写 <code>.env</code>、选首个 SDK、查文档。</li>
 <li><code>firecrawl-build</code>：总览“在应用里写需要网页数据的代码”。</li>
@@ -738,7 +738,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>写完按任务自身流程自测；细节问题用 <code>firecrawl-developer-index</code>。</li>
 </ol>
 <p>产出：带 Firecrawl 集成的产品代码与接入说明。</p>
-<h3 id="h-mab9oi">12. 写一个技能或 agent 文档</h3>
+<h3 id="h-wbcn25">12. 写一个技能或 agent 文档</h3>
 <ol>
 <li><code>writing-for-agents</code>：先读技能与 AGENTS.md/CLAUDE.md 的写法与校验。</li>
 <li><code>grilling</code>：先把触发场景、边界和验收问清。</li>
@@ -746,7 +746,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li><code>writing-for-agents</code> 复审：是否容易被正确触发、是否有无用套话。</li>
 </ol>
 <p>产出：通过校验、描述准确的技能或 agent 文档。</p>
-<h3 id="h-vx9pxq">13. 公开文本去 AI 味</h3>
+<h3 id="h-n9xpgi">13. 公开文本去 AI 味</h3>
 <ol>
 <li><code>de-ai-flavor</code> 的扫描（<code>node &lt;技能目录&gt;/lib/cli.js scan &lt;文件&gt;</code>）先量化模板化程度与命中证据。</li>
 <li>必要时 <code>research</code> 核对事实，避免改写时改变含义。</li>
@@ -754,14 +754,14 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>要写进 PR 时用 <code>pr</code> 组织正文。</li>
 </ol>
 <p>产出：复扫分数下降、含义未变的稿件。</p>
-<h3 id="h-4cp84q">14. 逆向工程与二进制分析</h3>
+<h3 id="h-bz7zjn">14. 逆向工程与二进制分析</h3>
 <ol>
 <li><code>reverse-engineer-anything</code>：逆向原生、托管、Electron/JavaScript、打包、固件与浏览器目标，按证据区分观察、推导、推断与未知。</li>
 <li>需要把调用关系或结构讲清楚时 <code>archify</code>。</li>
 <li>需要抓该目标的网页端/文档时 <code>firecrawl-search</code> 或 <code>firecrawl-developer-index</code>。</li>
 </ol>
 <p>产出：带证据出处的行为解释、对比或还原结果。</p>
-<h3 id="h-28gfe7">说明</h3>
+<h3 id="h-8v81za">说明</h3>
 <ul>
 <li>标「仅手动」的 6 个技能（<code>handoff</code>、<code>setup-matt-pocock-skills</code>、<code>teach</code>、<code>to-spec</code>、<code>to-tickets</code>、<code>wait-what</code>）不会出现在路由结果里；需要其中的能力时请提示用户自己输入 <code>/技能名</code>。</li>
 <li>组合不是固定顺序：路由给出的命中是「先加载什么」的建议，后续步骤按实际输出再路由即可。</li>
@@ -772,13 +772,13 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <section class="card" id="flavor">
   <h2>去 AI 味改写对照</h2>
   <p class="lead">来自 <code>skills/de-ai-flavor/references/rewrite-patterns.md</code>：查方向与例句，不要逐词替换。</p>
-  <h2 id="h-kblfht">去 AI 味改写对照表（中英）</h2>
+  <h2 id="h-zezg71">去 AI 味改写对照表（中英）</h2>
 <p>用法：先看诊断，再查对应类别的例句；不要背替换表去逐词替换。同一句话在不同上下文里，好的改法可能完全不同。</p>
-<h3 id="h-9f7rta">1. 公式化开头</h3>
+<h3 id="h-hug919">1. 公式化开头</h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">原句（模板）</th><th style="text-align:left">改写方向</th><th style="text-align:left">改写示例</th></tr></thead><tbody><tr><td style="text-align:left">在当今这个时代，人工智能正以前所未有的速度改变着世界。</td><td style="text-align:left">给出具体场景、事实或问题</td><td style="text-align:left">招聘系统现在会自动筛掉大部分简历；翻译公司按字数报价的岗位在减少。</td></tr><tr><td style="text-align:left">随着科技的快速发展，远程办公已经成为越来越多企业的选择。</td><td style="text-align:left">直接说现象与条件</td><td style="text-align:left">远程办公能省下通勤时间，也让跨时区协作变难。</td></tr><tr><td style="text-align:left">近年来，随着生活水平的提高，人们对健康饮食的关注度日益增长。</td><td style="text-align:left">用一个具体观察开头</td><td style="text-align:left">超市里低糖饮料的货架，一年里多出了一倍。</td></tr><tr><td style="text-align:left">In today's fast-paced digital world, businesses must adapt or risk falling behind.</td><td style="text-align:left">直接给结论或场景</td><td style="text-align:left">Businesses that still take orders by fax are losing customers to competitors with online booking.</td></tr><tr><td style="text-align:left">In recent years, there has been a growing interest in renewable energy.</td><td style="text-align:left">具体化</td><td style="text-align:left">Solar panel prices fell by more than half in a decade, and homeowners noticed.</td></tr></tbody></table></div>
-<h3 id="h-wxu77w">2. 公式化结尾</h3>
+<h3 id="h-ouy0lw">2. 公式化结尾</h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">原句（模板）</th><th style="text-align:left">改写方向</th><th style="text-align:left">改写示例</th></tr></thead><tbody><tr><td style="text-align:left">让我们携手共进，共同迎接更加美好的未来！</td><td style="text-align:left">具体动作、条件或留白</td><td style="text-align:left">下周先从小范围试点开始，三周后看数据再决定是否扩大。</td></tr><tr><td style="text-align:left">总之，人工智能的发展前景广阔，未来可期。</td><td style="text-align:left">落到具体判断或条件</td><td style="text-align:left">真正的瓶颈不在模型能力，而在数据质量和落地成本。</td></tr><tr><td style="text-align:left">In conclusion, technology will continue to shape our lives in profound ways.</td><td style="text-align:left">给具体影响或限制</td><td style="text-align:left">The next five years will be shaped less by new models than by who controls the data they learn from.</td></tr><tr><td style="text-align:left">By embracing innovation, we can pave the way for a brighter future.</td><td style="text-align:left">具体行动</td><td style="text-align:left">Teams that set aside one afternoon a week for experiments ship fewer broken features, not more.</td></tr></tbody></table></div>
-<h3 id="h-76ygg1">3. 段尾升华</h3>
+<h3 id="h-z8m50f">3. 段尾升华</h3>
 <p>模板：「……（具体内容）。这不仅体现了……，更彰显了……，为……奠定了坚实基础。」</p>
 <p>改法：让段落停在具体的事、物或动作上。</p>
 <ul>
@@ -789,11 +789,11 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>❌ 志愿者们用行动诠释了奉献精神，让爱与温暖在社区中传递。</li>
 <li>✅ 周六上午，十二个人在小区门口清出了三车旧家具。下午又来了七个。</li>
 </ul>
-<h3 id="h-wds53t">4. 对举、排比与三连式</h3>
+<h3 id="h-3zdfft">4. 对举、排比与三连式</h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">原句</th><th style="text-align:left">改法</th></tr></thead><tbody><tr><td style="text-align:left">这不仅是技术的进步，更是理念的革新。</td><td style="text-align:left">技术只是表面；真正变的是团队怎么分工。</td></tr><tr><td style="text-align:left">它不是简单的工具，而是一种全新的工作方式。</td><td style="text-align:left">它更像一种新的工作习惯：先写问题，再找工具。</td></tr><tr><td style="text-align:left">从数据分析到内容生成，从客户服务到产品设计，AI 无处不在。</td><td style="text-align:left">AI 已经用在客服回复和初稿撰写上，产品设计还在试。</td></tr><tr><td style="text-align:left">It's not just a tool; it's a paradigm shift.</td><td style="text-align:left">It changes how the team works, not just what they work with.</td></tr><tr><td style="text-align:left">It's not merely about efficiency; it's about transformation.</td><td style="text-align:left">The goal is fewer handoffs, not a bigger transformation slogan.</td></tr></tbody></table></div>
-<h3 id="h-lsq6ip">5. 套话与库存词</h3>
+<h3 id="h-zzrn2w">5. 套话与库存词</h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">原词</th><th style="text-align:left">替换方向</th><th style="text-align:left">示例</th></tr></thead><tbody><tr><td style="text-align:left">赋能</td><td style="text-align:left">帮助、支持、让…能</td><td style="text-align:left">工具赋能团队 → 工具帮团队省掉了对账</td></tr><tr><td style="text-align:left">抓手 / 闭环 / 打法</td><td style="text-align:left">切入点、完整流程、做法</td><td style="text-align:left">以数据为抓手 → 先从对账数据入手</td></tr><tr><td style="text-align:left">保驾护航 / 夯实基础</td><td style="text-align:left">保障、打好基础</td><td style="text-align:left">为项目保驾护航 → 保证项目按期上线</td></tr><tr><td style="text-align:left">举足轻重 / 至关重要</td><td style="text-align:left">很关键、很重要</td><td style="text-align:left">这个指标至关重要 → 这个指标直接决定续费</td></tr><tr><td style="text-align:left">值得注意的是 / 综上所述</td><td style="text-align:left">删掉，或换具体说法</td><td style="text-align:left">值得注意的是，成本上升了 → 成本涨了 12%</td></tr><tr><td style="text-align:left">前所未有 / 颠覆性</td><td style="text-align:left">删掉，或说具体程度</td><td style="text-align:left">带来颠覆性变化 → 把审核时间从两天压到十分钟</td></tr><tr><td style="text-align:left">深刻重塑 / 显著提升</td><td style="text-align:left">改变、提高（给数字）</td><td style="text-align:left">显著提升效率 → 每人每天少填三张表</td></tr><tr><td style="text-align:left">层层剖析 / 深入探讨</td><td style="text-align:left">讨论、分析</td><td style="text-align:left">本文将深入探讨 → 本文比较三种做法</td></tr><tr><td style="text-align:left">随着…的快速发展</td><td style="text-align:left">直接说变化</td><td style="text-align:left">随着新能源的快速发展 → 去年电动车销量涨了四成</td></tr><tr><td style="text-align:left">在某种程度上 / 从某种意义上说</td><td style="text-align:left">直接判断或删</td><td style="text-align:left">在某种程度上这是对的 → 这一点是对的，但只限小团队</td></tr></tbody></table></div>
-<h3 id="h-tl0ehs">6. 抽象空泛名词</h3>
+<h3 id="h-8pn1fh">6. 抽象空泛名词</h3>
 <ul>
 <li>❌ 这次活动展现了团队强大的凝聚力和无限的创造力，传递了积极向上的价值观。</li>
 <li>✅ 活动结束时，二十多个人留下来把场地收拾干净，还有人主动报名下次做志愿者。</li>
@@ -806,9 +806,9 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>❌ The initiative reflects a commitment to excellence and a dedication to innovation.</li>
 <li>✅ The team shipped four features last quarter and dropped the two nobody used.</li>
 </ul>
-<h3 id="h-uvxf92">7. 营销式夸张</h3>
+<h3 id="h-rjfrm4">7. 营销式夸张</h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">原句</th><th style="text-align:left">改法</th></tr></thead><tbody><tr><td style="text-align:left">这是一款革命性的产品，将彻底颠覆你的工作方式。</td><td style="text-align:left">它把每周的报表工作从四小时缩到二十分钟。</td></tr><tr><td style="text-align:left">我们致力于为您提供前所未有的极致体验。</td><td style="text-align:left">下单后两小时送到；送不到就退运费。</td></tr><tr><td style="text-align:left">完美诠释了品牌对品质的极致追求。</td><td style="text-align:left">每个批次抽检 5%，不合格整批退回。</td></tr><tr><td style="text-align:left">行业领先的一站式解决方案</td><td style="text-align:left">报价、安装、售后都能在一家做完</td></tr><tr><td style="text-align:left">A world-class, best-in-class solution.</td><td style="text-align:left">A vendor that handles quotes, installation, and support in one contract.</td></tr></tbody></table></div>
-<h3 id="h-m2jho1">8. 句长与节奏</h3>
+<h3 id="h-doys75">8. 句长与节奏</h3>
 <p>模板：每句 18–22 字，每段 3–4 句，长度整齐。</p>
 <p>改法：长短交替，允许短句成段。</p>
 <ul>
@@ -819,7 +819,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>❌（均匀英文）The platform offers a wide range of features. It is easy to use for beginners. It also provides robust support for enterprise users. Moreover, it is affordable.</li>
 <li>✅ The platform does the basics well. Beginners can start in an afternoon. Enterprise support is thin, and you'll notice when something breaks.</li>
 </ul>
-<h3 id="h-dc3kja">9. 标点与排版</h3>
+<h3 id="h-pcl890">9. 标点与排版</h3>
 <ul>
 <li>感叹号：一段里出现两个以上，基本可以全部换成句号；文案里保留一个最有力的即可。</li>
 <li>加粗：正文每段都加粗等于没加粗；只保留真正的关键句或关键数字。</li>
@@ -827,9 +827,9 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 <li>省略号：不要用「……」制造故作深沉的停顿。</li>
 <li>列表：三条以内能说清的用自然段；必须列清单时，每条写成有信息量的完整句子，而不是两个字的标签。</li>
 </ul>
-<h3 id="h-khx13m">10. 英文常见模板</h3>
+<h3 id="h-tmiiyk">10. 英文常见模板</h3>
 <div class="table-wrap"><table><thead><tr><th style="text-align:left">模板</th><th style="text-align:left">改写方向</th></tr></thead><tbody><tr><td style="text-align:left">leverage / utilize / harness</td><td style="text-align:left">use</td></tr><tr><td style="text-align:left">delve into / dive into</td><td style="text-align:left">look into / examine</td></tr><tr><td style="text-align:left">unlock the potential of</td><td style="text-align:left">help … do more / make full use of</td></tr><tr><td style="text-align:left">a testament to</td><td style="text-align:left">proof of / shows</td></tr><tr><td style="text-align:left">in the ever-evolving landscape of</td><td style="text-align:left">in</td></tr><tr><td style="text-align:left">it is worth noting that</td><td style="text-align:left">note that / (delete)</td></tr><tr><td style="text-align:left">furthermore / moreover / additionally</td><td style="text-align:left">also / (delete)</td></tr><tr><td style="text-align:left">however</td><td style="text-align:left">but</td></tr><tr><td style="text-align:left">therefore / consequently</td><td style="text-align:left">so</td></tr><tr><td style="text-align:left">ultimately</td><td style="text-align:left">finally / in the end</td></tr><tr><td style="text-align:left">in essence / fundamentally</td><td style="text-align:left">basically</td></tr><tr><td style="text-align:left">cutting-edge / state-of-the-art</td><td style="text-align:left">advanced / new</td></tr><tr><td style="text-align:left">seamless / seamlessly</td><td style="text-align:left">without extra steps / smoothly</td></tr><tr><td style="text-align:left">robust</td><td style="text-align:left">strong / reliable</td></tr><tr><td style="text-align:left">game-changing / revolutionary</td><td style="text-align:left">important / much better</td></tr><tr><td style="text-align:left">play a pivotal role in</td><td style="text-align:left">be key to</td></tr><tr><td style="text-align:left">a wide range of</td><td style="text-align:left">many / several</td></tr><tr><td style="text-align:left">in conclusion / to sum up</td><td style="text-align:left">(delete or state the point directly)</td></tr><tr><td style="text-align:left">It's not just X; it's Y.</td><td style="text-align:left">(say Y directly)</td></tr></tbody></table></div>
-<h3 id="h-mmq5e9">11. 改写自检清单</h3>
+<h3 id="h-8keyou">11. 改写自检清单</h3>
 <p>改完逐条核对：</p>
 <ul>
 <li>[ ] 事实、数字、日期、名字、术语、引用是否与原文一致？</li>
@@ -844,9 +844,9 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 </ul>
 </section>
 </main>
-<footer>myall-skills · 本页由 scripts/build-guide.mjs 生成（78 个可移植技能 + 28 个宿主附带技能 = 106 项；84 条路由规则），请勿手改。</footer>
+<footer>myall-skills · 本页由 scripts/build-guide.mjs 生成（78 个可移植技能 + 28 个宿主附带技能 = 106 项；85 条路由规则），请勿手改。</footer>
 <script>
-const RULES = [{"id":"xcskill_hub","title":"技能目录 / 我装了哪些技能 / 该用哪个","priority":68,"strong":["xcskill-hub","我装了哪些技能","装了哪些 skill","有哪些技能","技能清单","装了哪些技能","该用哪个技能","用哪个 skill","技能目录","查技能","可用技能","技能列表","技能地图","怎么用这个技能"],"keywords":["技能","skill","列表","目录","路由","能力","装了"],"load":["xcskill-hub"],"note":"回答「装了哪些技能 / 某个技能怎么用 / 该用哪个技能」时加载本路由器；新装或删除技能后更新本技能 references 与路由表。","examples":["我装了哪些技能","帮我看看该用哪个技能","列出可用技能清单"]},{"id":"web_design","title":"网页 / 界面设计、改版、美化、设计规范","priority":60,"strong":["网页设计","前端设计","界面设计","ui设计","ux审查","网页改版","美化页面","把页面做好看","设计规范","设计系统","响应式","可访问性","界面美化","页面太丑","布局和配色","前端界面","视觉设计","精修界面","更高级","做得更高级","优化布局","改得更好看"],"keywords":["页面","布局","配色","字体","视觉","前端","样式","css","ui","ux","design","界面","美化","改版"],"load":["impeccable"],"note":"前端界面设计、改版、审查与设计系统由 impeccable 负责；涉及从现有网站抄设计系统时用备选 firecrawl-website-design-clone。","alternatives":[{"when":["提取设计系统","提取网站","配色和字体"],"load":["firecrawl-website-design-clone"],"note":"要从一个现有网站倒推设计规范时"}],"examples":["帮我把这个网页做得更高级一点","这个页面太丑了，优化一下布局和配色","帮我做一次前端界面设计审查"]},{"id":"archify","title":"架构图 / 流程图 / 时序图 / ER 图 / Mermaid 可视化","priority":55,"strong":["archify","架构图","流程图","时序图","状态图","er图","类图","mermaid","架构可视化","数据流图","生命周期图","瀑布图","时间线图","画一张图解释","用图展示流程","画个架构"],"keywords":["图","流程","架构","结构图","角色","时序","状态","关系","可视化","图表"],"load":["archify"],"note":"把需求、Mermaid、代码画成独立 HTML/SVG/WebM 图表或视频；先读 archify 的 SKILL.md。","examples":["把这段需求画成架构图","用 mermaid 画一个时序图","做一个可视化的流程图页面"]},{"id":"archify_pr","title":"用图解释 git 分支 / PR / MR 改动","priority":66,"strong":["archify-pr","用图解释","图解pr","图解分支","图解改动","分支改动","mr 改动","画图解释这个 pr","把改动画出来","用图表解释改动"],"keywords":["pr","mr","diff","分支","图示","改动","合并请求"],"load":["archify-pr"],"note":"用架构/流程/时序图讲清一个 PR 或分支改了什么；需配合 archify 画图。","examples":["用图解释一下这个 PR 的改动","画图解释这个分支改了什么","把这个 MR 的改动可视化"]},{"id":"codebase_design","title":"模块接口设计 / 深模块 / 测试接缝","priority":58,"strong":["codebase-design","模块接口","深模块","接口设计","模块划分","可测试性","测试接缝","模块边界","加深模块","模块设计","重构接口","信息隐藏","设计词汇"],"keywords":["模块","接口","重构","接缝","测试","封装","边界","设计","代码结构"],"load":["codebase-design"],"note":"讨论模块怎么切、接口放哪、怎么更容易测试时加载。","examples":["帮我设计这个模块的接口","这里的模块边界该怎么划分","这段代码怎么改才有测试接缝"]},{"id":"domain_modeling","title":"领域模型 / 术语表 / ADR","priority":57,"strong":["domain-modeling","领域模型","领域术语","术语表","glossary","adr","架构决策记录","领域语言","统一语言","建立领域词汇","写一份 adr","领域边界"],"keywords":["术语","领域","模型","决策","记录","文档","词汇","命名"],"load":["domain-modeling"],"note":"建立统一领域词汇、记录架构决策、写 GLOSSARY.md / ADR 时加载。","examples":["帮我建立这个项目的领域术语表","写一份 ADR 记录这个架构决策","梳理一下领域模型和边界"]},{"id":"graphify","title":"代码库知识图谱 / 模块依赖 / 项目结构问答","priority":54,"strong":["graphify","知识图谱","代码库结构","模块依赖","文件关系","依赖关系","调用关系","项目结构","代码地图","仓库结构","系统关系图","谁调用了谁"],"keywords":["代码库","架构","仓库","结构","依赖","关系","图谱","模块","代码","项目"],"load":["graphify"],"note":"把代码、文档、论文等建成持久可查询的知识图谱（graphify-out/ 已存在时优先读现成图）。","examples":["帮我分析这个仓库的模块依赖关系","这个项目的整体结构是什么","生成代码库的知识图谱"],"alternatives":[{"when":["要算确定性的循环依赖、N 跳影响面或分层违规"],"load":["archlens"]},{"when":["要把结构画成图"],"load":["archify"]}]},{"id":"code_review","title":"两轴代码评审（规范 + 需求对照）","priority":64,"strong":["code-review","两轴审查","双轴审查","两轴代码评审","standards 对照","对照规范审查","对照需求审查","规格对照","规范与需求","审阅改动是否符合","代码一致性审查","两轴","双轴","两轴代码审查"],"keywords":["审查","评审","review","规范","spec","一致性","补丁","pull request","改动","代码"],"load":["code-review"],"note":"从两个轴审查同一批改动：是否符合仓库规范、是否符合需求规格；会并行开子代理。","examples":["帮我做一次两轴代码审查","对照规范审查这些改动","检查这批改动是否符合规格和规范"],"alternatives":[{"when":["完成实现后想先请求评审（作者视角）"],"load":["requesting-code-review"]},{"when":["收到评审意见要逐条回应和修改"],"load":["receiving-code-review"]}]},{"id":"diff_review","title":"上线前 diff / PR / 分支代码评审","priority":63,"strong":["review this pr","review my changes","look over my diff","pre-landing","审查这个 pr","审查这个分支","审一下这个 diff","看下这个 diff","检查我的改动","评审这段 diff","上线前审查","合并前检查","代码评审","帮我 review"],"keywords":["review","diff","patch","补丁","改动","分支","pr","提交","合并","bug","风险"],"load":["review"],"note":"本地改动、分支或 PR 的落地前评审，重点找能过 CI 但会坏事的 bug。","examples":["帮我 review 这个 PR","看看我这次的改动有没有风险","上线前审一下这个 diff"]},{"id":"pr_body","title":"写 PR 正文 / 合并请求说明","priority":61,"strong":["写 pr","pr 正文","pr 描述","pr 说明","pull request 描述","合并请求说明","pr body","帮我写个 pr","写一份合并请求描述"],"keywords":["pr","正文","描述","说明","格式","变更说明","标题"],"load":["pr"],"note":"只生成 PR 标题与正文的格式和说明；不负责审查或合并。","examples":["帮我写一个 PR 正文","给这个 PR 写一段变更说明","按规范写 pull request 描述"]},{"id":"plan_eng_review","title":"工程视角评审开发计划（落地 / 遗漏 / 风险）","priority":60,"strong":["plan-eng-review","技术评审","工程评审","技术审阅","tech review","technical review","检查计划是否可落地","计划可执行性","工程风险审查","把计划做好","计划里的遗漏","engineering review","plan engineering review","eng review"],"keywords":["计划","方案","落地","实现","风险","遗漏","并行","现有数据","测试","工程"],"load":["plan-eng-review"],"note":"动手写代码前，把计划对照代码库检查遗漏和风险。","examples":["帮我做一次技术评审，看看这个计划能不能落地","检查这个实现方案有没有遗漏","plan engineering review"]},{"id":"plan_ceo_review","title":"CEO / 创始人视角评审计划（范围 / 愿景 / 前提）","priority":60,"strong":["plan-ceo-review","ceo review","ceo 视角","战略评审","产品方向评审","重新思考这个计划","挑战前提","scope expansion","scope reduction","范围扩张","范围缩减","想得更大","这个计划够不够有野心"],"keywords":["战略","范围","野心","产品","计划","前提","愿景","取舍","方向"],"load":["plan-ceo-review"],"note":"用创始人视角重审计划：要扩大、缩小还是保持范围。","examples":["用 CEO 视角审一下这个产品计划","这个方案是不是不够有野心，帮我做战略评审","挑战一下这个计划的前提"]},{"id":"autoplan","title":"一条龙评审计划并做决定（CEO / 设计 / 工程 / DX）","priority":62,"strong":["autoplan","auto plan","自动评审","自动规划","一条龙评审","一次过审","全流程评审计划","帮我自动做决定","一把过计划","多视角评审计划","review plan","做决定","帮我做决定"],"keywords":["计划","批准","review plan","auto review","决策","设计","工程","dx"],"load":["autoplan"],"note":"一个计划一次性过 CEO/设计/工程/DX 评审再由另一模型复核；需要用户批准一次计划。","examples":["用 autoplan 帮我自动评审这个计划","给这个功能做一个多视角评审计划","review plan 并帮我做决定"]},{"id":"grilling","title":"拷问 / 压力测试想法、计划、决定","priority":62,"strong":["grilling","拷问","盘问","追问到底","质询","压力测试我的","挑战我的想法","逼问我","狠狠追问","挑刺这个方案","帮我把问题问透"],"keywords":["计划","决定","想法","边界","问题","方案","压力测试"],"load":["grilling"],"note":"逐轮发问把计划/决定/想法问透；每轮等用户回答后再问下一轮，得到确认才动手。","examples":["用 grilling 拷问我的这个想法","帮我压力测试一下这个方案","把这些问题问透再动手"]},{"id":"office_hours","title":"YC Office Hours：创业 / 产品点子验证与构思","priority":56,"strong":["office-hours","office hours","yc 模式","创业想法","产品点子","点子验证","需求验证","独立开发点子","副业项目","side project","创业方向","不知道做什么产品","产品构思"],"keywords":["创业","点子","想法","验证","副业","用户需求","商业模式","demand","产品"],"load":["office-hours"],"note":"Startup 模式做需求验证六问；Builder 模式做副业/开源构思并产设计文档。","examples":["我有一个创业想法，帮我做需求验证","用 office-hours 帮我构思一个副业项目","帮我验证这个产品点子"]},{"id":"prototype","title":"一次性原型 / 概念验证","priority":50,"strong":["prototype","一次性原型","原型验证","概念验证","做个原型","快速原型","验证设计问题","试做一个看看","丢掉的 demo","临时原型","样子原型"],"keywords":["原型","验证","设计","想法","一次性","demo","逻辑","状态"],"load":["prototype"],"note":"为回答一个设计问题快速做一次性原型，用完即弃。","examples":["帮我做一个一次性原型验证这个设计问题","这个交互逻辑不确定，先做个原型试试","做个 prototype 看看效果"]},{"id":"freeze","title":"冻结编辑范围（只允许改指定目录）","priority":60,"strong":["freeze","冻结编辑","冻结修改","锁定编辑","锁定目录","只允许编辑","只允许修改","限制编辑","只改这个目录","别让别人改别的","restrict edits","lock down edits","限制改动范围"],"keywords":["目录","范围","限制","锁定","编辑","冻结","修改"],"load":["freeze"],"note":"把可编辑目录限制到指定路径，防止调试时改到无关文件。","examples":["用 freeze 把这个会话限制在这个目录内修改","只允许编辑这个模块，别动其他文件","冻结一下编辑范围"]},{"id":"unfreeze","title":"解除编辑冻结","priority":61,"strong":["unfreeze","解除冻结","取消锁定","解除锁定","解锁编辑","允许所有目录","解除限制","恢复编辑所有目录","放开编辑范围","取消冻结","解除编辑限制","允许改所有文件","恢复编辑","取消限制"],"keywords":["冻结","限制","解锁","编辑","目录","放开"],"load":["unfreeze"],"note":"解除 freeze 设置的目录边界，恢复全目录可编辑。","examples":["帮我 unfreeze，恢复全部目录的编辑权限","取消冻结，允许改所有文件","解除编辑限制"]},{"id":"gstack_ship","title":"发布 / 上线 / 开 PR / 合并 PR","priority":58,"strong":["gstack-ship","gstack ship","ship it","提交 pr 并合并","开个 pr","创建 pr","提个 pr","打开 pull request","合并并部署","上线这个改动","push to main","发版","发布上线","直接发布","合并部署","发布吧"],"keywords":["发布","部署","上线","合并","release","交付","生产","ship","pr"],"load":["gstack-ship"],"note":"代码就绪后的发布/开 PR/合并/上线流程；只在用户明确要求时合并或推送。","examples":["代码准备好了，帮我把这个 PR 合并并上线","开个 PR 并发布","ship it"]},{"id":"gstack_upgrade","title":"升级 gstack 工具","priority":64,"strong":["gstack-upgrade","升级 gstack","更新 gstack","gstack 新版本","gstack 升级","升级 gstack 工具","更新 gstack 工具","gstack 有更新吗","升级这套工具","gstack 最新版本"],"keywords":["gstack","升级","更新","版本","工具"],"load":["gstack-upgrade"],"note":"检测 gstack 是全局还是内置安装，升级并展示更新内容。","examples":["帮我升级 gstack 到最新版","看看 gstack 有没有更新","更新 gstack 工具"]},{"id":"captain","title":"crew / 多 worker 协作与预算","priority":57,"strong":["captain","run the crew","set up a captain","start workers","run agents in parallel","crew","多 worker","分派 workers","开一个团队来干活","多个代理并行","代理团队协作","每日预算干活","给项目组几个 worker","找几个 agent 一起干"],"keywords":["worker","代理","预算","团队","并行","crew","协作"],"load":["captain"],"note":"由 Captain 启 worker、按日预算控制并让每个 worker 自己落改动。","examples":["帮我用 crew 起几个 worker 协作做这个项目","设置一个 captain 管理多个 worker","run the crew 并给个每日预算"]},{"id":"hyperframes","title":"做 / 改 / 渲染视频（HyperFrames HTML 视频）","priority":55,"strong":["hyperframes","做视频","做动画","渲染视频","宣传片","产品视频","教程视频","竖屏视频","动态图形","音乐视频","视频合成","一条视频","剪一个视频","生成视频","做一条片子","视频动画"],"keywords":["成片","渲染","动画","视频","画面","字幕","音频","片子","体积","explainer"],"load":["hyperframes"],"note":"HyperFrames：先读此技能，用 HTML 做可渲染的视频；素材、CLI、组件各有专门技能。","examples":["用 hyperframes 做一条产品宣传片","帮我做一段 30 秒的视频动画","把这段文字做成竖屏视频"]},{"id":"hyperframes_cli","title":"HyperFrames CLI：搭项目 / 检查帧 / 预览 / 渲染","priority":66,"strong":["hyperframes-cli","hyperframes cli","检查帧","预览 hyperframes","渲染 hyperframes","hyperframes 渲染","hyperframes 预览","套脚手架","搭建 hyperframes 项目","项目历史","逐帧检查","scaffold 项目"],"keywords":["hyperframes","渲染","预览","项目","帧","脚手架","时间线","cli","命令"],"load":["hyperframes-cli"],"note":"HyperFrames 的命令行操作：脚手架、帧检查、时间线编辑、预览、渲染、分享与项目历史。","examples":["用 hyperframes cli 帮我检查每一帧","帮我搭建 hyperframes 项目并渲染","hyperframes 项目历史怎么查"]},{"id":"hyperframes_registry","title":"HyperFrames 现成组件 / 区块 / 转场 / 字幕 / 图表","priority":65,"strong":["hyperframes-registry","现成组件","现成区块","现成模版","转场效果","标题卡","字幕样式","镜头预设","找组件","hyperframes 组件","hyperframes 注册表","组件库","动画组件","视频组件","叠加层","叠层效果","hyperframes registry","registry","转场"],"keywords":["组件","区块","转场","叠层","标题","字幕","图表","地图","镜头","3d","素材"],"load":["hyperframes-registry"],"note":"约 450 个现成 HyperFrames blocks/组件，可编辑源码现拿现用；先加载再挑。","examples":["在 hyperframes registry 里找一个转场组件","有没有现成的字幕样式和标题卡","帮我找可以用的动画组件"]},{"id":"slideshow","title":"幻灯片 / 交互式演示 / 演讲者模式","priority":62,"strong":["slideshow","幻灯片","演示文稿","演讲者模式","交互式演示","网页演示","演示模式","现场演示","演讲模式","翻页演示","做一份演示","放映"],"keywords":["演示","展示","演讲","放映","页面","大纲","幻灯片"],"load":["slideshow"],"note":"用 HyperFrames present 做可现场演示的幻灯片（非成片视频）；成片走 hyperframes。","alternatives":[{"when":["要 .pptx、可编辑幻灯片或母版模板"],"load":["ppt-master"],"note":"PPTX 制作交给 ppt-master；本规则只负责网页交互式演示"}],"examples":["帮我做一份交互式幻灯片","做一个带演讲者模式的网页演示","把这份大纲做成演示文稿"]},{"id":"reverse_any_video","title":"复刻 / 逆向还原一个视频为可编辑项目","priority":64,"strong":["reverse-any-video","复刻视频","复刻这个视频","照着这个视频做","模仿这个视频","还原这个视频","重建这个视频","逆向视频","视频逆向","仿造这个视频","复制这个视频的效果","复刻这段视频","仿做一条","倒推成","可编辑工程","还原成可编辑","逆向还原","可编辑"],"keywords":["视频","复刻","重建","还原","原片","逐帧","模仿","成片"],"load":["reverse-any-video"],"note":"把任意视频文件逆向重建为可编辑 HyperFrames 项目，并逐帧对照原片。","examples":["帮我复刻这个视频","照着这个视频做一条一样的","把这个视频倒推成可编辑工程"]},{"id":"style_sampling","title":"按某个视频风格做新的一期","priority":63,"strong":["style-sampling","风格做一集","按这个风格","视频风格","做一期","同款风格","风格采样","新的一集","做一集","系列视频","金融解说","拼贴解说","科普解说","3d 解说","按这个片的风格"],"keywords":["风格","一集","系列","片头","分镜","解说","节奏"],"load":["style-sampling"],"note":"从一条成熟视频风格出发，为你的主题做新一期节目。","examples":["按这个视频的风格做一期科普解说","用 style-sampling 给这个主题做一集","照着这个系列风格做新的一集"]},{"id":"remotion_to_hyperframes","title":"Remotion / Lottie / Manim / Three.js 等迁到 HyperFrames","priority":66,"strong":["remotion-to-hyperframes","remotion","迁移到 hyperframes","转成 hyperframes","搬进 hyperframes","lottie","manim","motion canvas","after effects","three.js 动画","p5.js","已有视频代码","旧视频工程迁移","渲染代码迁移"],"keywords":["迁移","视频","动画","转换","代码","工程","逐帧"],"load":["remotion-to-hyperframes"],"note":"把已有视频代码/脚本文案导入 HyperFrames 并按帧对照验收。","examples":["把这个 Remotion 项目迁移到 HyperFrames","帮我把 Lottie 动画搬进 hyperframes","把 Manim 渲染迁移过来并逐帧核对"]},{"id":"figma","title":"把 Figma 设计 / 品牌素材带进视频","priority":61,"strong":["figma","figma 设计稿","figma 文件","设计稿导入视频","品牌 token","设计令牌","figma 组件"],"keywords":["设计稿","设计","素材","品牌","标志","logo","视频","令牌"],"load":["figma"],"note":"把 Figma 的设计、组件、品牌 token 渲染进 HyperFrames 视频。","examples":["把这个 Figma 设计稿用到视频里","从 figma 导入品牌 token","用 figma 的设计做片头"]},{"id":"media_use","title":"视频素材：配乐 / 音效 / 配音 / 图片 / 图标 / 调色","priority":56,"strong":["media-use","影视配乐","找配乐","背景音乐","音效","配音","找图片","找图标","找素材","生成素材","音频素材","抠图","调色","找视频素材","生成图片","logo 设计","免版权","旁白配音","声音素材"],"keywords":["音乐","图片","图标","素材","视频","音频","旁白","镜头","封面"],"load":["media-use"],"note":"为视频找或做音乐、音效、图片、图标、logo、配音、头像、生成视频、字幕、抠图、调色，并混音。","examples":["帮我找一段免版权的背景音乐","给这条视频配音并加音效","帮我找配图、图标和调色方案"]},{"id":"agent_wrapped","title":"个人年度回顾 / Wrapped 视频","priority":67,"strong":["agent-wrapped","wrapped","年度回顾","年终回顾","年度总结视频","年度视频","高光回顾","今年的回顾","年度报告视频","个人年度视频","年终盘点视频","我的年度高光"],"keywords":["回顾","年终","年度","视频","报告","记忆","年度总结","高光"],"load":["agent-wrapped"],"note":"用本地 agent 历史、记忆或给出的笔记生成可编辑年度回顾视频。","examples":["帮我做一个我的年度总结 Wrapped 视频","用本地记录生成年度回顾","做一条年终高光回顾视频"]},{"id":"reverse_engineering","title":"逆向工程：二进制 / APK / 固件 / Electron / JS 包","priority":58,"strong":["reverse-engineer-anything","逆向工程","逆向分析","反编译","二进制分析","固件分析","逆向 apk","分析这个 exe","看看这个 exe","分析二进制","动态分析","静态分析","脱壳","逆向固件","逆向可执行文件","分析这个 apk","看看这个固件","逆向一个程序","固件","exe","apk","mach-o","二进制程序"],"keywords":["exe","apk","pe","mach-o","elf","固件","二进制","反汇编","逆向","可执行文件","反编译","源码还原","electron","加壳"],"load":["reverse-engineer-anything"],"note":"REA 的逆向流程：分析 native / managed / Electron / 固件 / 浏览器目标并保留证据；需要本地 REA 环境。","examples":["帮我逆向分析这个 exe 是干什么的","反编译这个 APK 看看里面有什么","分析这块固件的结构和行为"]},{"id":"research","title":"一手来源调研并沉淀 Markdown 报告","priority":52,"strong":["research","调研报告","调研一下","写调研报告","行业研究","一手来源","查资料并整理","调查一个问题","事实核查","资料搜集","深度调研","做背景研究","research 一下"],"keywords":["研究","资料","来源","报告","调查","核实","文献","行业","整理"],"load":["research"],"note":"针对问题查高可信一手来源并把发现整理成仓库里的 Markdown；需要网页工具配合。","examples":["帮我调研一下这个问题并写报告","针对这个主题做一手来源研究","查资料整理成一份调研报告"]},{"id":"writing_for_agents","title":"编写 / 修改 skill 与 agent 文档","priority":65,"strong":["writing-for-agents","写 skill","编写技能","修改技能","写技能","改 skill","给 agent 写文档","给智能体写文档","agents.md","claude.md","技能编写","写技能文档","优化技能描述","写 agent 指令","agent 文档","写一个 agent 文档","skill 写法","修改一个 skill","新的 skill","写一个 skill","写个 skill","编写 skill"],"keywords":["skill","agent","文档","技能","指引","提示词","说明","编写","触发","写法"],"load":["writing-for-agents"],"note":"写 skill、AGENTS.md / CLAUDE.md 等面向 agent 的文档时加载；改本仓库还要读 CONTRIBUTING 与 skills/README。","examples":["帮我给这个仓库写一个 agent 文档","修改一个 skill 的写法，让它更容易被触发","给我写一个新的 skill"],"alternatives":[{"when":["要用 TDD 方式新建并验证技能"],"load":["writing-skills"],"note":"技能编写可加 writing-skills"}]},{"id":"de_ai","title":"去 AI 味 / 把模板化文字改回人话","priority":64,"strong":["de-ai-flavor","去 ai 味","去ai味","降 ai 味","降ai味","去 ai 感","ai 味","ai味","机器味","ai 腔","ai腔","人味","去除模板化","模板化文本","像人写的","更像人写","套话太多","写得像 ai"],"keywords":["改写","润色","模板化","套话","腔调","文本","写作","降重","去味","改稿"],"load":["de-ai-flavor"],"note":"先用自带零依赖扫描器诊断，再按结构→节奏→用词重写，复扫验证原意未丢。","examples":["帮我把这段文字去 AI 味","把这段套话改得更像人写的","这段产品介绍机器味太重，帮我重写"]},{"id":"firecrawl_core","title":"Firecrawl 通用入口：实时网页任务","priority":50,"strong":["实时网页任务","网页数据任务","抓取网站数据","网页自动化","firecrawl-cli","firecrawl 怎么用","实时网页","firecrawl 通用","网页抓取任务"],"keywords":["网页","抓取","爬取","网站","实时","在线","链接"],"load":["firecrawl"],"note":"任何实时网页任务的入口技能；按具体需求下钻 scrape/search/crawl/interact 等细分子技能。本地文件走 firecrawl-parse。","alternatives":[{"when":["本地文件","pdf","docx","xlsx","文件路径"],"load":["firecrawl-parse"],"note":"输入是本地文件而不是网址时"}],"examples":["用 firecrawl 做一次实时网页任务","帮我抓取网站数据","firecrawl 怎么用在网页数据任务里"]},{"id":"firecrawl_search","title":"Firecrawl 网页搜索：找来源、摘录、检索网页","priority":72,"strong":["firecrawl-search","网页搜索","搜索网页","网上搜索","搜一下","网络搜索","搜索来源","找来源","搜索资料","搜资料","检索网页","搜相关信息","搜一搜网页","在线搜索","网页来源","搜集资料","搜网页"],"keywords":["搜索","来源","网页","资料","信息","查询","检索"],"load":["firecrawl-search"],"note":"用查询找网页来源、相关摘录和可选的整页内容，并发现 workflows / data APIs / indexes。","examples":["搜索网页上关于这个产品的资料","网上搜索一下最新的相关消息","帮我搜集一下这个主题的网页来源"]},{"id":"firecrawl_scrape","title":"Firecrawl 读取已知网页 / 单页提取","priority":72,"strong":["firecrawl-scrape","读取这个网页","抓这个网页","读取网页内容","抓取单页","抓取这个页面","网页正文","提取页面内容","抓页面内容","scrape 这个页面","抓取这个链接","读一下这个链接","把网页内容抓下来","提取网页正文","抓下来","网页内容抓","抓取下来"],"keywords":["页面","正文","单页","已知网页","内容","提取","链接","url"],"load":["firecrawl-scrape"],"note":"读取已知 URL 或执行已发现的工作流：单页 markdown / HTML / 截图 / 结构化提取。","examples":["读取这个网页的正文内容","抓取单页的数据","帮我把这个链接的网页内容抓下来"]},{"id":"firecrawl_map","title":"Firecrawl 站点地图：列出站点 URL","priority":73,"strong":["firecrawl-map","站点地图","网站地图","列出网站的所有页面","站点所有 url","网站 url 列表","site map","网站结构","发现网站 url","找这个网站下的页面","列一下站点的页面","网站有哪些页面","列出","所有页面 url","页面列表","url 列表","列出所有页面"],"keywords":["url","站点","目录","页面","链接","结构","地图"],"load":["firecrawl-map"],"note":"发现并列出站点的 URL，可按搜索词过滤；用于找某个具体页面的地址或看站点结构。","examples":["帮我列出这个网站的所有页面 url","生成这个站的站点地图","看看这个网站的结构和页面列表"]},{"id":"firecrawl_crawl","title":"Firecrawl 整站 / 批量爬取多页","priority":73,"strong":["firecrawl-crawl","爬取整个网站","整站抓取","批量抓取多页","批量提取多个页面","抓取整个文档站","crawl 整个站","爬整个站","抓这个站所有页面","批量爬取","抓整个站","爬取整个站点","抓取整站","crawl","整个网站","批量抓取","抓取文档站","抓取这个文档站"],"keywords":["批量","多页","整站","文档站","爬取","整个","所有页面","链接页"],"load":["firecrawl-crawl"],"note":"从一个站点或文档路径下批量抓取多页内容。","examples":["批量抓取这个文档站的所有页面","crawl 整个网站的内容","整站抓取下来做分析"]},{"id":"firecrawl_download","title":"Firecrawl 下载站点 / 保存为本地离线文件","priority":73,"strong":["firecrawl-download","下载整个网站","下载站点","下载这个站","下载到本地","保存网站到本地","保存网站为本地","离线保存网页","离线文档","网站副本","把网站保存下来"],"keywords":["下载","离线","本地","保存","副本","网页备份"],"load":["firecrawl-download"],"note":"把站点或其中一段保存为本地 markdown / 截图，做离线文档或本地副本。","examples":["把这个网站下载到本地做离线文档","保存这个站点为本地副本","下载站点以便离线查看"]},{"id":"firecrawl_interact","title":"Firecrawl 浏览器交互：点击 / 登录 / 表单 / 翻页","priority":74,"strong":["firecrawl-interact","页面需要点击","点击页面","登录网站","需要登录才能看","填写表单","处理弹窗","无限滚动","翻页抓取","交互抓取","模拟点击","自动填表","操作浏览器抓取","下一页点不动","登录后才能看","填表","表单填好","填好表单","自动填"],"keywords":["点击","登录","表单","滚动","翻页","交互","弹窗","验证码","浏览器","填表","填好"],"load":["firecrawl-interact"],"note":"抓取内容需要点击、填表、登录、翻页、无限滚动等实时浏览器交互时加载。","examples":["这个页面需要登录才能看，帮我抓取内容","自动点击下一页并翻页抓取","把表单填好然后抓取结果"]},{"id":"firecrawl_monitor","title":"Firecrawl 网页监控 / 变更提醒","priority":74,"strong":["firecrawl-monitor","监控网页","监控这个页面","网页变化提醒","网站变更通知","价格变动监控","定时监控","watch 这个网页","盯一下这个页面","订阅网页更新","一有变化就提醒","有更新通知我","网页变了我怎么知道","监控这个网页","价格变化","提醒我"],"keywords":["监控","提醒","变化","通知","更新","webhook","订阅","盯"],"load":["firecrawl-monitor"],"note":"用 webhook / email 在网页变化时告警；重复检查已知 URL 或全站 watch 用此技能。","examples":["监控这个网页的价格变化并提醒我","一有新内容就通知我","每周盯着这个页面，变了就发 webhook"]},{"id":"firecrawl_parse","title":"Firecrawl 解析本地文件（PDF / DOCX / XLSX 等）→ Markdown","priority":74,"strong":["firecrawl-parse","解析 pdf","解析本地文件","把 pdf 转成 markdown","pdf 转 markdown","读取这个文件内容","docx 转 markdown","解析这个表格文件","本地文件解析","文件内容提取","解析 docx","解析 xlsx","读取本地文件","提取这个文档内容","本地文件","解析这个文件","解析文件","读取文件内容","文件路径"],"keywords":["pdf","docx","xlsx","本地文件","markdown","文档","解析","转换","表格","内容","读取"],"load":["firecrawl-parse"],"note":"输入是本地文件路径而不是网址时加载：转 Markdown 或基于内容回答问题。","examples":["把这个 PDF 解析成 markdown","读取这个本地文件的内容并回答问题","帮我把这个 docx 转成 markdown"]},{"id":"firecrawl_agent","title":"Firecrawl Agent：自主浏览网站并跨页提取结构化数据","priority":75,"strong":["firecrawl-agent","自主导航网站","自动浏览网站","跨页面提取","自主完成网页任务","自动操作网站找数据","自动浏览并提取","多页交互提取数据","自主代理浏览","让 agent 自己浏览网站"],"keywords":["导航","跨页","自动","浏览","结构化数据","自主","代理"],"load":["firecrawl-agent"],"note":"需要自主导航或多步页面操作、又没有现成工作流或数据提供方时加载。","examples":["让 agent 自动浏览网站并提取需要的数据","跨页面自动提取结构化数据","自动操作这个网站找齐信息"]},{"id":"firecrawl_alexandria","title":"Firecrawl Alexandria：找现成的工作流 / 数据 API / 索引","priority":75,"strong":["firecrawl-alexandria","alexandria","现成数据 api","找现成数据源","现成工作流","数据提供方","现成工具","现成索引","有没有现成的数据源","现成数据服务","现成的工作流","现成的数据源","现成的数据","现成的 api","现成的索引","现成的"],"keywords":["数据源","工作流","api","索引","工具","数据 api","提供方"],"load":["firecrawl-alexandria"],"note":"先找现成 workflow / data API / index，再执行，不要从抓网页开始重造。","examples":["用 alexandria 找现成的数据 API","有没有现成的工作流能直接拿到结构化数据","帮我找现成的数据源和索引"]},{"id":"firecrawl_workflows","title":"Firecrawl Workflows：聚焦场景的工作流入口","priority":70,"strong":["firecrawl-workflows","firecrawl 工作流","firecrawl 工作流","跑一个工作流","聚焦工作流","现成 workflows","workflows 技能"],"keywords":["工作流","流程","workflows","场景"],"load":["firecrawl-workflows"],"note":"当任务是一条龙调研、文档查阅、SEO、QA、线索、招聘等聚焦场景的交付时用；具体场景还有更细技能。","examples":["用 firecrawl-workflows 跑一个调研工作流","firecrawl 工作流帮我做资料查询"]},{"id":"firecrawl_build","title":"Firecrawl 接入产品代码（通用入口）","priority":71,"strong":["firecrawl-build","集成 firecrawl","在应用里集成","在应用里调用 firecrawl","代码里调用 firecrawl","集成网页抓取","产品里接 firecrawl","应用接入 firecrawl","接入爬虫到应用","产品代码集成 firecrawl","sdk 集成 firecrawl","firecrawl 接入","把 firecrawl 接入","firecrawl sdk","集成到应用","集成到产品","设计集成","需要 firecrawl","代码需要 firecrawl","在代码里集成","在代码里调用"],"keywords":["集成","sdk","应用","代码","产品","接入","api","网页数据","能力"],"load":["firecrawl-build"],"note":"在应用、agent 或工作流代码里集成 Firecrawl 做搜索、抓取、提取或浏览器交互。","examples":["在我的应用里集成 Firecrawl 做网页抓取","把 Firecrawl 接入产品代码","代码里需要 Firecrawl，帮我设计集成"]},{"id":"firecrawl_build_scrape","title":"Firecrawl 产品代码集成：/scrape 单页提取","priority":76,"strong":["firecrawl-build-scrape","集成 scrape","scrape 集成","代码集成 scrape","产品代码 scrape","应用里调用 scrape","接入 scrape 接口","集成单页提取","scrape api 集成","单页提取","scrape 单页提取","scrape 单页"],"keywords":["scrape","单页","sdk","提取","markdown","结构化","集成","产品代码","应用","产品","代码","单页提取"],"load":["firecrawl-build-scrape"],"note":"产品代码里已有一个 URL，要接单页提取（markdown/HTML/链接/截图/元数据/结构化）。","examples":["在产品代码里集成 Firecrawl 的 scrape 单页提取","帮我接入 scrape 接口并支持结构化输出"]},{"id":"firecrawl_build_search","title":"Firecrawl 产品代码集成：/search 搜索","priority":76,"strong":["firecrawl-build-search","集成 search","搜索接口集成","代码集成搜索","产品里接搜索","应用里调用 search","接入 search 接口","search api 集成","search 搜索接口","search 搜索","搜索接口"],"keywords":["search","搜索","sdk","接口","查询","集成","产品代码","应用","产品","接入"],"load":["firecrawl-build-search"],"note":"应用需要搜索能力、从查询开始再按需抓取内容时加载。","examples":["在应用里集成 Firecrawl 的 search 搜索接口","把 search 接口接入产品代码"]},{"id":"firecrawl_build_interact","title":"Firecrawl 产品代码集成：/interact 浏览器交互","priority":76,"strong":["firecrawl-build-interact","集成 interact","interact 接口","interact api","产品代码交互","应用里做浏览器交互","动态页面交互集成","集成浏览器交互","interact 浏览器交互"],"keywords":["interact","交互","动态页","表单","点击","sdk","集成","产品代码","应用","接入","登录","动态页面","浏览器"],"load":["firecrawl-build-interact"],"note":"接 /interact 做点击、填表、分页、登录等动作；纯 /scrape 搞不定的动态页面。","examples":["在产品代码里集成 Firecrawl 的 interact 浏览器交互","应用里接入 interact 接口处理登录表单"]},{"id":"firecrawl_build_onboarding","title":"Firecrawl 接入准备：API Key / SDK / 环境变量","priority":78,"strong":["firecrawl-build-onboarding","firecrawl 凭证","配置 firecrawl api key","获取 firecrawl key","firecrawl 安装 sdk","firecrawl 环境变量","设置 firecrawl","firecrawl onboarding","firecrawl 怎么接入","配一下 firecrawl","配置 firecrawl","firecrawl 配置","firecrawl_api_key","环境变量","接入准备"],"keywords":["api key","凭证","环境变量",".env","sdk","配置","FIRECRAWL_API_KEY","onboarding","firecrawl_api_key","接入准备","接入"],"load":["firecrawl-build-onboarding"],"note":"把 Firecrawl 凭证和 SDK 装进项目：获取 FIRECRAWL_API_KEY、写 .env、选 SDK 和文档。","examples":["帮我在项目里配置 Firecrawl 的 API Key 和 SDK","怎么获取 FIRECRAWL_API_KEY 并写到环境变量","给这个项目做 Firecrawl 接入准备"]},{"id":"firecrawl_business_contacts","title":"Firecrawl 商务联系方式（公司邮箱 / 电话 / 表单）","priority":75,"strong":["firecrawl-business-contacts","business contacts","商务联系方式","找公司联系方式","公司联系邮箱","找公司联系电话","联系公司","媒体联系邮箱","合作邮箱","销售联系方式","客服联系方式","官方联系表单","怎么联系这家公司","公司的联系电话"],"keywords":["联系方式","邮箱","电话","公司","联系","媒体","商务","表单","客服"],"load":["firecrawl-business-contacts"],"note":"找公司公开的商务联系方式（媒体、销售、合作、客服），来源须来自公司官网。","examples":["找这几家公司的商务联系邮箱","查一下这些公司的官方联系电话和联系表单","帮我找公司对外发布的媒体和合作联系方式"]},{"id":"firecrawl_company_directories","title":"Firecrawl 公司名单提取（加速器 / VC / 交易所 / 目录）","priority":75,"strong":["firecrawl-company-directories","公司名单","公司列表","企业名单","公司名录","投资组合公司","accelerator 公司","yc 公司名单","提取公司清单","公司目录","portfolio 公司","startup 名单","提取企业名单"],"keywords":["公司","名单","列表","目录","投资","企业","portfolio","加速器"],"load":["firecrawl-company-directories"],"note":"从任何列出公司的页面或站点提取结构化公司名单（CSV/JSON/CRM-ready）。","examples":["从网页里提取公司名单做成 CSV","整理 vc 投资组合的公司列表","提取这份 accelerator 批次的初创公司名单"]},{"id":"firecrawl_competitive_intel","title":"Firecrawl 竞品情报与变化监控","priority":76,"strong":["firecrawl-competitive-intel","竞品监控","竞品分析","竞争对手变化","竞品定价跟踪","功能更新监控","竞品动态","竞争情报","竞品价格监控","竞争对手动态","跟踪竞品"],"keywords":["竞品","竞争对手","定价","变化","监控","跟踪","情报","功能","changelog"],"load":["firecrawl-competitive-intel"],"note":"持续监控竞品定价、功能、changelog、dashboard 等变化并输出提醒。","examples":["持续监控竞品的定价和功能变化","帮我做竞品情报跟踪","竞争对手更新了定价怎么第一时间知道"]},{"id":"firecrawl_dashboard_reporting","title":"Firecrawl 仪表盘 / 看板指标读取成报告","priority":75,"strong":["firecrawl-dashboard-reporting","仪表盘数据","读 dashboard","看板数据","读取指标","dashboard 报告","后台数据导出","报表数据提取","数据看板","统计页数据","dashboard 指标","分析看板","监控盘","监控仪表盘","看板","仪表盘"],"keywords":["dashboard","仪表盘","看板","指标","报表","kpi","数据","图表","统计","报告"],"load":["firecrawl-dashboard-reporting"],"note":"用浏览器读取公开展示页或已登录的 analytics 看板，把指标做成报告或区间表。","examples":["帮我读取这个数据看板的指标并做成报表","从 dashboard 提取本周 KPI 数据","分析这个监控盘的数据并写报告"]},{"id":"firecrawl_deep_research","title":"Firecrawl 深度研究：带引用的正式分析报告","priority":77,"strong":["firecrawl-deep-research","deep research","深度研究报告","深度分析报告","深度研究并写报告","多角度分析","行业深度报告","深度调研报告","正式研究报告","写深度报告"],"keywords":["深度","报告","分析","引用","观点","综合","研究","反方"],"load":["firecrawl-deep-research"],"note":"需要严谨的综合、多角度发现、反方观点与完整来源的正式报告时才用；不适合短查询或推荐清单。","examples":["就这个行业做一份深度研究报告","写一篇带引用的深度分析报告","做一次 deep research 并输出正式报告"]},{"id":"firecrawl_demo_walkthrough","title":"Firecrawl 产品走查 / 首用体验体验报告","priority":75,"strong":["firecrawl-demo-walkthrough","产品走查","演示流程走查","用户体验走查","注册流程体验","onboarding 体验","产品体验报告","demo 走查","走查产品流程","首用体验","体验走查","流程走查"],"keywords":["走查","体验","流程","演示","上手","注册","产品","onboarding"],"load":["firecrawl-demo-walkthrough"],"note":"用浏览器走一遍产品关键流程（注册、引导、定价、控制台等），产出结构化 UX/产品走查。","examples":["帮我走查一下注册和引导流程的用户体验","做一次产品 demo 走查报告","体验一下这个网站的定价和引导流程"]},{"id":"firecrawl_fantasy_sports","title":"Firecrawl Fantasy Sports 首发 / 交易 / 选秀决策","priority":75,"strong":["firecrawl-fantasy-sports","fantasy sports","fantasy 体育","fantasy","梦幻体育","梦幻联赛","首发选择","waiver","该选谁上场","球员选择","阵容决策","选谁首发","梦幻阵容","选谁","该选谁","选谁上场","waivers","梦幻"],"keywords":["球员","阵容","联赛","交易","选秀","体育","球队","伤病","得分"],"load":["firecrawl-fantasy-sports"],"note":"用当前球员新闻、对阵、使用率做 fantasy 的 start/sit、waiver、trade、draft、keeper 决策。","examples":["帮我做 fantasy 体育的球员首发选择","这轮 waivers 该选谁","帮我根据对阵安排梦幻联赛阵容"]},{"id":"firecrawl_job_postings","title":"Firecrawl 招聘信息 / 在招职位","priority":75,"strong":["firecrawl-job-postings","job postings","招聘信息","在招职位","招聘岗位","找工作的职位","职位列表","招聘启事","最近在招什么","哪些公司在招","招人信息","最新岗位","查招聘页","在招","招人","哪些公司最近在招","招聘"],"keywords":["招聘","职位","岗位","求职","工作","雇主","career"],"load":["firecrawl-job-postings"],"note":"从雇主招聘页或招聘板找当前职位，按角色、地点、经验、薪资等条件筛选。","examples":["查一下这些公司最新的招聘岗位","帮我找招聘页上的在招职位","哪些公司最近在招这个方向的岗位"]},{"id":"firecrawl_knowledge_base","title":"Firecrawl 知识库 / RAG 语料 / 数据集","priority":74,"strong":["firecrawl-knowledge-base","知识库","语料库","rag 数据","微调数据集","专题语料","组织成知识库","knowledge base","llm 可读","建知识库","训练语料","语料整理"],"keywords":["语料","rag","数据集","文档","资料","知识","微调","chunks"],"load":["firecrawl-knowledge-base"],"note":"把网页内容整理成本地参考文档、RAG-ready chunks、微调数据集或专题语料库。","examples":["用这些网页内容建一个知识库","整理成 RAG 可用的语料库","把这些资料做成一个微调数据集"]},{"id":"firecrawl_knowledge_ingest","title":"Firecrawl 文档站 / 帮助中心 / API 文档导出为本地","priority":76,"strong":["firecrawl-knowledge-ingest","导出文档站","导出帮助中心","镜像文档","文档站转 markdown","导出 api 文档","导出知识门户","批量导出文档","docs 导出本地","导出 api 参考","把文档站搬下来","帮助中心导出","导出文档门户","导出文档","批量导出","文档导出","导出成 json","导出成 markdown"],"keywords":["文档站","帮助中心","api 参考","文档门户","导出","镜像","本地","portal","批量","文档","导出成"],"load":["firecrawl-knowledge-ingest"],"note":"用浏览器导出需要 JS 渲染、折叠导航或分页的文档站 / 帮助中心 / API 参考为 markdown / JSON。","examples":["把这个帮助中心导出成本地 markdown","镜像这个文档门户的 API 参考","把这份 api 文档批量导出成 json"]},{"id":"firecrawl_lead_gen","title":"Firecrawl 潜在客户 / 销售线索名单","priority":75,"strong":["firecrawl-lead-gen","潜在客户","销售线索","获客名单","目标客户名单","找线索","客户线索","leads 列表","prospects","lead gen","找新客户","拓客名单","找潜在客户"],"keywords":["线索","客户","销售","名单","获客","公司","人物","拓客","prospect"],"load":["firecrawl-lead-gen"],"note":"用 Alexandria 的人物/公司数据找并筛选潜在客户，输出带来源的排序表或 CSV。","examples":["帮我找一批目标客户名单","生成销售线索列表","帮我拓客，找出符合画像的潜在客户"]},{"id":"firecrawl_lead_research","title":"Firecrawl 人物 / 公司背景调研与名单补全","priority":75,"strong":["firecrawl-lead-research","背景调查","人物背景","公司背景调查","会前简报","客户资料补全","补全表格里的人","调查这个人","补充公司信息","lead research","人物调研","查这个人的背景","补齐这列资料","补全","补充信息","补全信息","补全资料","补齐资料"],"keywords":["背景","人物","补全","调研","简报","资信","profile","enrich"],"load":["firecrawl-lead-research"],"note":"对指定人物或公司做背景、职位、履历、业务与缺口补全，用于会前简报或补表格。","examples":["帮我调查一下这个人并做背景调查","给这份名单补全公司和人物信息","开会前给我做一份这个客户的会前简报"]},{"id":"firecrawl_market_research","title":"Firecrawl 市场研究：规模 / 增长 / 趋势 / 财务","priority":75,"strong":["firecrawl-market-research","市场调研","市场规模","市场研究","行业分析","市场份额","市场增长","市场增长趋势","竞争格局","市场研究报告","行业趋势","market research","行业规模"],"keywords":["市场","行业","规模","增长","趋势","财务","份额","格局","调研"],"load":["firecrawl-market-research"],"note":"用当前、带引用的数据研究市场规模、增长、趋势、公司财务与财报。","examples":["分析一下这个行业的市场规模和增长趋势","帮我做一份市场调研报告","查这个行业的市场份额和公司财报数据"]},{"id":"firecrawl_qa","title":"Firecrawl 网站 QA：坏链 / 表单 / 移动端 / 性能","priority":75,"strong":["firecrawl-qa","网站测试","网站可用性测试","测试线上网站","找网站的 bug","上线前网站检查","网站质量检查","表单能不能提交","检查链接是否失效","qa 测试","链接检查","网站线上检查"],"keywords":["bug","坏链","链接","表单","移动端","性能","console","可用性","上线前"],"load":["firecrawl-qa"],"note":"用浏览器测线上网站并写清问题：坏链、表单、移动布局、性能与 console 报错。","examples":["帮我测试这个线上网站有没有坏链和表单问题","做一次网站可用性 QA 检查","上线前检查这个网站的链接和表单"]},{"id":"firecrawl_research_papers","title":"Firecrawl 文献综述 / 论文与白皮书综合","priority":75,"strong":["firecrawl-research-papers","文献综述","论文调研","文献调研","系统综述","论文总结","写综述","research papers","论文综述","学术综述","文献回顾","whitepaper 综合","论文与报告"],"keywords":["论文","综述","研究","学术","引用","白皮书","survey","literature"],"load":["firecrawl-research-papers"],"note":"用 Firecrawl Research 找并综合论文、白皮书、PDF、技术报告；适合文献综述与系统综述。","examples":["帮我写一篇这个主题的文献综述","做一个文献调研并总结相关论文","整理一份系统综述和参考来源"]},{"id":"firecrawl_seo_audit","title":"Firecrawl SEO 审计：标题 / 描述 / 结构化数据 / 内链","priority":75,"strong":["firecrawl-seo-audit","seo 审计","seo 检查","seo 优化","搜索引擎优化检查","标题标签检查","meta 描述","结构化数据检查","canonical 检查","站点 seo","seo 问题","关键词排名检查","内链检查"],"keywords":["seo","meta","canonical","标题","描述","收录","优化","结构化数据","内链","关键词"],"load":["firecrawl-seo-audit"],"note":"检查标题、meta 描述、标题层级、canonical、结构化数据、内链，输出可操作审计。","examples":["帮我做一次网站的 SEO 审计","检查页面的 meta 描述和标题标签","分析这个网站的 seo 问题并给修复建议"]},{"id":"firecrawl_shop","title":"Firecrawl 购物研究：跨店比价与产品推荐","priority":74,"strong":["firecrawl-shop","购物推荐","买什么","买哪款","选购","推荐产品","选购建议","产品对比","性价比","购物","对比价格","哪个值得买","选哪个型号"],"keywords":["购买","价格","推荐","对比","预算","产品","评测","商品","型号"],"load":["firecrawl-shop"],"note":"跨零售商和评测站研究产品，按预算与偏好给出带当前价格和来源的推荐。","examples":["帮我选购一款预算内的产品","对比几款相似商品的价格和评测","这个需求买哪款性价比高"]},{"id":"firecrawl_website_design_clone","title":"Firecrawl 提取现有网站的设计系统 / 配色 / 字体 / logo","priority":86,"strong":["firecrawl-website-design-clone","提取网站设计","网站设计系统","提取视觉风格","提取设计系统","提取品牌视觉","设计规范提取","design.md","提取配色","提取 logo","网站配色","复刻网站设计","收集官网的设计","提取这个网站的","官网视觉"],"keywords":["设计系统","配色","字体","logo","品牌","视觉","设计规范","官网"],"load":["firecrawl-website-design-clone"],"note":"把一个现有网站的设计系统、logo、配色、字体、首页文案抽成 DESIGN.md 或用于参考实现。","examples":["提取这个网站的设计系统生成 DESIGN.md","帮我收集这个官网的配色和字体","提取现有网站的视觉风格"]},{"id":"firecrawl_research_index","title":"Firecrawl 论文索引：语义检索 + 正文验证","priority":75,"strong":["firecrawl-research-index","检索论文","找论文","论文检索","搜论文","research index","论文索引","找学术论文","语义检索论文","论文语义搜索","找相关论文","查论文"],"keywords":["论文","检索","搜索","学术","摘要","文献","语义","生物医学"],"load":["firecrawl-research-index"],"note":"在论文摘要语料（PubMed/bioRxiv/medRxiv + arXiv）里做语义搜索、扩展和正文验证，用于找论文。","examples":["在这个论文索引里找相关论文","帮我检索论文并用语义搜索找答案","找几篇相关的生物医学论文"]},{"id":"firecrawl_developer_index","title":"Firecrawl 开发者索引：查库 / 框架 / API 的最新文档与发布说明","priority":76,"strong":["firecrawl-developer-index","firecrawl developer","查最新文档","查官方文档","查 api 文档","查开发文档","库的文档","版本发布说明","release notes","查这个库的用法","查某个库的报错","开发者索引","查框架文档","查 api 参考","这个库怎么用","最新 api 变化","查这个库","查一下这个库","这个库的"],"keywords":["文档","版本","发布说明","api","报错","框架","升级","changelog","开发"],"load":["firecrawl-developer-index"],"note":"涉及具体库/框架/API 的版本、升级、报错、用法时，先查当前文档、发布说明与公开 issue。","examples":["用 firecrawl developer 查一下这个库最新文档","帮我查这个框架的发布说明和 API 更新","这个库升级后报错，查最新的用法和 issue"]},{"id":"ppt_master","title":"PPT / PPTX 制作、模板填装与重建（可编辑幻灯片）","priority":61,"strong":["ppt-master","ppt","pptx","做ppt","做一份ppt","制作ppt","生成ppt","改ppt","美化ppt","重做ppt","ppt 模板","ppt模板","幻灯片模板","幻灯片母版","母版","幻灯片美化","美化幻灯片","重构幻灯片","重绘幻灯片","重建幻灯片","改幻灯片","做幻灯片","生成幻灯片","可编辑幻灯片","幻灯片可编辑","可编辑的幻灯片"],"keywords":["幻灯片","演示文稿","演示","汇报","路演","版式","模板","页面","排版","重建","美化","deck","slides","slide","可编辑"],"load":["ppt-master"],"note":"要 .pptx / 母版模板 / 可编辑幻灯片走这里，按技能要求先读 ppt-master-env 且只选一条主路由；网页交互式演示、现场放映用 slideshow；通用 Word/Excel/PPT 文件读写用 office。","examples":["帮我做一份季度汇报的 PPT，导出可编辑的 pptx","把这个 pptx 母版模板改成我们的品牌版式","把这份 PDF 大纲做成可编辑的 PPTX","用 ppt-master 重做这套幻灯片并填进模板"]},{"id":"blender_modeling","title":"Blender 三维建模、参考图还原与交付验收","priority":56,"strong":["blender-modeling","blender","3d 建模","三维建模","3d 模型","三维模型","白模","按参考图建模","参考图还原","做三维模型","建一个三维模型","3d 打印模型","转台视频","3d 场景"],"keywords":["建模","模型","网格","材质","渲染","拓扑","修改器","倒角","贴图","比例","装配","穿模","相机","视口","3d","几何","参考图","尺寸","导出"],"load":["blender-modeling"],"note":"需要 Blender 技能环境；走它自己的决策树、QC 与交付门。纯概念/数据建模不属此规则（领域建模见 domain_modeling，架构图见 archify）。","examples":["帮我用 Blender 建一个坦克模型","根据这张参考图还原 3D 模型并导出","建一个三维模型白模，多视角出图验收","用 blender 检查这几个零件装配有没有穿模"]},{"id":"archlens","title":"ArchLens 依赖图、重构影响面与架构体检","priority":56,"strong":["archlens","循环依赖","循环引用","重构爆炸半径","爆炸半径","依赖图谱","模块依赖图","依赖分析","架构违规","分层违规","分层越界","架构体检","架构审计","死代码","死导出","god module","god 模块","影响面分析","影响面","架构坏味道","代码坏味道","依赖链","代码导览","架构图谱"],"keywords":["依赖","循环","耦合","分层","重构","影响","调用","导入","模块","架构","图谱","风险","导出","入口","tour","blast","体检","报告","环","调用链"],"load":["archlens"],"note":"ArchLens 算确定性的依赖/影响/循环依赖（TS/JS/Python/Go/Rust）；泛化代码库知识图谱问答用 graphify，画图用 archify。","examples":["用 ArchLens 扫描这个仓库的循环依赖","看看重构 shared 模块的影响面有多大","给这个仓库做一次架构体检","帮我出这份代码的依赖分析报告"]},{"id":"dev_brainstorm","title":"新功能/新模块：先头脑风暴出设计，再写实现计划","priority":53,"strong":["brainstorming","头脑风暴","设计一个功能","设计一个新功能","设计一下这个功能","好好设计一下","加一个功能","加个功能","加一个新功能","新增一个功能","新增功能","新功能开发","开发新功能","实现一个新功能","实现一个功能","做一个新功能","搞个新功能","做个小工具","开发一个小工具","想清楚再动手","先想清楚方案","先把需求问清楚","需求澄清","方案设计","设计文档","写设计文档","做设计文档","把想法变成方案","把想法落地","构思一个功能","想法变成方案"],"keywords":["新功能","功能","设计","方案","构想","想法","需求","改动","组件","模块","开发","工具","从零","构思"],"load":["brainstorming","writing-plans"],"note":"brainstorming 与 writing-plans 随宿主插件提供时可用；单机轻改不必大动干戈。设计批准后再用 executing-plans 或 subagent-driven-development。","examples":["帮我设计一个新功能：给网站加导出","我想加个功能，帮我想清楚再动手","帮我把这个想法变成方案再写实现计划","从零做一个小工具，先头脑风暴一下"]},{"id":"dev_plan","title":"实现计划：把需求拆成可执行步骤","priority":54,"strong":["writing-plans","写实现计划","写一份实现计划","写个实现计划","制定实现计划","制定实施计划","写实施计划","写一份计划","写个计划","做个实现计划","做一个实现计划","做一份实现计划","出个实现计划","出一个实现计划","列个实现计划","列一份实现计划","拆解任务","拆任务","任务分解","任务拆解","把计划写出来","把方案变成计划","把想法写成计划","分步计划","实现步骤拆解","列出实现步骤","出个计划","列个计划","制定一个计划","定个计划","规划一下实现","帮我规划一下","写成计划"],"keywords":["计划","步骤","拆解","分步","实施","任务","写下","拆分","里程碑","验收","实现步骤","文档","清单"],"load":["writing-plans"],"note":"计划要具体到没上下文的人能执行，小步、可验证；写完后的单会话执行用 executing-plans，多子代理用 subagent-driven-development。","examples":["帮我写一份实现计划，把这个功能拆成步骤","把这个想法写成计划，列清楚每一步","先规划一下实现步骤再写代码","把任务拆解成可验收的小步骤"]},{"id":"dev_execute","title":"按计划执行：逐项实现、设检查点","priority":55,"strong":["executing-plans","按计划执行","按计划开始","按计划实现","按计划推进","按计划做","按计划来","按这个计划","照着计划","执行计划","执行这个计划","执行该计划","执行实施计划","开始执行计划","开始执行这个计划","开始动手实现","开始实现吧","逐项实现","把计划落地","按步骤实现","实现计划里的步骤","执行任务清单"],"keywords":["计划","步骤","执行","实现","推进","任务清单","动手","落地","逐项","检查点","实施","继续做","照着"],"load":["executing-plans"],"note":"适合已有书面计划的单会话执行；需要多子代理派活时改用 subagent-driven-development，任务互不依赖时配 dispatching-parallel-agents。执行中每个检查点先验证。","examples":["按这个计划开始实现吧","照着计划一步步执行，每个检查点验证一下","用 executing-plans 执行这个实现计划","开始执行计划里的任务清单"]},{"id":"dev_tdd","title":"测试驱动开发：先写失败测试，再实现，再重构","priority":56,"strong":["tdd","测试驱动","测试驱动开发","先写测试","先写一个测试","先写一个失败的测试","写一个会失败的测试","写个会失败的测试","失败的测试","红绿重构","红-绿-重构","写单元测试","加单元测试","补单元测试","写接口测试","集成测试先写","写测试用例","补测试用例","写测试覆盖","补充测试覆盖","补测试","加测试","加个测试","写测试","写个测试","写一个测试","测试先写","用测试驱动"],"keywords":["测试","单元测试","回归测试","测试用例","覆盖率","断言","红灯","绿灯","重构","失败测试","tdd","before"],"load":["test-driven-development"],"note":"写功能或修 bug 前先立 RED 测试；只有改文档/配置等非代码变更可跳过。与 verification-before-completion 配合收尾。","examples":["用 TDD 的方式加这个功能","帮我先写一个会失败的测试，再实现它","给这个模块补单元测试","测试驱动：先写测试再实现这个导出函数"]},{"id":"dev_debug","title":"系统化排查：先找根因再修复","priority":57,"strong":["systematic-debugging","系统化调试","系统排查","系统性排查","排查 bug","排查bug","查 bug","查bug","修 bug","修bug","修复 bug","修复bug","debug 一下","debug一下","调试一下","调试这个","定位一下问题","定位问题","问题定位","为什么报错","报错原因","测试挂了","测试失败","测试不通过","程序崩溃","跑不起来","启动不了","不工作了","时好时坏","偶现","复现不出来","复现问题","排查问题","找一下原因","找找原因","查一下为什么","这个 bug 怎么修","这个报错怎么解决"],"keywords":["bug","报错","调试","排查","失败","异常","崩溃","复现","根因","原因","错误","不工作","fix","error","日志","堆栈","挂"],"load":["systematic-debugging"],"note":"先复现、读错误、提出假设、验证再修；不要猜着改。修完用 verification-before-completion 跑证据。","examples":["帮我排查一个偶现的 bug，时好时坏","测试失败了，帮我找找原因","程序启动不了，debug 一下","这个报错怎么解决，帮我定位一下"]},{"id":"dev_verify","title":"完成前验证：先拿证据再声称完成","priority":57,"strong":["verification-before-completion","完成前验证","声称完成之前","声称完成前","声称已完成","声称完成了","说自己完成了","别急着说完成","验证通过才","先验证再","验证一下是否真的完成","验证一下再交付","确认真的完成了","确认真的做完了","确认做完了","证据再下结论","拿证据说话","交付前检查","收尾前验证","完成前检查","做完之后验证","做完了吗帮我确认","改完验证","验证一下改动","验证一下这个修复","证明它能工作","跑一遍验证"],"keywords":["验证","完成","证据","测试通过","复现步骤","检查","确认","结论","交付","验收","命令","输出","真的","跑一遍","证明"],"load":["verification-before-completion"],"note":"任何「完成了/修好了/通过了」之前的最后一步：实际运行验证命令并读输出；不要凭印象报成功。","examples":["改完了，声称完成之前先验证一下","帮我确认这个修复真的完成了吗","交付前跑一遍检查，拿证据再说","证明它能工作再告诉我完成了"]},{"id":"dev_worktree","title":"用 Git worktree 隔离工作区","priority":53,"strong":["using-git-worktrees","git worktree","worktree","工作树","隔离工作区","隔离分支","新开一个分支来做","开个独立分支","不影响当前分支","不想影响当前分支","不影响当前","独立分支开发","在单独的分支开发","隔离环境开发","新工作区","并行分支开发","独立 worktree","单独的分支","单独的 worktree"],"keywords":["分支","隔离","工作区","git","并行","主分支","不影响","切换分支","清理","worktree","checkout"],"load":["using-git-worktrees"],"note":"改代码前想保护当前分支/工作区时用；先确认仓库状态与工作区目录，结束清理前确保改动已提交或合并。","examples":["用 git worktree 开一个隔离工作区来做这个重构","帮我新开一个单独的 worktree，别动当前分支","开发前先建独立分支和工作区隔离"]},{"id":"dev_finish","title":"开发收尾：验证后决定合并、开 PR 还是清理分支","priority":54,"strong":["finishing-a-development-branch","开发收尾","收尾分支","收尾这个分支","收尾开发分支","完成这个分支","功能开发完了","开发完成了怎么合并","做完了怎么合并","合并还是开 pr","怎么处理这个分支","清理 worktree","合并后清理分支","分支收尾","收尾开发","把开发分支收尾","这个分支做完了","开发完了怎么收尾"],"keywords":["合并","分支","收尾","worktree","清理","pr","测试通过","完成","整合","删分支","交付"],"load":["finishing-a-development-branch","verification-before-completion"],"note":"先验证与确认用户决策，再合并/开 PR/清理；推送或删除分支前必须得到用户同意。","examples":["功能开发完了，帮我收尾这个分支","这个分支做完了，接下来合并还是开 PR？","开发收尾：清理 worktree 和临时分支","开发完了怎么收尾，合并还是开 pr"]},{"id":"dev_parallel","title":"多子代理并行：分派互不依赖的任务","priority":55,"strong":["dispatching-parallel-agents","subagent-driven-development","并行代理","并行子代理","多个子代理","派子代理","派个子代理","派几个子代理","子代理执行","多代理并行","多个代理并行","并行处理多个","并行处理独立任务","同时处理多个独立","多个独立任务","并行推进","并行开发","并行调查","并行执行","并行处理","同时做几个独立任务","同时跑几个","多个任务并行","多任务并行","派几个 agent 并行","用子代理驱动开发","子代理驱动"],"keywords":["并行","子代理","代理","独立任务","同时","多任务","派发","agent","分解","workers","互不依赖","同时进行","同时推进"],"load":["dispatching-parallel-agents","subagent-driven-development"],"note":"任务是调查或互不依赖的实现才并行；写入范围必须互不重叠。单一计划的一步步实现用 executing-plans；需要多代理带审查的整套开发用 subagent-driven-development。","examples":["派几个子代理并行调查这三个独立问题","用子代理驱动开发，把这些任务分下去","这三个独立任务多代理并行推进","同时处理多个独立任务，用子代理并行"]}];
+const RULES = [{"id":"xcskill_hub","title":"技能目录 / 我装了哪些技能 / 该用哪个","priority":68,"strong":["xcskill-hub","我装了哪些技能","装了哪些 skill","有哪些技能","技能清单","装了哪些技能","该用哪个技能","用哪个 skill","技能目录","查技能","可用技能","技能列表","技能地图","怎么用这个技能"],"keywords":["技能","skill","列表","目录","路由","能力","装了"],"load":["xcskill-hub"],"note":"回答「装了哪些技能 / 某个技能怎么用 / 该用哪个技能」时加载本路由器；新装或删除技能后更新本技能 references 与路由表。","examples":["我装了哪些技能","帮我看看该用哪个技能","列出可用技能清单"]},{"id":"web_design","title":"网页 / 界面设计、改版、美化、设计规范","priority":60,"strong":["网页设计","前端设计","界面设计","ui设计","ux审查","网页改版","美化页面","把页面做好看","设计规范","设计系统","响应式","可访问性","界面美化","页面太丑","布局和配色","前端界面","视觉设计","精修界面","更高级","做得更高级","优化布局","改得更好看","视觉和布局","页面配色","配色和字体","个人网站","做个网站","做网站","做一个网站","搭一个网站","从零搭一个网站","搭网站","建网站","建一个网站","官网设计","网站设计","页面设计","好看一点","做得好看","美化这个页面","界面优化","页面布局","页面太乱","把页面优化","把网站做好看","网站美化","网页美化","ui 设计","ux 设计"],"keywords":["页面","布局","配色","字体","视觉","前端","样式","css","ui","ux","design","界面","美化","改版"],"load":["impeccable"],"note":"前端界面设计、改版、审查与设计系统由 impeccable 负责；涉及从现有网站抄设计系统时用备选 firecrawl-website-design-clone。","alternatives":[{"when":["提取设计系统","提取网站","配色和字体"],"load":["firecrawl-website-design-clone"],"note":"要从一个现有网站倒推设计规范时"}],"examples":["帮我把这个网页做得更高级一点","这个页面太丑了，优化一下布局和配色","帮我做一次前端界面设计审查"]},{"id":"archify","title":"架构图 / 流程图 / 时序图 / ER 图 / Mermaid 可视化","priority":55,"strong":["archify","架构图","流程图","时序图","状态图","er图","类图","mermaid","架构可视化","数据流图","生命周期图","瀑布图","时间线图","画一张图解释","用图展示流程","画个架构"],"keywords":["图","流程","架构","结构图","角色","时序","状态","关系","可视化","图表"],"load":["archify"],"note":"把需求、Mermaid、代码画成独立 HTML/SVG/WebM 图表或视频；先读 archify 的 SKILL.md。","examples":["把这段需求画成架构图","用 mermaid 画一个时序图","做一个可视化的流程图页面"]},{"id":"archify_pr","title":"用图解释 git 分支 / PR / MR 改动","priority":66,"strong":["archify-pr","用图解释","图解pr","图解分支","图解改动","分支改动","mr 改动","画图解释这个 pr","把改动画出来","用图表解释改动","画图解释","分支改了什么","改动可视化","解释这个分支"],"keywords":["图示","分支","合并请求","改动","可视化"],"load":["archify-pr"],"note":"用架构/流程/时序图讲清一个 PR 或分支改了什么；需配合 archify 画图。","examples":["用图解释一下这个 PR 的改动","画图解释这个分支改了什么","把这个 MR 的改动可视化"]},{"id":"codebase_design","title":"模块接口设计 / 深模块 / 测试接缝","priority":58,"strong":["codebase-design","模块接口","深模块","接口设计","模块划分","可测试性","测试接缝","模块边界","加深模块","模块设计","重构接口","信息隐藏","设计词汇","重构代码","代码重构","重构这段代码","可扩展性","易于扩展","更容易扩展","模块重构","代码怎么组织","深模块设计","可扩展"],"keywords":["模块","接口","重构","接缝","测试","封装","边界","设计","代码结构"],"load":["codebase-design"],"note":"讨论模块怎么切、接口放哪、怎么更容易测试时加载。","examples":["帮我设计这个模块的接口","这里的模块边界该怎么划分","这段代码怎么改才有测试接缝"]},{"id":"domain_modeling","title":"领域模型 / 术语表 / ADR","priority":57,"strong":["domain-modeling","领域模型","领域术语","术语表","glossary","adr","架构决策记录","领域语言","统一语言","建立领域词汇","写一份 adr","领域边界"],"keywords":["术语","领域","模型","决策","记录","文档","词汇","命名"],"load":["domain-modeling"],"note":"建立统一领域词汇、记录架构决策、写 GLOSSARY.md / ADR 时加载。","examples":["帮我建立这个项目的领域术语表","写一份 ADR 记录这个架构决策","梳理一下领域模型和边界"]},{"id":"graphify","title":"代码库知识图谱 / 模块依赖 / 项目结构问答","priority":54,"strong":["graphify","知识图谱","代码库结构","模块依赖","文件关系","依赖关系","调用关系","项目结构","代码地图","仓库结构","系统关系图","谁调用了谁","整体结构","项目整体结构","整体架构","仓库整体结构"],"keywords":["代码库","架构","仓库","依赖","图谱","模块","结构"],"load":["graphify"],"note":"把代码、文档、论文等建成持久可查询的知识图谱（graphify-out/ 已存在时优先读现成图）。","examples":["帮我分析这个仓库的模块依赖关系","这个项目的整体结构是什么","生成代码库的知识图谱"],"alternatives":[{"when":["要算确定性的循环依赖、N 跳影响面或分层违规"],"load":["archlens"]},{"when":["要把结构画成图"],"load":["archify"]}]},{"id":"code_review","title":"两轴代码评审（规范 + 需求对照）","priority":64,"strong":["code-review","两轴审查","双轴审查","两轴代码评审","standards 对照","对照规范审查","对照需求审查","规格对照","规范与需求","审阅改动是否符合","代码一致性审查","两轴","双轴","两轴代码审查"],"keywords":["审查","评审","review","规范","spec","一致性","补丁","pull request","改动","代码"],"load":["code-review"],"note":"从两个轴审查同一批改动：是否符合仓库规范、是否符合需求规格；会并行开子代理。","examples":["帮我做一次两轴代码审查","对照规范审查这些改动","检查这批改动是否符合规格和规范"],"alternatives":[{"when":["完成实现后想先请求评审（作者视角）"],"load":["requesting-code-review"]},{"when":["收到评审意见要逐条回应和修改"],"load":["receiving-code-review"]}]},{"id":"diff_review","title":"上线前 diff / PR / 分支代码评审","priority":63,"strong":["review this pr","review my changes","look over my diff","pre-landing","审查这个 pr","审查这个分支","审一下这个 diff","看下这个 diff","检查我的改动","评审这段 diff","上线前审查","合并前检查","代码评审","帮我 review","审查这个 mr","审查一下这个 pr","审查一下这个 mr","审查一下这个分支","帮我审查","评审这个 pr","评审这个 mr","评审一下","这次的改动","我这次的改动","review 一下","review 下","看看这个 pr","合并前审查","审一下这个 pr"],"keywords":["review","diff","patch","补丁","分支","pr","bug","风险"],"load":["review"],"note":"本地改动、分支或 PR 的落地前评审，重点找能过 CI 但会坏事的 bug。","examples":["帮我 review 这个 PR","看看我这次的改动有没有风险","上线前审一下这个 diff"]},{"id":"pr_body","title":"写 PR 正文 / 合并请求说明","priority":61,"strong":["写 pr","pr 正文","pr 描述","pr 说明","pull request 描述","合并请求说明","pr body","帮我写个 pr","写一份合并请求描述"],"keywords":["pr","正文","描述","说明","格式","变更说明","标题"],"load":["pr"],"note":"只生成 PR 标题与正文的格式和说明；不负责审查或合并。","examples":["帮我写一个 PR 正文","给这个 PR 写一段变更说明","按规范写 pull request 描述"]},{"id":"plan_eng_review","title":"工程视角评审开发计划（落地 / 遗漏 / 风险）","priority":60,"strong":["plan-eng-review","技术评审","工程评审","技术审阅","tech review","technical review","检查计划是否可落地","计划可执行性","工程风险审查","把计划做好","计划里的遗漏","engineering review","plan engineering review","eng review"],"keywords":["计划","方案","落地","实现","风险","遗漏","并行","现有数据","测试","工程"],"load":["plan-eng-review"],"note":"动手写代码前，把计划对照代码库检查遗漏和风险。","examples":["帮我做一次技术评审，看看这个计划能不能落地","检查这个实现方案有没有遗漏","plan engineering review"]},{"id":"plan_ceo_review","title":"CEO / 创始人视角评审计划（范围 / 愿景 / 前提）","priority":60,"strong":["plan-ceo-review","ceo review","ceo 视角","战略评审","产品方向评审","重新思考这个计划","挑战前提","scope expansion","scope reduction","范围扩张","范围缩减","想得更大","这个计划够不够有野心"],"keywords":["战略","范围","野心","产品","计划","前提","愿景","取舍","方向"],"load":["plan-ceo-review"],"note":"用创始人视角重审计划：要扩大、缩小还是保持范围。","examples":["用 CEO 视角审一下这个产品计划","这个方案是不是不够有野心，帮我做战略评审","挑战一下这个计划的前提"]},{"id":"autoplan","title":"一条龙评审计划并做决定（CEO / 设计 / 工程 / DX）","priority":62,"strong":["autoplan","auto plan","自动评审","自动规划","一条龙评审","一次过审","全流程评审计划","帮我自动做决定","一把过计划","多视角评审计划","review plan","做决定","帮我做决定"],"keywords":["计划","批准","review plan","auto review","决策","设计","工程","dx"],"load":["autoplan"],"note":"一个计划一次性过 CEO/设计/工程/DX 评审再由另一模型复核；需要用户批准一次计划。","examples":["用 autoplan 帮我自动评审这个计划","给这个功能做一个多视角评审计划","review plan 并帮我做决定"]},{"id":"grilling","title":"拷问 / 压力测试想法、计划、决定","priority":62,"strong":["grilling","拷问","盘问","追问到底","质询","压力测试我的","挑战我的想法","逼问我","狠狠追问","挑刺这个方案","帮我把问题问透","问题问透","把这些问题问透","问透再动手"],"keywords":["计划","决定","想法","边界","问题","方案","压力测试"],"load":["grilling"],"note":"逐轮发问把计划/决定/想法问透；每轮等用户回答后再问下一轮，得到确认才动手。","examples":["用 grilling 拷问我的这个想法","帮我压力测试一下这个方案","把这些问题问透再动手"]},{"id":"office_hours","title":"YC Office Hours：创业 / 产品点子验证与构思","priority":56,"strong":["office-hours","office hours","yc 模式","创业想法","产品点子","点子验证","需求验证","独立开发点子","副业项目","side project","创业方向","不知道做什么产品","产品构思","值不值得做","值得做吗","要不要做","产品方向","这个点子","点子怎么样","这个想法怎么样","创业方向选择"],"keywords":["创业","点子","想法","验证","副业","用户需求","商业模式","demand","产品"],"load":["office-hours"],"note":"Startup 模式做需求验证六问；Builder 模式做副业/开源构思并产设计文档。","examples":["我有一个创业想法，帮我做需求验证","用 office-hours 帮我构思一个副业项目","帮我验证这个产品点子"]},{"id":"prototype","title":"一次性原型 / 概念验证","priority":50,"strong":["prototype","一次性原型","原型验证","概念验证","做个原型","快速原型","验证设计问题","试做一个看看","丢掉的 demo","临时原型","样子原型"],"keywords":["原型","验证","设计","想法","一次性","demo","逻辑","状态"],"load":["prototype"],"note":"为回答一个设计问题快速做一次性原型，用完即弃。","examples":["帮我做一个一次性原型验证这个设计问题","这个交互逻辑不确定，先做个原型试试","做个 prototype 看看效果"]},{"id":"freeze","title":"冻结编辑范围（只允许改指定目录）","priority":60,"strong":["freeze","冻结编辑","冻结修改","锁定编辑","锁定目录","只允许编辑","只允许修改","限制编辑","只改这个目录","别让别人改别的","restrict edits","lock down edits","限制改动范围"],"keywords":["目录","范围","限制","锁定","编辑","冻结","修改"],"load":["freeze"],"note":"把可编辑目录限制到指定路径，防止调试时改到无关文件。","examples":["用 freeze 把这个会话限制在这个目录内修改","只允许编辑这个模块，别动其他文件","冻结一下编辑范围"]},{"id":"unfreeze","title":"解除编辑冻结","priority":61,"strong":["unfreeze","解除冻结","取消锁定","解除锁定","解锁编辑","允许所有目录","解除限制","恢复编辑所有目录","放开编辑范围","取消冻结","解除编辑限制","允许改所有文件","恢复编辑","取消限制"],"keywords":["冻结","限制","解锁","编辑","目录","放开"],"load":["unfreeze"],"note":"解除 freeze 设置的目录边界，恢复全目录可编辑。","examples":["帮我 unfreeze，恢复全部目录的编辑权限","取消冻结，允许改所有文件","解除编辑限制"]},{"id":"gstack_ship","title":"发布 / 上线 / 开 PR / 合并 PR","priority":58,"strong":["gstack-ship","gstack ship","ship it","提交 pr 并合并","开个 pr","创建 pr","提个 pr","打开 pull request","合并并部署","上线这个改动","push to main","发版","发布上线","直接发布","合并部署","发布吧","提交并推送","提交并 push","提交并push","推送代码","push 代码","commit and push","开一个 pr","开一个pr","创建一个 pr","开 pr","合并并上线","pr 合并并上线"],"keywords":["发布","部署","上线","合并","release","交付","生产","ship","pr"],"load":["gstack-ship"],"note":"代码就绪后的发布/开 PR/合并/上线流程；只在用户明确要求时合并或推送。","examples":["代码准备好了，帮我把这个 PR 合并并上线","开个 PR 并发布","ship it"]},{"id":"gstack_upgrade","title":"升级 gstack 工具","priority":64,"strong":["gstack-upgrade","升级 gstack","更新 gstack","gstack 新版本","gstack 升级","升级 gstack 工具","更新 gstack 工具","gstack 有更新吗","升级这套工具","gstack 最新版本"],"keywords":["gstack","升级","更新","版本","工具"],"load":["gstack-upgrade"],"note":"检测 gstack 是全局还是内置安装，升级并展示更新内容。","examples":["帮我升级 gstack 到最新版","看看 gstack 有没有更新","更新 gstack 工具"]},{"id":"captain","title":"crew / 多 worker 协作与预算","priority":57,"strong":["captain","run the crew","set up a captain","start workers","run agents in parallel","crew","多 worker","分派 workers","开一个团队来干活","多个代理并行","代理团队协作","每日预算干活","给项目组几个 worker","找几个 agent 一起干"],"keywords":["worker","代理","预算","团队","并行","crew","协作"],"load":["captain"],"note":"由 Captain 启 worker、按日预算控制并让每个 worker 自己落改动。","examples":["帮我用 crew 起几个 worker 协作做这个项目","设置一个 captain 管理多个 worker","run the crew 并给个每日预算"]},{"id":"hyperframes","title":"做 / 改 / 渲染视频（HyperFrames HTML 视频）","priority":55,"strong":["hyperframes","做视频","做动画","渲染视频","宣传片","产品视频","教程视频","竖屏视频","动态图形","音乐视频","视频合成","一条视频","剪一个视频","生成视频","做一条片子","视频动画"],"keywords":["成片","渲染","动画","视频","画面","字幕","音频","片子","体积","explainer"],"load":["hyperframes"],"note":"HyperFrames：先读此技能，用 HTML 做可渲染的视频；素材、CLI、组件各有专门技能。","examples":["用 hyperframes 做一条产品宣传片","帮我做一段 30 秒的视频动画","把这段文字做成竖屏视频"]},{"id":"hyperframes_cli","title":"HyperFrames CLI：搭项目 / 检查帧 / 预览 / 渲染","priority":66,"strong":["hyperframes-cli","hyperframes cli","检查帧","预览 hyperframes","渲染 hyperframes","hyperframes 渲染","hyperframes 预览","套脚手架","搭建 hyperframes 项目","项目历史","逐帧检查","scaffold 项目"],"keywords":["hyperframes","渲染","预览","项目","帧","脚手架","时间线","cli","命令"],"load":["hyperframes-cli"],"note":"HyperFrames 的命令行操作：脚手架、帧检查、时间线编辑、预览、渲染、分享与项目历史。","examples":["用 hyperframes cli 帮我检查每一帧","帮我搭建 hyperframes 项目并渲染","hyperframes 项目历史怎么查"]},{"id":"hyperframes_registry","title":"HyperFrames 现成组件 / 区块 / 转场 / 字幕 / 图表","priority":65,"strong":["hyperframes-registry","现成组件","现成区块","现成模版","转场效果","标题卡","字幕样式","镜头预设","找组件","hyperframes 组件","hyperframes 注册表","组件库","动画组件","视频组件","叠加层","叠层效果","hyperframes registry","registry","转场"],"keywords":["组件","区块","转场","叠层","标题","字幕","图表","地图","镜头","3d","素材"],"load":["hyperframes-registry"],"note":"约 450 个现成 HyperFrames blocks/组件，可编辑源码现拿现用；先加载再挑。","examples":["在 hyperframes registry 里找一个转场组件","有没有现成的字幕样式和标题卡","帮我找可以用的动画组件"]},{"id":"slideshow","title":"幻灯片 / 交互式演示 / 演讲者模式","priority":62,"strong":["slideshow","幻灯片","演示文稿","演讲者模式","交互式演示","网页演示","演示模式","现场演示","演讲模式","翻页演示","做一份演示","放映"],"keywords":["演示","展示","演讲","放映","页面","大纲","幻灯片"],"load":["slideshow"],"note":"用 HyperFrames present 做可现场演示的幻灯片（非成片视频）；成片走 hyperframes。","alternatives":[{"when":["要 .pptx、可编辑幻灯片或母版模板"],"load":["ppt-master"],"note":"PPTX 制作交给 ppt-master；本规则只负责网页交互式演示"}],"examples":["帮我做一份交互式幻灯片","做一个带演讲者模式的网页演示","把这份大纲做成演示文稿"]},{"id":"reverse_any_video","title":"复刻 / 逆向还原一个视频为可编辑项目","priority":64,"strong":["reverse-any-video","复刻视频","复刻这个视频","照着这个视频做","模仿这个视频","还原这个视频","重建这个视频","逆向视频","视频逆向","仿造这个视频","复制这个视频的效果","复刻这段视频","仿做一条","倒推成","可编辑工程","还原成可编辑","逆向还原","可编辑"],"keywords":["视频","复刻","重建","还原","原片","逐帧","模仿","成片"],"load":["reverse-any-video"],"note":"把任意视频文件逆向重建为可编辑 HyperFrames 项目，并逐帧对照原片。","examples":["帮我复刻这个视频","照着这个视频做一条一样的","把这个视频倒推成可编辑工程"]},{"id":"style_sampling","title":"按某个视频风格做新的一期","priority":63,"strong":["style-sampling","风格做一集","按这个风格","视频风格","做一期","同款风格","风格采样","新的一集","做一集","系列视频","金融解说","拼贴解说","科普解说","3d 解说","按这个片的风格"],"keywords":["风格","一集","系列","片头","分镜","解说","节奏"],"load":["style-sampling"],"note":"从一条成熟视频风格出发，为你的主题做新一期节目。","examples":["按这个视频的风格做一期科普解说","用 style-sampling 给这个主题做一集","照着这个系列风格做新的一集"]},{"id":"remotion_to_hyperframes","title":"Remotion / Lottie / Manim / Three.js 等迁到 HyperFrames","priority":66,"strong":["remotion-to-hyperframes","remotion","迁移到 hyperframes","转成 hyperframes","搬进 hyperframes","lottie","manim","motion canvas","after effects","three.js 动画","p5.js","已有视频代码","旧视频工程迁移","渲染代码迁移"],"keywords":["迁移","视频","动画","转换","代码","工程","逐帧"],"load":["remotion-to-hyperframes"],"note":"把已有视频代码/脚本文案导入 HyperFrames 并按帧对照验收。","examples":["把这个 Remotion 项目迁移到 HyperFrames","帮我把 Lottie 动画搬进 hyperframes","把 Manim 渲染迁移过来并逐帧核对"]},{"id":"figma","title":"把 Figma 设计 / 品牌素材带进视频","priority":61,"strong":["figma","figma 设计稿","figma 文件","设计稿导入视频","品牌 token","设计令牌","figma 组件"],"keywords":["设计稿","设计","素材","品牌","标志","logo","视频","令牌"],"load":["figma"],"note":"把 Figma 的设计、组件、品牌 token 渲染进 HyperFrames 视频。","examples":["把这个 Figma 设计稿用到视频里","从 figma 导入品牌 token","用 figma 的设计做片头"]},{"id":"media_use","title":"视频素材：配乐 / 音效 / 配音 / 图片 / 图标 / 调色","priority":56,"strong":["media-use","影视配乐","找配乐","背景音乐","音效","配音","找图片","找图标","找素材","生成素材","音频素材","抠图","调色","找视频素材","生成图片","logo 设计","免版权","旁白配音","声音素材"],"keywords":["音乐","图片","图标","素材","视频","音频","旁白","镜头","封面"],"load":["media-use"],"note":"为视频找或做音乐、音效、图片、图标、logo、配音、头像、生成视频、字幕、抠图、调色，并混音。","examples":["帮我找一段免版权的背景音乐","给这条视频配音并加音效","帮我找配图、图标和调色方案"]},{"id":"agent_wrapped","title":"个人年度回顾 / Wrapped 视频","priority":67,"strong":["agent-wrapped","wrapped","年度回顾","年终回顾","年度总结视频","年度视频","高光回顾","今年的回顾","年度报告视频","个人年度视频","年终盘点视频","我的年度高光"],"keywords":["回顾","年终","年度","视频","报告","记忆","年度总结","高光"],"load":["agent-wrapped"],"note":"用本地 agent 历史、记忆或给出的笔记生成可编辑年度回顾视频。","examples":["帮我做一个我的年度总结 Wrapped 视频","用本地记录生成年度回顾","做一条年终高光回顾视频"]},{"id":"reverse_engineering","title":"逆向工程：二进制 / APK / 固件 / Electron / JS 包","priority":58,"strong":["reverse-engineer-anything","逆向工程","逆向分析","反编译","二进制分析","固件分析","逆向 apk","分析这个 exe","看看这个 exe","分析二进制","动态分析","静态分析","脱壳","逆向固件","逆向可执行文件","分析这个 apk","看看这个固件","逆向一个程序","固件","exe","apk","mach-o","二进制程序"],"keywords":["exe","apk","pe","mach-o","elf","固件","二进制","反汇编","逆向","可执行文件","反编译","源码还原","electron","加壳"],"load":["reverse-engineer-anything"],"note":"REA 的逆向流程：分析 native / managed / Electron / 固件 / 浏览器目标并保留证据；需要本地 REA 环境。","examples":["帮我逆向分析这个 exe 是干什么的","反编译这个 APK 看看里面有什么","分析这块固件的结构和行为"]},{"id":"research","title":"一手来源调研并沉淀 Markdown 报告","priority":52,"strong":["research","调研报告","调研一下","写调研报告","行业研究","一手来源","查资料并整理","调查一个问题","事实核查","资料搜集","深度调研","做背景研究","research 一下"],"keywords":["研究","资料","来源","报告","调查","核实","文献","行业","整理"],"load":["research"],"note":"针对问题查高可信一手来源并把发现整理成仓库里的 Markdown；需要网页工具配合。","examples":["帮我调研一下这个问题并写报告","针对这个主题做一手来源研究","查资料整理成一份调研报告"]},{"id":"writing_for_agents","title":"编写 / 修改 skill 与 agent 文档","priority":65,"strong":["writing-for-agents","写 skill","编写技能","修改技能","写技能","改 skill","给 agent 写文档","给智能体写文档","agents.md","claude.md","技能编写","写技能文档","优化技能描述","写 agent 指令","agent 文档","写一个 agent 文档","skill 写法","修改一个 skill","新的 skill","写一个 skill","写个 skill","编写 skill"],"keywords":["skill","agent","文档","技能","指引","提示词","说明","编写","触发","写法"],"load":["writing-for-agents"],"note":"写 skill、AGENTS.md / CLAUDE.md 等面向 agent 的文档时加载；改本仓库还要读 CONTRIBUTING 与 skills/README。","examples":["帮我给这个仓库写一个 agent 文档","修改一个 skill 的写法，让它更容易被触发","给我写一个新的 skill"],"alternatives":[{"when":["要用 TDD 方式新建并验证技能"],"load":["writing-skills"],"note":"技能编写可加 writing-skills"}]},{"id":"de_ai","title":"去 AI 味 / 把模板化文字改回人话","priority":64,"strong":["de-ai-flavor","去 ai 味","去ai味","降 ai 味","降ai味","去 ai 感","ai 味","ai味","机器味","ai 腔","ai腔","人味","去除模板化","模板化文本","像人写的","更像人写","套话太多","写得像 ai","套话","套话多","别那么多套话","机器味太重","模板化","像 ai 写的","ai 生成感","人话"],"keywords":["改写","润色","模板化","套话","腔调","文本","写作","降重","去味","改稿"],"load":["de-ai-flavor"],"note":"先用自带零依赖扫描器诊断，再按结构→节奏→用词重写，复扫验证原意未丢。","examples":["帮我把这段文字去 AI 味","把这段套话改得更像人写的","这段产品介绍机器味太重，帮我重写"]},{"id":"firecrawl_core","title":"Firecrawl 通用入口：实时网页任务","priority":50,"strong":["实时网页任务","网页数据任务","抓取网站数据","网页自动化","firecrawl-cli","firecrawl 怎么用","实时网页","firecrawl 通用","网页抓取任务"],"keywords":["网页","抓取","爬取","网站","实时","在线","链接"],"load":["firecrawl"],"note":"任何实时网页任务的入口技能；按具体需求下钻 scrape/search/crawl/interact 等细分子技能。本地文件走 firecrawl-parse。","alternatives":[{"when":["本地文件","pdf","docx","xlsx","文件路径"],"load":["firecrawl-parse"],"note":"输入是本地文件而不是网址时"}],"examples":["用 firecrawl 做一次实时网页任务","帮我抓取网站数据","firecrawl 怎么用在网页数据任务里"]},{"id":"firecrawl_search","title":"Firecrawl 网页搜索：找来源、摘录、检索网页","priority":72,"strong":["firecrawl-search","网页搜索","搜索网页","网上搜索","搜一下","网络搜索","搜索来源","找来源","搜索资料","搜资料","检索网页","搜相关信息","搜一搜网页","在线搜索","网页来源","搜集资料","搜网页"],"keywords":["搜索","来源","网页","资料","信息","查询","检索"],"load":["firecrawl-search"],"note":"用查询找网页来源、相关摘录和可选的整页内容，并发现 workflows / data APIs / indexes。","examples":["搜索网页上关于这个产品的资料","网上搜索一下最新的相关消息","帮我搜集一下这个主题的网页来源"]},{"id":"firecrawl_scrape","title":"Firecrawl 读取已知网页 / 单页提取","priority":72,"strong":["firecrawl-scrape","读取这个网页","抓这个网页","读取网页内容","抓取单页","抓取这个页面","网页正文","提取页面内容","抓页面内容","scrape 这个页面","抓取这个链接","读一下这个链接","把网页内容抓下来","提取网页正文","抓下来","网页内容抓","抓取下来"],"keywords":["页面","正文","单页","已知网页","内容","提取","链接","url"],"load":["firecrawl-scrape"],"note":"读取已知 URL 或执行已发现的工作流：单页 markdown / HTML / 截图 / 结构化提取。","examples":["读取这个网页的正文内容","抓取单页的数据","帮我把这个链接的网页内容抓下来"]},{"id":"firecrawl_map","title":"Firecrawl 站点地图：列出站点 URL","priority":73,"strong":["firecrawl-map","站点地图","网站地图","列出网站的所有页面","站点所有 url","网站 url 列表","site map","网站结构","发现网站 url","找这个网站下的页面","列一下站点的页面","网站有哪些页面","列出","所有页面 url","页面列表","url 列表","列出所有页面"],"keywords":["url","站点","目录","页面","链接","结构","地图"],"load":["firecrawl-map"],"note":"发现并列出站点的 URL，可按搜索词过滤；用于找某个具体页面的地址或看站点结构。","examples":["帮我列出这个网站的所有页面 url","生成这个站的站点地图","看看这个网站的结构和页面列表"]},{"id":"firecrawl_crawl","title":"Firecrawl 整站 / 批量爬取多页","priority":73,"strong":["firecrawl-crawl","爬取整个网站","整站抓取","批量抓取多页","批量提取多个页面","抓取整个文档站","crawl 整个站","爬整个站","抓这个站所有页面","批量爬取","抓整个站","爬取整个站点","抓取整站","crawl","整个网站","批量抓取","抓取文档站","抓取这个文档站"],"keywords":["批量","多页","整站","文档站","爬取","整个","所有页面","链接页"],"load":["firecrawl-crawl"],"note":"从一个站点或文档路径下批量抓取多页内容。","examples":["批量抓取这个文档站的所有页面","crawl 整个网站的内容","整站抓取下来做分析"]},{"id":"firecrawl_download","title":"Firecrawl 下载站点 / 保存为本地离线文件","priority":73,"strong":["firecrawl-download","下载整个网站","下载站点","下载这个站","下载到本地","保存网站到本地","保存网站为本地","离线保存网页","离线文档","网站副本","把网站保存下来","把整个网站下载下来","整个网站下载","网站下载下来"],"keywords":["下载","离线","本地","保存","副本","网页备份"],"load":["firecrawl-download"],"note":"把站点或其中一段保存为本地 markdown / 截图，做离线文档或本地副本。","examples":["把这个网站下载到本地做离线文档","保存这个站点为本地副本","下载站点以便离线查看"]},{"id":"firecrawl_interact","title":"Firecrawl 浏览器交互：点击 / 登录 / 表单 / 翻页","priority":74,"strong":["firecrawl-interact","页面需要点击","点击页面","登录网站","需要登录才能看","填写表单","处理弹窗","无限滚动","翻页抓取","交互抓取","模拟点击","自动填表","操作浏览器抓取","下一页点不动","登录后才能看","填表","表单填好","填好表单","自动填"],"keywords":["点击","登录","表单","滚动","翻页","交互","弹窗","验证码","浏览器","填表","填好"],"load":["firecrawl-interact"],"note":"抓取内容需要点击、填表、登录、翻页、无限滚动等实时浏览器交互时加载。","examples":["这个页面需要登录才能看，帮我抓取内容","自动点击下一页并翻页抓取","把表单填好然后抓取结果"]},{"id":"firecrawl_monitor","title":"Firecrawl 网页监控 / 变更提醒","priority":74,"strong":["firecrawl-monitor","监控网页","监控这个页面","网页变化提醒","网站变更通知","价格变动监控","定时监控","watch 这个网页","盯一下这个页面","订阅网页更新","一有变化就提醒","有更新通知我","网页变了我怎么知道","监控这个网页","价格变化","提醒我","一有新内容就通知","有新内容就通知","一有新内容","有新内容就告诉我","有新内容","盯着这个页面","变了就发"],"keywords":["监控","提醒","变化","通知","更新","webhook","订阅","盯"],"load":["firecrawl-monitor"],"note":"用 webhook / email 在网页变化时告警；重复检查已知 URL 或全站 watch 用此技能。","examples":["监控这个网页的价格变化并提醒我","一有新内容就通知我","每周盯着这个页面，变了就发 webhook"]},{"id":"firecrawl_parse","title":"Firecrawl 解析本地文件（PDF / DOCX / XLSX 等）→ Markdown","priority":74,"strong":["firecrawl-parse","解析 pdf","解析本地文件","把 pdf 转成 markdown","pdf 转 markdown","读取这个文件内容","docx 转 markdown","解析这个表格文件","本地文件解析","文件内容提取","解析 docx","解析 xlsx","读取本地文件","提取这个文档内容","本地文件","解析这个文件","解析文件","读取文件内容","文件路径","docx 转成 markdown","pdf 转成 markdown","把 pdf 转","把 docx 转","把 xlsx 转"],"keywords":["pdf","docx","xlsx","本地文件","markdown","文档","解析","转换","表格","内容","读取"],"load":["firecrawl-parse"],"note":"输入是本地文件路径而不是网址时加载：转 Markdown 或基于内容回答问题。","examples":["把这个 PDF 解析成 markdown","读取这个本地文件的内容并回答问题","帮我把这个 docx 转成 markdown"],"exclude":["生成 pdf","生成一个 pdf","写一个 pdf","转成 pdf","转 pdf","导出 pdf","输出 pdf","markdown 转 pdf","markdown 转成 pdf","md 转 pdf","md 转成 pdf","word 转成 pdf","word 转 pdf"]},{"id":"firecrawl_agent","title":"Firecrawl Agent：自主浏览网站并跨页提取结构化数据","priority":75,"strong":["firecrawl-agent","自主导航网站","自动浏览网站","跨页面提取","自主完成网页任务","自动操作网站找数据","自动浏览并提取","多页交互提取数据","自主代理浏览","让 agent 自己浏览网站"],"keywords":["导航","跨页","自动","浏览","结构化数据","自主","代理"],"load":["firecrawl-agent"],"note":"需要自主导航或多步页面操作、又没有现成工作流或数据提供方时加载。","examples":["让 agent 自动浏览网站并提取需要的数据","跨页面自动提取结构化数据","自动操作这个网站找齐信息"]},{"id":"firecrawl_alexandria","title":"Firecrawl Alexandria：找现成的工作流 / 数据 API / 索引","priority":75,"strong":["firecrawl-alexandria","alexandria","现成数据 api","找现成数据源","现成工作流","数据提供方","现成工具","现成索引","有没有现成的数据源","现成数据服务","现成的工作流","现成的数据源","现成的数据","现成的 api","现成的索引","现成的"],"keywords":["数据源","工作流","api","索引","工具","数据 api","提供方"],"load":["firecrawl-alexandria"],"note":"先找现成 workflow / data API / index，再执行，不要从抓网页开始重造。","examples":["用 alexandria 找现成的数据 API","有没有现成的工作流能直接拿到结构化数据","帮我找现成的数据源和索引"]},{"id":"firecrawl_workflows","title":"Firecrawl Workflows：聚焦场景的工作流入口","priority":70,"strong":["firecrawl-workflows","firecrawl 工作流","firecrawl 工作流","跑一个工作流","聚焦工作流","现成 workflows","workflows 技能"],"keywords":["工作流","流程","workflows","场景"],"load":["firecrawl-workflows"],"note":"当任务是一条龙调研、文档查阅、SEO、QA、线索、招聘等聚焦场景的交付时用；具体场景还有更细技能。","examples":["用 firecrawl-workflows 跑一个调研工作流","firecrawl 工作流帮我做资料查询"]},{"id":"firecrawl_build","title":"Firecrawl 接入产品代码（通用入口）","priority":71,"strong":["firecrawl-build","集成 firecrawl","在应用里集成","在应用里调用 firecrawl","代码里调用 firecrawl","集成网页抓取","产品里接 firecrawl","应用接入 firecrawl","接入爬虫到应用","产品代码集成 firecrawl","sdk 集成 firecrawl","firecrawl 接入","把 firecrawl 接入","firecrawl sdk","集成到应用","集成到产品","设计集成","需要 firecrawl","代码需要 firecrawl","在代码里集成","在代码里调用","firecrawl 怎么集成","firecrawl 怎么写代码","firecrawl 写代码","firecrawl 集成到","把 firecrawl 集成"],"keywords":["集成","sdk","应用","代码","产品","接入","api","网页数据","能力"],"load":["firecrawl-build"],"note":"在应用、agent 或工作流代码里集成 Firecrawl 做搜索、抓取、提取或浏览器交互。","examples":["在我的应用里集成 Firecrawl 做网页抓取","把 Firecrawl 接入产品代码","代码里需要 Firecrawl，帮我设计集成"]},{"id":"firecrawl_build_scrape","title":"Firecrawl 产品代码集成：/scrape 单页提取","priority":76,"strong":["firecrawl-build-scrape","集成 scrape","scrape 集成","代码集成 scrape","产品代码 scrape","应用里调用 scrape","接入 scrape 接口","集成单页提取","scrape api 集成","单页提取","scrape 单页提取","scrape 单页"],"keywords":["scrape","单页","sdk","提取","markdown","结构化","集成","产品代码","应用","产品","代码","单页提取"],"load":["firecrawl-build-scrape"],"note":"产品代码里已有一个 URL，要接单页提取（markdown/HTML/链接/截图/元数据/结构化）。","examples":["在产品代码里集成 Firecrawl 的 scrape 单页提取","帮我接入 scrape 接口并支持结构化输出"]},{"id":"firecrawl_build_search","title":"Firecrawl 产品代码集成：/search 搜索","priority":76,"strong":["firecrawl-build-search","集成 search","搜索接口集成","代码集成搜索","产品里接搜索","应用里调用 search","接入 search 接口","search api 集成","search 搜索接口","search 搜索","搜索接口","把 search 接口接入产品代码","search 接口接入产品代码","接入产品代码","search 接口"],"keywords":["search","搜索","sdk","接口","查询","集成","产品代码","应用","产品","接入"],"load":["firecrawl-build-search"],"note":"应用需要搜索能力、从查询开始再按需抓取内容时加载。","examples":["在应用里集成 Firecrawl 的 search 搜索接口","把 search 接口接入产品代码"]},{"id":"firecrawl_build_interact","title":"Firecrawl 产品代码集成：/interact 浏览器交互","priority":76,"strong":["firecrawl-build-interact","集成 interact","interact 接口","interact api","产品代码交互","应用里做浏览器交互","动态页面交互集成","集成浏览器交互","interact 浏览器交互"],"keywords":["interact","交互","动态页","表单","点击","sdk","集成","产品代码","应用","接入","登录","动态页面","浏览器"],"load":["firecrawl-build-interact"],"note":"接 /interact 做点击、填表、分页、登录等动作；纯 /scrape 搞不定的动态页面。","examples":["在产品代码里集成 Firecrawl 的 interact 浏览器交互","应用里接入 interact 接口处理登录表单"]},{"id":"firecrawl_build_onboarding","title":"Firecrawl 接入准备：API Key / SDK / 环境变量","priority":78,"strong":["firecrawl-build-onboarding","firecrawl 凭证","配置 firecrawl api key","获取 firecrawl key","firecrawl 安装 sdk","firecrawl 环境变量","设置 firecrawl","firecrawl onboarding","firecrawl 怎么接入","配一下 firecrawl","配置 firecrawl","firecrawl 配置","firecrawl_api_key","环境变量","接入准备","firecrawl 接入准备"],"keywords":["api key","凭证","环境变量",".env","sdk","配置","FIRECRAWL_API_KEY","onboarding","firecrawl_api_key","接入准备","接入"],"load":["firecrawl-build-onboarding"],"note":"把 Firecrawl 凭证和 SDK 装进项目：获取 FIRECRAWL_API_KEY、写 .env、选 SDK 和文档。","examples":["帮我在项目里配置 Firecrawl 的 API Key 和 SDK","怎么获取 FIRECRAWL_API_KEY 并写到环境变量","给这个项目做 Firecrawl 接入准备"]},{"id":"firecrawl_business_contacts","title":"Firecrawl 商务联系方式（公司邮箱 / 电话 / 表单）","priority":75,"strong":["firecrawl-business-contacts","business contacts","商务联系方式","找公司联系方式","公司联系邮箱","找公司联系电话","联系公司","媒体联系邮箱","合作邮箱","销售联系方式","客服联系方式","官方联系表单","怎么联系这家公司","公司的联系电话"],"keywords":["联系方式","邮箱","电话","公司","联系","媒体","商务","表单","客服"],"load":["firecrawl-business-contacts"],"note":"找公司公开的商务联系方式（媒体、销售、合作、客服），来源须来自公司官网。","examples":["找这几家公司的商务联系邮箱","查一下这些公司的官方联系电话和联系表单","帮我找公司对外发布的媒体和合作联系方式"]},{"id":"firecrawl_company_directories","title":"Firecrawl 公司名单提取（加速器 / VC / 交易所 / 目录）","priority":75,"strong":["firecrawl-company-directories","公司名单","公司列表","企业名单","公司名录","投资组合公司","accelerator 公司","yc 公司名单","提取公司清单","公司目录","portfolio 公司","startup 名单","提取企业名单"],"keywords":["公司","名单","列表","目录","投资","企业","portfolio","加速器"],"load":["firecrawl-company-directories"],"note":"从任何列出公司的页面或站点提取结构化公司名单（CSV/JSON/CRM-ready）。","examples":["从网页里提取公司名单做成 CSV","整理 vc 投资组合的公司列表","提取这份 accelerator 批次的初创公司名单"]},{"id":"firecrawl_competitive_intel","title":"Firecrawl 竞品情报与变化监控","priority":76,"strong":["firecrawl-competitive-intel","竞品监控","竞品分析","竞争对手变化","竞品定价跟踪","功能更新监控","竞品动态","竞争情报","竞品价格监控","竞争对手动态","跟踪竞品"],"keywords":["竞品","竞争对手","定价","变化","监控","跟踪","情报","功能","changelog"],"load":["firecrawl-competitive-intel"],"note":"持续监控竞品定价、功能、changelog、dashboard 等变化并输出提醒。","examples":["持续监控竞品的定价和功能变化","帮我做竞品情报跟踪","竞争对手更新了定价怎么第一时间知道"]},{"id":"firecrawl_dashboard_reporting","title":"Firecrawl 仪表盘 / 看板指标读取成报告","priority":75,"strong":["firecrawl-dashboard-reporting","仪表盘数据","读 dashboard","看板数据","读取指标","dashboard 报告","后台数据导出","报表数据提取","数据看板","统计页数据","dashboard 指标","分析看板","监控盘","监控仪表盘"],"keywords":["dashboard","仪表盘","看板","指标","报表","kpi","数据","图表","统计","报告"],"load":["firecrawl-dashboard-reporting"],"note":"用浏览器读取公开展示页或已登录的 analytics 看板，把指标做成报告或区间表。","examples":["帮我读取这个数据看板的指标并做成报表","从 dashboard 提取本周 KPI 数据","分析这个监控盘的数据并写报告"],"exclude":["re:(做一个|做个|搭一个|搭建一个|搭建|建一个|开发一个|设计一个|新建一个|制作一个)[^，。;；,.!?]{0,10}(看板|仪表盘)"]},{"id":"firecrawl_deep_research","title":"Firecrawl 深度研究：带引用的正式分析报告","priority":77,"strong":["firecrawl-deep-research","deep research","深度研究报告","深度分析报告","深度研究并写报告","多角度分析","行业深度报告","深度调研报告","正式研究报告","写深度报告"],"keywords":["深度","报告","分析","引用","观点","综合","研究","反方"],"load":["firecrawl-deep-research"],"note":"需要严谨的综合、多角度发现、反方观点与完整来源的正式报告时才用；不适合短查询或推荐清单。","examples":["就这个行业做一份深度研究报告","写一篇带引用的深度分析报告","做一次 deep research 并输出正式报告"]},{"id":"firecrawl_demo_walkthrough","title":"Firecrawl 产品走查 / 首用体验体验报告","priority":75,"strong":["firecrawl-demo-walkthrough","产品走查","演示流程走查","用户体验走查","注册流程体验","onboarding 体验","产品体验报告","demo 走查","走查产品流程","首用体验","体验走查","流程走查","体验一下这个网站","注册和引导","引导流程","定价和引导","走一遍产品","产品的关键流程","体验产品流程"],"keywords":["走查","体验","流程","演示","上手","注册","产品","onboarding"],"load":["firecrawl-demo-walkthrough"],"note":"用浏览器走一遍产品关键流程（注册、引导、定价、控制台等），产出结构化 UX/产品走查。","examples":["帮我走查一下注册和引导流程的用户体验","做一次产品 demo 走查报告","体验一下这个网站的定价和引导流程"]},{"id":"firecrawl_fantasy_sports","title":"Firecrawl Fantasy Sports 首发 / 交易 / 选秀决策","priority":75,"strong":["firecrawl-fantasy-sports","fantasy sports","fantasy 体育","fantasy","梦幻体育","梦幻联赛","首发选择","waiver","该选谁上场","球员选择","阵容决策","选谁首发","梦幻阵容","选谁","该选谁","选谁上场","waivers","梦幻"],"keywords":["球员","阵容","联赛","交易","选秀","体育","球队","伤病","得分"],"load":["firecrawl-fantasy-sports"],"note":"用当前球员新闻、对阵、使用率做 fantasy 的 start/sit、waiver、trade、draft、keeper 决策。","examples":["帮我做 fantasy 体育的球员首发选择","这轮 waivers 该选谁","帮我根据对阵安排梦幻联赛阵容"]},{"id":"firecrawl_job_postings","title":"Firecrawl 招聘信息 / 在招职位","priority":75,"strong":["firecrawl-job-postings","job postings","招聘信息","在招职位","招聘岗位","找工作的职位","职位列表","招聘启事","最近在招什么","哪些公司在招","招人信息","最新岗位","查招聘页","在招","招人","哪些公司最近在招","招聘"],"keywords":["招聘","职位","岗位","求职","工作","雇主","career"],"load":["firecrawl-job-postings"],"note":"从雇主招聘页或招聘板找当前职位，按角色、地点、经验、薪资等条件筛选。","examples":["查一下这些公司最新的招聘岗位","帮我找招聘页上的在招职位","哪些公司最近在招这个方向的岗位"]},{"id":"firecrawl_knowledge_base","title":"Firecrawl 知识库 / RAG 语料 / 数据集","priority":74,"strong":["firecrawl-knowledge-base","知识库","语料库","rag 数据","微调数据集","专题语料","组织成知识库","knowledge base","llm 可读","建知识库","训练语料","语料整理"],"keywords":["语料","rag","数据集","文档","资料","知识","微调","chunks"],"load":["firecrawl-knowledge-base"],"note":"把网页内容整理成本地参考文档、RAG-ready chunks、微调数据集或专题语料库。","examples":["用这些网页内容建一个知识库","整理成 RAG 可用的语料库","把这些资料做成一个微调数据集"]},{"id":"firecrawl_knowledge_ingest","title":"Firecrawl 文档站 / 帮助中心 / API 文档导出为本地","priority":76,"strong":["firecrawl-knowledge-ingest","导出文档站","导出帮助中心","镜像文档","文档站转 markdown","导出 api 文档","导出知识门户","批量导出文档","docs 导出本地","导出 api 参考","把文档站搬下来","帮助中心导出","导出文档门户","导出文档","批量导出","文档导出","导出成 json","导出成 markdown"],"keywords":["文档站","帮助中心","api 参考","文档门户","导出","镜像","本地","portal","批量","文档","导出成"],"load":["firecrawl-knowledge-ingest"],"note":"用浏览器导出需要 JS 渲染、折叠导航或分页的文档站 / 帮助中心 / API 参考为 markdown / JSON。","examples":["把这个帮助中心导出成本地 markdown","镜像这个文档门户的 API 参考","把这份 api 文档批量导出成 json"]},{"id":"firecrawl_lead_gen","title":"Firecrawl 潜在客户 / 销售线索名单","priority":75,"strong":["firecrawl-lead-gen","潜在客户","销售线索","获客名单","目标客户名单","找线索","客户线索","leads 列表","prospects","lead gen","找新客户","拓客名单","找潜在客户"],"keywords":["线索","客户","销售","名单","获客","公司","人物","拓客","prospect"],"load":["firecrawl-lead-gen"],"note":"用 Alexandria 的人物/公司数据找并筛选潜在客户，输出带来源的排序表或 CSV。","examples":["帮我找一批目标客户名单","生成销售线索列表","帮我拓客，找出符合画像的潜在客户"]},{"id":"firecrawl_lead_research","title":"Firecrawl 人物 / 公司背景调研与名单补全","priority":75,"strong":["firecrawl-lead-research","背景调查","人物背景","公司背景调查","会前简报","客户资料补全","补全表格里的人","调查这个人","补充公司信息","lead research","人物调研","查这个人的背景","补齐这列资料","补全","补充信息","补全信息","补全资料","补齐资料"],"keywords":["背景","人物","补全","调研","简报","资信","profile","enrich"],"load":["firecrawl-lead-research"],"note":"对指定人物或公司做背景、职位、履历、业务与缺口补全，用于会前简报或补表格。","examples":["帮我调查一下这个人并做背景调查","给这份名单补全公司和人物信息","开会前给我做一份这个客户的会前简报"]},{"id":"firecrawl_market_research","title":"Firecrawl 市场研究：规模 / 增长 / 趋势 / 财务","priority":75,"strong":["firecrawl-market-research","市场调研","市场规模","市场研究","行业分析","市场份额","市场增长","市场增长趋势","竞争格局","市场研究报告","行业趋势","market research","行业规模"],"keywords":["市场","行业","规模","增长","趋势","财务","份额","格局","调研"],"load":["firecrawl-market-research"],"note":"用当前、带引用的数据研究市场规模、增长、趋势、公司财务与财报。","examples":["分析一下这个行业的市场规模和增长趋势","帮我做一份市场调研报告","查这个行业的市场份额和公司财报数据"]},{"id":"firecrawl_qa","title":"Firecrawl 网站 QA：坏链 / 表单 / 移动端 / 性能","priority":75,"strong":["firecrawl-qa","网站测试","网站可用性测试","测试线上网站","找网站的 bug","上线前网站检查","网站质量检查","表单能不能提交","检查链接是否失效","qa 测试","链接检查","网站线上检查"],"keywords":["bug","坏链","链接","表单","移动端","性能","console","可用性","上线前"],"load":["firecrawl-qa"],"note":"用浏览器测线上网站并写清问题：坏链、表单、移动布局、性能与 console 报错。","examples":["帮我测试这个线上网站有没有坏链和表单问题","做一次网站可用性 QA 检查","上线前检查这个网站的链接和表单"]},{"id":"firecrawl_research_papers","title":"Firecrawl 文献综述 / 论文与白皮书综合","priority":75,"strong":["firecrawl-research-papers","文献综述","论文调研","文献调研","系统综述","论文总结","写综述","research papers","论文综述","学术综述","文献回顾","whitepaper 综合","论文与报告"],"keywords":["论文","综述","研究","学术","引用","白皮书","survey","literature"],"load":["firecrawl-research-papers"],"note":"用 Firecrawl Research 找并综合论文、白皮书、PDF、技术报告；适合文献综述与系统综述。","examples":["帮我写一篇这个主题的文献综述","做一个文献调研并总结相关论文","整理一份系统综述和参考来源"]},{"id":"firecrawl_seo_audit","title":"Firecrawl SEO 审计：标题 / 描述 / 结构化数据 / 内链","priority":75,"strong":["firecrawl-seo-audit","seo 审计","seo 检查","seo 优化","搜索引擎优化检查","标题标签检查","meta 描述","结构化数据检查","canonical 检查","站点 seo","seo 问题","关键词排名检查","内链检查","seo","seo 怎么样","seo 做得怎么样","seo 优化建议","站内优化","搜索引擎优化","页面标题","标题和描述","收录情况"],"keywords":["seo","meta","canonical","标题","描述","收录","优化","结构化数据","内链","关键词"],"load":["firecrawl-seo-audit"],"note":"检查标题、meta 描述、标题层级、canonical、结构化数据、内链，输出可操作审计。","examples":["帮我做一次网站的 SEO 审计","检查页面的 meta 描述和标题标签","分析这个网站的 seo 问题并给修复建议"]},{"id":"firecrawl_shop","title":"Firecrawl 购物研究：跨店比价与产品推荐","priority":74,"strong":["firecrawl-shop","购物推荐","买什么","买哪款","选购","推荐产品","选购建议","产品对比","性价比","购物","对比价格","哪个值得买","选哪个型号"],"keywords":["购买","价格","推荐","对比","预算","产品","评测","商品","型号"],"load":["firecrawl-shop"],"note":"跨零售商和评测站研究产品，按预算与偏好给出带当前价格和来源的推荐。","examples":["帮我选购一款预算内的产品","对比几款相似商品的价格和评测","这个需求买哪款性价比高"]},{"id":"firecrawl_website_design_clone","title":"Firecrawl 提取现有网站的设计系统 / 配色 / 字体 / logo","priority":86,"strong":["firecrawl-website-design-clone","提取网站设计","网站设计系统","提取视觉风格","提取设计系统","提取品牌视觉","设计规范提取","design.md","提取配色","提取 logo","网站配色","复刻网站设计","收集官网的设计","提取这个网站的","官网视觉","提取现有网站","现有网站的设计","视觉风格","收集官网","官网的配色","收集这个官网","这个官网的配色","官网的配色和字体"],"keywords":["设计系统","logo","品牌","视觉","设计规范","官网","网站"],"load":["firecrawl-website-design-clone"],"note":"把一个现有网站的设计系统、logo、配色、字体、首页文案抽成 DESIGN.md 或用于参考实现。","examples":["提取这个网站的设计系统生成 DESIGN.md","帮我收集这个官网的配色和字体","提取现有网站的视觉风格"],"exclude":["改页面","修改页面","美化页面","页面改版","网页改版","做得更高级","优化布局","把页面","重做页面","换个配色","换一套配色","换一套配色和字体"]},{"id":"firecrawl_research_index","title":"Firecrawl 论文索引：语义检索 + 正文验证","priority":75,"strong":["firecrawl-research-index","检索论文","找论文","论文检索","搜论文","research index","论文索引","找学术论文","语义检索论文","论文语义搜索","找相关论文","查论文"],"keywords":["论文","检索","搜索","学术","摘要","文献","语义","生物医学"],"load":["firecrawl-research-index"],"note":"在论文摘要语料（PubMed/bioRxiv/medRxiv + arXiv）里做语义搜索、扩展和正文验证，用于找论文。","examples":["在这个论文索引里找相关论文","帮我检索论文并用语义搜索找答案","找几篇相关的生物医学论文"]},{"id":"firecrawl_developer_index","title":"Firecrawl 开发者索引：查库 / 框架 / API 的最新文档与发布说明","priority":76,"strong":["firecrawl-developer-index","firecrawl developer","查最新文档","查官方文档","查 api 文档","查开发文档","库的文档","版本发布说明","release notes","查这个库的用法","查某个库的报错","开发者索引","查框架文档","查 api 参考","这个库怎么用","最新 api 变化","查这个库","查一下这个库","这个库的","查最新版","最新版本","怎么配置","如何配置","配置方法","升级后"],"keywords":["文档","版本","发布说明","api","报错","框架","升级","changelog","开发","最新版"],"load":["firecrawl-developer-index"],"note":"涉及具体库/框架/API 的版本、升级、报错、用法时，先查当前文档、发布说明与公开 issue。","examples":["用 firecrawl developer 查一下这个库最新文档","帮我查这个框架的发布说明和 API 更新","这个库升级后报错，查最新的用法和 issue"]},{"id":"ppt_master","title":"PPT / PPTX 制作、模板填装与重建（可编辑幻灯片）","priority":61,"strong":["ppt-master","ppt","pptx","做ppt","做一份ppt","制作ppt","生成ppt","改ppt","美化ppt","重做ppt","ppt 模板","ppt模板","幻灯片模板","幻灯片母版","母版","幻灯片美化","美化幻灯片","重构幻灯片","重绘幻灯片","重建幻灯片","改幻灯片","做幻灯片","生成幻灯片","可编辑幻灯片","幻灯片可编辑","可编辑的幻灯片","季度汇报","工作汇报","述职汇报","总结汇报","汇报 ppt","汇报ppt","做汇报","汇报材料"],"keywords":["幻灯片","演示文稿","演示","汇报","路演","版式","模板","页面","排版","重建","美化","deck","slides","slide","可编辑"],"load":["ppt-master"],"note":"要 .pptx / 母版模板 / 可编辑幻灯片走这里，按技能要求先读 ppt-master-env 且只选一条主路由；网页交互式演示、现场放映用 slideshow；通用 Word/Excel/PPT 文件读写用 office。","examples":["帮我做一份季度汇报的 PPT，导出可编辑的 pptx","把这个 pptx 母版模板改成我们的品牌版式","把这份 PDF 大纲做成可编辑的 PPTX","用 ppt-master 重做这套幻灯片并填进模板"]},{"id":"blender_modeling","title":"Blender 三维建模、参考图还原与交付验收","priority":56,"strong":["blender-modeling","blender","3d 建模","三维建模","3d 模型","三维模型","白模","按参考图建模","参考图还原","做三维模型","建一个三维模型","3d 打印模型","转台视频","3d 场景"],"keywords":["建模","模型","网格","材质","渲染","拓扑","修改器","倒角","贴图","比例","装配","穿模","相机","视口","3d","几何","参考图","尺寸","导出"],"load":["blender-modeling"],"note":"需要 Blender 技能环境；走它自己的决策树、QC 与交付门。纯概念/数据建模不属此规则（领域建模见 domain_modeling，架构图见 archify）。","examples":["帮我用 Blender 建一个坦克模型","根据这张参考图还原 3D 模型并导出","建一个三维模型白模，多视角出图验收","用 blender 检查这几个零件装配有没有穿模"]},{"id":"archlens","title":"ArchLens 依赖图、重构影响面与架构体检","priority":56,"strong":["archlens","循环依赖","循环引用","重构爆炸半径","爆炸半径","依赖图谱","模块依赖图","依赖分析","架构违规","分层违规","分层越界","架构体检","架构审计","死代码","死导出","god module","god 模块","影响面分析","影响面","架构坏味道","代码坏味道","依赖链","代码导览","架构图谱"],"keywords":["依赖","循环","耦合","分层","重构","影响","调用","导入","模块","架构","图谱","风险","导出","入口","tour","blast","体检","报告","环","调用链"],"load":["archlens"],"note":"ArchLens 算确定性的依赖/影响/循环依赖（TS/JS/Python/Go/Rust）；泛化代码库知识图谱问答用 graphify，画图用 archify。","examples":["用 ArchLens 扫描这个仓库的循环依赖","看看重构 shared 模块的影响面有多大","给这个仓库做一次架构体检","帮我出这份代码的依赖分析报告"]},{"id":"dev_brainstorm","title":"新功能/新模块：先头脑风暴出设计，再写实现计划","priority":53,"strong":["brainstorming","头脑风暴","设计一个功能","设计一个新功能","设计一下这个功能","好好设计一下","加一个功能","加个功能","加一个新功能","新增一个功能","新增功能","新功能开发","开发新功能","实现一个新功能","实现一个功能","做一个新功能","搞个新功能","做个小工具","开发一个小工具","想清楚再动手","先想清楚方案","先把需求问清楚","需求澄清","方案设计","设计文档","写设计文档","做设计文档","把想法变成方案","把想法落地","构思一个功能","想法变成方案","把想法变成方案再写实现计划","新功能怎么设计","设计新功能","怎么设计新功能"],"keywords":["新功能","功能","设计","方案","构想","想法","需求","改动","组件","模块","开发","工具","从零","构思"],"load":["brainstorming","writing-plans"],"note":"brainstorming 与 writing-plans 随宿主插件提供时可用；单机轻改不必大动干戈。设计批准后再用 executing-plans 或 subagent-driven-development。","examples":["帮我设计一个新功能：给网站加导出","我想加个功能，帮我想清楚再动手","帮我把这个想法变成方案再写实现计划","从零做一个小工具，先头脑风暴一下"]},{"id":"dev_plan","title":"实现计划：把需求拆成可执行步骤","priority":54,"strong":["writing-plans","写实现计划","写一份实现计划","写个实现计划","制定实现计划","制定实施计划","写实施计划","写一份计划","写个计划","做个实现计划","做一个实现计划","做一份实现计划","出个实现计划","出一个实现计划","列个实现计划","列一份实现计划","拆解任务","拆任务","任务分解","任务拆解","把计划写出来","把方案变成计划","把想法写成计划","分步计划","实现步骤拆解","列出实现步骤","出个计划","列个计划","制定一个计划","定个计划","规划一下实现","帮我规划一下","写成计划","一步一步做","一步步做","分步实现","拆解这个任务","制定计划","制定一下计划","先规划","规划一下实现步骤"],"keywords":["计划","步骤","拆解","分步","实施","任务","写下","拆分","里程碑","验收","实现步骤","文档","清单"],"load":["writing-plans"],"note":"计划要具体到没上下文的人能执行，小步、可验证；写完后的单会话执行用 executing-plans，多子代理用 subagent-driven-development。","examples":["帮我写一份实现计划，把这个功能拆成步骤","把这个想法写成计划，列清楚每一步","先规划一下实现步骤再写代码","把任务拆解成可验收的小步骤"]},{"id":"dev_execute","title":"按计划执行：逐项实现、设检查点","priority":55,"strong":["executing-plans","按计划执行","按计划开始","按计划实现","按计划推进","按计划做","按计划来","按这个计划","照着计划","执行计划","执行这个计划","执行该计划","执行实施计划","开始执行计划","开始执行这个计划","开始动手实现","开始实现吧","逐项实现","把计划落地","按步骤实现","实现计划里的步骤","执行任务清单"],"keywords":["计划","步骤","执行","实现","推进","任务清单","动手","落地","逐项","检查点","实施","继续做","照着"],"load":["executing-plans"],"note":"适合已有书面计划的单会话执行；需要多子代理派活时改用 subagent-driven-development，任务互不依赖时配 dispatching-parallel-agents。执行中每个检查点先验证。","examples":["按这个计划开始实现吧","照着计划一步步执行，每个检查点验证一下","用 executing-plans 执行这个实现计划","开始执行计划里的任务清单"]},{"id":"dev_tdd","title":"测试驱动开发：先写失败测试，再实现，再重构","priority":56,"strong":["tdd","测试驱动","测试驱动开发","先写测试","先写一个测试","先写一个失败的测试","写一个会失败的测试","写个会失败的测试","失败的测试","红绿重构","红-绿-重构","写单元测试","加单元测试","补单元测试","写接口测试","集成测试先写","写测试用例","补测试用例","写测试覆盖","补充测试覆盖","补测试","加测试","加个测试","写测试","写个测试","写一个测试","测试先写","用测试驱动"],"keywords":["测试","单元测试","回归测试","测试用例","覆盖率","断言","红灯","绿灯","重构","失败测试","tdd","before"],"load":["test-driven-development"],"note":"写功能或修 bug 前先立 RED 测试；只有改文档/配置等非代码变更可跳过。与 verification-before-completion 配合收尾。","examples":["用 TDD 的方式加这个功能","帮我先写一个会失败的测试，再实现它","给这个模块补单元测试","测试驱动：先写测试再实现这个导出函数"]},{"id":"dev_debug","title":"系统化排查：先找根因再修复","priority":57,"strong":["systematic-debugging","系统化调试","系统排查","系统性排查","排查 bug","排查bug","查 bug","查bug","修 bug","修bug","修复 bug","修复bug","debug 一下","debug一下","调试一下","调试这个","定位一下问题","定位问题","问题定位","为什么报错","报错原因","测试挂了","测试失败","测试不通过","程序崩溃","跑不起来","启动不了","不工作了","时好时坏","偶现","复现不出来","复现问题","排查问题","找一下原因","找找原因","查一下为什么","这个 bug 怎么修","这个报错怎么解决"],"keywords":["bug","报错","调试","排查","失败","异常","崩溃","复现","根因","原因","错误","不工作","fix","error","日志","堆栈","挂"],"load":["systematic-debugging"],"note":"先复现、读错误、提出假设、验证再修；不要猜着改。修完用 verification-before-completion 跑证据。","examples":["帮我排查一个偶现的 bug，时好时坏","测试失败了，帮我找找原因","程序启动不了，debug 一下","这个报错怎么解决，帮我定位一下"]},{"id":"dev_verify","title":"完成前验证：先拿证据再声称完成","priority":57,"strong":["verification-before-completion","完成前验证","声称完成之前","声称完成前","声称已完成","声称完成了","说自己完成了","别急着说完成","验证通过才","先验证再","验证一下是否真的完成","验证一下再交付","确认真的完成了","确认真的做完了","确认做完了","证据再下结论","拿证据说话","交付前检查","收尾前验证","完成前检查","做完之后验证","做完了吗帮我确认","改完验证","验证一下改动","验证一下这个修复","证明它能工作","跑一遍验证","验收一下","验收这个","验收改动","帮我验收","验收这个改动","验收这个分支"],"keywords":["验证","完成","证据","测试通过","复现步骤","检查","确认","结论","交付","验收","命令","输出","真的","跑一遍","证明"],"load":["verification-before-completion"],"note":"任何「完成了/修好了/通过了」之前的最后一步：实际运行验证命令并读输出；不要凭印象报成功。","examples":["改完了，声称完成之前先验证一下","帮我确认这个修复真的完成了吗","交付前跑一遍检查，拿证据再说","证明它能工作再告诉我完成了"]},{"id":"dev_worktree","title":"用 Git worktree 隔离工作区","priority":53,"strong":["using-git-worktrees","git worktree","worktree","工作树","隔离工作区","隔离分支","新开一个分支来做","开个独立分支","不影响当前分支","不想影响当前分支","不影响当前","独立分支开发","在单独的分支开发","隔离环境开发","新工作区","并行分支开发","独立 worktree","单独的分支","单独的 worktree"],"keywords":["分支","隔离","工作区","git","并行","主分支","不影响","切换分支","清理","worktree","checkout"],"load":["using-git-worktrees"],"note":"改代码前想保护当前分支/工作区时用；先确认仓库状态与工作区目录，结束清理前确保改动已提交或合并。","examples":["用 git worktree 开一个隔离工作区来做这个重构","帮我新开一个单独的 worktree，别动当前分支","开发前先建独立分支和工作区隔离"]},{"id":"dev_finish","title":"开发收尾：验证后决定合并、开 PR 还是清理分支","priority":54,"strong":["finishing-a-development-branch","开发收尾","收尾分支","收尾这个分支","收尾开发分支","完成这个分支","功能开发完了","开发完成了怎么合并","做完了怎么合并","合并还是开 pr","怎么处理这个分支","清理 worktree","合并后清理分支","分支收尾","收尾开发","把开发分支收尾","这个分支做完了","开发完了怎么收尾"],"keywords":["合并","分支","收尾","worktree","清理","pr","测试通过","完成","整合","删分支","交付"],"load":["finishing-a-development-branch","verification-before-completion"],"note":"先验证与确认用户决策，再合并/开 PR/清理；推送或删除分支前必须得到用户同意。","examples":["功能开发完了，帮我收尾这个分支","这个分支做完了，接下来合并还是开 PR？","开发收尾：清理 worktree 和临时分支","开发完了怎么收尾，合并还是开 pr"]},{"id":"dev_parallel","title":"多子代理并行：分派互不依赖的任务","priority":55,"strong":["dispatching-parallel-agents","subagent-driven-development","并行代理","并行子代理","多个子代理","派子代理","派个子代理","派几个子代理","子代理执行","多代理并行","多个代理并行","并行处理多个","并行处理独立任务","同时处理多个独立","多个独立任务","并行推进","并行开发","并行调查","并行执行","并行处理","同时做几个独立任务","同时跑几个","多个任务并行","多任务并行","派几个 agent 并行","用子代理驱动开发","子代理驱动"],"keywords":["并行","子代理","代理","独立任务","同时","多任务","派发","agent","分解","workers","互不依赖","同时进行","同时推进"],"load":["dispatching-parallel-agents","subagent-driven-development"],"note":"任务是调查或互不依赖的实现才并行；写入范围必须互不重叠。单一计划的一步步实现用 executing-plans；需要多代理带审查的整套开发用 subagent-driven-development。","examples":["派几个子代理并行调查这三个独立问题","用子代理驱动开发，把这些任务分下去","这三个独立任务多代理并行推进","同时处理多个独立任务，用子代理并行"]},{"id":"office","title":"Word / Excel / PPT 文件读写与表格整理（宿主附带 office 技能）","priority":59,"strong":["office","word 文档","word 文档排版","word 排版","excel","excel 表格","xlsx","docx","电子表格","透视表","数据透视表","spreadsheet","docx 文档","pptx 文件","表格处理","表格整理","文档排版","统一格式","word 格式","excel 公式","excel 数据处理","word 转 pdf","把 word","整理表格","做表格","生成表格","做个表格","表格美化","word 转"],"keywords":["word","excel","表格","文档","排版","格式","公式","单元格","工作表","文档处理","转换","办公"],"exclude":["re:(做|制作|生成|美化|重做|重建|改)[^，。;；,.!?]{0,6}(ppt|pptx|幻灯片|演示文稿)"],"load":["office"],"note":"通用 Word / Excel / 表格文档的读写、排版、转换用 office；要制作或重做 PPT/幻灯片时优先 ppt_master。office 是宿主附带技能，可用性取决于宿主是否提供。","examples":["帮我整理一下这个 Word 文档，统一格式","把这些数据做成透视表","帮我把这个 Excel 表格整理一下"]}];
 const list = document.getElementById('ruleList');
 const count = document.getElementById('ruleCount');
 const input = document.getElementById('ruleFilter');

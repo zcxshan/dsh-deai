@@ -282,7 +282,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 └─ scripts/                # 同步、校验、脚手架、生成本页</code></pre>
   <h3>怎么读本页</h3>
   <ul>
-    <li><b>路由规则</b>：模型拿到任务原话后怎么选技能；规则顺序即优先级。</li>
+    <li><b>路由规则</b>：模型拿到任务原话后怎么选技能；按强信号短语、稀有度加权关键词与排除条件打分，不靠规则顺序。</li>
     <li><b>精选分级</b>：哪些先看、哪些重叠、哪些需要谨慎（来自 <code>curated.md</code>）。</li>
     <li><b>技能逐个说明</b>：每个技能是什么、什么时候用（来自 <code>skills.md</code>）。</li>
     <li><b>组合工作流</b>：多技能如何按序接力（来自 <code>workflows.md</code>）。</li>
@@ -312,7 +312,7 @@ npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能�
 
 <section class="card" id="routing">
   <h2>路由规则</h2>
-  <p class="lead">共 <strong>${routing.rules.length}</strong> 条规则：<code>strong</code> 命中 +4 分，<code>keywords</code> 每词 +1 分，多条命中才可靠；<code>load</code> 给出要按序加载的技能。输入一句话可实时过滤。</p>
+  <p class="lead">共 <strong>${routing.rules.length}</strong> 条规则：先做全半角/大小写/空白归一，<code>strong</code> 强信号每个 +4 分且不受停用词影响，<code>keywords</code> 按稀有度加权（泛词进 <code>stopwords</code> 过滤），<code>exclude</code> 排除冲突任务（普通子串或 <code>re:</code> 正则）；按分数与特异常度给出高/中/低置信度和 <code>load</code> 加载顺序。输入一句话可实时过滤。</p>
   <div class="toolbar">
     <input id="ruleFilter" type="search" placeholder="比如：去 AI 味 / 网页设计 / 文献综述 / 监控网页" aria-label="过滤路由规则">
     <span class="count" id="ruleCount">${routing.rules.length} / ${routing.rules.length}</span>

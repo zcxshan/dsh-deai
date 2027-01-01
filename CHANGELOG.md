@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- **Router quality overhaul** (`skills/xcskill-hub/scripts/route.mjs`): full/half-width, case and spacing normalization; top-level `stopwords` filter; rarity-weighted `keywords`; per-rule `exclude` (substring or `re:` regex); specificity tie-break; `confidence` (high/medium/low) in text and JSON output; new `office` rule (85 rules total) and broadened colloquial `strong` phrases. All rule examples route to themselves; new口语/噪声 and exclude regression tests (72 tests total).
 - **Curated skill ranking** (`skills/xcskill-hub/references/curated.md`): 78 portable skills graded into core picks, recommended, and manual-only, plus 28 host-attached skills (106 total), with overlaps, trade-offs, gaps and maintenance notes.
 - **`audit:skills`** (`scripts/audit-skills.mjs`): inventories portable and host-attached skill roots, checks routing targets, and reconciles `skills.md` and `curated.md` coverage (`--json`, `--extra-root`).
 - **12 new routing rules**: PPT templates (`ppt_master`), Blender modeling, ArchLens, and the engineering method chain (brainstorm, plan, execute, TDD, debug, verify, worktree, finish, parallel dispatch); 4 existing rules gained alternatives.
@@ -16,7 +17,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `skills.md` no longer lists the host-attached `brainstorming` skill as portable, and now includes `reverse-engineer-anything`.
 - `SKILL.md` priority ordering (larger wins) and default `--top` (5) corrected.
 
-- **`xcskill-hub` skill**: host-agnostic entry point and auto-router for the installed Agent Skills catalog (then 78 skills, 72 routing rules; now 84 rules); zero-dependency `scripts/route.mjs` with text/JSON/list output; text references and a generated searchable handbook at `docs/guide.html` (`npm run build:guide`).
+- **`xcskill-hub` skill**: host-agnostic entry point and auto-router for the installed Agent Skills catalog (then 78 skills, 72 routing rules; now 85 rules); zero-dependency `scripts/route.mjs` with text/JSON/list output; text references and a generated searchable handbook at `docs/guide.html` (`npm run build:guide`).
 - **37 Firecrawl skills** installed into the local catalog via `firecrawl setup core|build|workflows -g` (documented by `xcskill-hub`, not vendored in this repository).
 - `scripts/validate-skills.mjs` (`npm run validate:skills`): SKILL.md frontmatter, host-independence checks for `xcskill-hub` and `de-ai-flavor/SKILL.md`, routing.json schema and example routing.
 - Tests for routing, CLI, skill neutrality, plugin package metadata and synced copies (`npm test`, 65 tests).

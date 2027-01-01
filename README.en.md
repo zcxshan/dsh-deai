@@ -9,7 +9,7 @@
 | Path | Contents | Notes |
 |---|---|---|
 | `skills/de-ai-flavor/` | De-AI Flavor skill | Diagnose, rewrite in the order *structure → rhythm → wording*, rescan; bundles a zero-dependency Chinese/English scanner (`lib/cli.js`); **no DeepSeek Harness dependency** |
-| `skills/xcskill-hub/` | Skill and plugin entry point, auto-router | A curated ranking of the 78 portable skills (plus 28 host-attached skills, 106 in total) and 84 machine-readable routing rules; zero-dependency `scripts/route.mjs` maps a task description to the skills to load first; text references in `references/`; searchable handbook in `docs/guide.html` |
+| `skills/xcskill-hub/` | Skill and plugin entry point, auto-router | A curated ranking of the 78 portable skills (plus 28 host-attached skills, 106 in total) and 85 machine-readable routing rules; zero-dependency `scripts/route.mjs` normalizes and scores a task description, reports confidence and the skills to load first; text references in `references/`; searchable handbook in `docs/guide.html` |
 | `lib/` | Shared scanner core (single source of truth) | `scan.js` / `rewrite.js` / `render.js` / `lexicons.js` / `cli.js` |
 | `packages/dsh-deai/` | Optional plugin: DeepSeek Harness adapter | Registers the `de-ai-flavor` skill and `deai_scan` tool in DSH (thin wrapper); can be `npm pack`ed independently |
 | `scripts/` | Maintenance scripts | `sync-skill-lib.mjs`, `validate-skills.mjs`, `audit-skills.mjs`, `build-guide.mjs`, `new-skill.mjs` |
@@ -68,6 +68,8 @@ node skills/xcskill-hub/scripts/route.mjs "crawl the whole site" --top 3
 node skills/xcskill-hub/scripts/route.mjs --json "turn this PDF into markdown"
 node skills/xcskill-hub/scripts/route.mjs --list
 ```
+
+The first output line is the task plus a confidence verdict, then ranked hits with matched strong phrases and rarity-weighted keywords, the skills to load in order, notes and examples. Normalization folds full/half-width, case and spacing; each `strong` hit scores +4 and ignores stopwords, `keywords` are weighted by rarity and filtered through `stopwords`, and `exclude` (substring or `re:` regex) suppresses conflicting tasks. A single common weak keyword never triggers a rule on its own. `--json` adds `confidence`, scores and matched terms; `--top N` limits results, and an empty result exits with code 1.
 
 Audit the local catalog against the documentation:
 
