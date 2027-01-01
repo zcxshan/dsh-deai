@@ -9,14 +9,14 @@
 | Path | Contents | Notes |
 |---|---|---|
 | `skills/de-ai-flavor/` | De-AI Flavor skill | Diagnose, rewrite in the order *structure → rhythm → wording*, rescan; bundles a zero-dependency Chinese/English scanner (`lib/cli.js`); **no DeepSeek Harness dependency** |
-| `skills/xcskill-hub/` | Skill and plugin entry point, auto-router | 78 skills + 72 machine-readable routing rules; zero-dependency `scripts/route.mjs` maps a task description to the skills to load first; text references in `references/`; searchable handbook in `docs/guide.html` |
+| `skills/xcskill-hub/` | Skill and plugin entry point, auto-router | A curated ranking of the 78 portable skills (plus 28 host-attached skills, 106 in total) and 84 machine-readable routing rules; zero-dependency `scripts/route.mjs` maps a task description to the skills to load first; text references in `references/`; searchable handbook in `docs/guide.html` |
 | `lib/` | Shared scanner core (single source of truth) | `scan.js` / `rewrite.js` / `render.js` / `lexicons.js` / `cli.js` |
 | `packages/dsh-deai/` | Optional plugin: DeepSeek Harness adapter | Registers the `de-ai-flavor` skill and `deai_scan` tool in DSH (thin wrapper); can be `npm pack`ed independently |
-| `scripts/` | Maintenance scripts | `sync-skill-lib.mjs`, `validate-skills.mjs`, `build-guide.mjs`, `new-skill.mjs` |
+| `scripts/` | Maintenance scripts | `sync-skill-lib.mjs`, `validate-skills.mjs`, `audit-skills.mjs`, `build-guide.mjs`, `new-skill.mjs` |
 | `docs/` | Docs and generated handbook | `guide.html`; `archive/` for older DSH inventories |
 | `test/` | Tests and samples | `npm test` |
 
-> The `xcskill-hub` handbook describes the full local skill catalog (78 skills, including community and Firecrawl skills). Those come from their upstream repositories and are not redistributed here. This repository publishes the two skills under `skills/`.
+> The `xcskill-hub` handbook describes the full local skill catalog: 78 portable skills (community and Firecrawl skills installed from their upstream repositories, not redistributed here) plus 28 host- or plugin-attached skills. The curated ranking and trade-offs live in `skills/xcskill-hub/references/curated.md`. This repository publishes the two skills under `skills/`.
 
 ## Quick start
 
@@ -69,6 +69,14 @@ node skills/xcskill-hub/scripts/route.mjs --json "turn this PDF into markdown"
 node skills/xcskill-hub/scripts/route.mjs --list
 ```
 
+Audit the local catalog against the documentation:
+
+```bash
+npm run audit:skills                     # scans ~/.agents/skills plus repo skills
+npm run audit:skills -- --json           # machine-readable
+npm run audit:skills -- --extra-root <host skills dir>   # also scan host/plugin skills
+```
+
 ### Optional: install as a DSH plugin
 
 `packages/dsh-deai` is only a DSH adapter; installing it also brings the `de-ai-flavor` skill and registers the `deai_scan` tool:
@@ -81,13 +89,14 @@ From source: `dsh plugin --profile web add github:zcxshan/myall-skills` register
 
 ## Handbook
 
-Open [docs/guide.html](./docs/guide.html) in a browser for the searchable handbook (skills, routing rules, Firecrawl workflows, de-AI rewrite comparison). The text references live in `skills/xcskill-hub/SKILL.md` and `skills/xcskill-hub/references/`.
+Open [docs/guide.html](./docs/guide.html) in a browser for the searchable handbook (curated ranking, skills, routing rules, Firecrawl workflows, de-AI rewrite comparison). The text references live in `skills/xcskill-hub/SKILL.md` and `skills/xcskill-hub/references/`.
 
 ## Development
 
 ```bash
 npm test                        # scanner, lexicons, render, CLI, skill validation, routing, plugin package, synced copies
 npm run validate:skills         # validate SKILL.md frontmatter, host independence, routing.json
+npm run audit:skills            # inventory portable skills and reconcile skills.md / curated.md
 npm run sync:skill-lib          # sync root lib/ into the skill and plugin package
 npm run build:guide             # generate docs/guide.html from references
 node scripts/new-skill.mjs <name>

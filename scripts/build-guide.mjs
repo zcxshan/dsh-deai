@@ -15,6 +15,7 @@ const outFile = join(root, 'docs', 'guide.html');
 
 const routing = JSON.parse(readFileSync(join(hubRef, 'routing.json'), 'utf8'));
 const skillsMd = readFileSync(join(hubRef, 'skills.md'), 'utf8');
+const curatedMd = readFileSync(join(hubRef, 'curated.md'), 'utf8');
 const workflowsMd = readFileSync(join(hubRef, 'workflows.md'), 'utf8');
 const patternsMd = readFileSync(join(flavorRef, 'rewrite-patterns.md'), 'utf8');
 const skillDirs = readSkillCounts();
@@ -161,6 +162,7 @@ function renderMarkdown(md) {
 }
 
 const entries = (skillsMd.match(/^### /gm) || []).length;
+const curatedTotal = () => entries + 28;
 
 const rulesJson = JSON.stringify(routing.rules).replace(/</g, '\\u003c').replace(/-->/g, '--\\u003e');
 
@@ -233,13 +235,14 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
 <header class="hero">
   <div class="hero-inner">
     <div class="eyebrow">myall-skills · 技能与插件手册</div>
-    <h1>78 个 Agent Skills，一张表看懂该用哪个</h1>
-    <p>41 个通用技能（含去 AI 味 <code>de-ai-flavor</code> 与总入口 <code>xcskill-hub</code>）+ 37 个 Firecrawl 网络技能。菜单由 <code>skills/xcskill-hub/references/routing.json</code> 驱动，本页由 <code>npm run build:guide</code> 生成。</p>
+    <h1>106 个 Agent Skills，一张表看懂该用哪个</h1>
+    <p>78 个可移植技能（41 个通用，含去 AI 味 <code>de-ai-flavor</code> 与总入口 <code>xcskill-hub</code>；37 个 Firecrawl 网络技能）+ 28 个宿主附带技能。先看 <code>curated.md</code> 的人工分级精选，再到 <code>routing.json</code> 查按原话如何自动路由；本页由 <code>npm run build:guide</code> 生成。</p>
     <div class="pills">
       <span class="pill"><b>${entries}</b> 个技能</span>
       <span class="pill"><b>${routing.rules.length}</b> 条路由规则</span>
       <span class="pill"><b>6</b> 个仅手动技能</span>
       <span class="pill"><b>37</b> 个 Firecrawl 技能</span>
+      <span class="pill"><b>106</b> 项人工分级（含宿主附带 28 个）</span>
       <span class="pill"><b>${skillDirs.length}</b> 个仓库内置技能</span>
     </div>
   </div>
@@ -249,6 +252,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
     <a href="#overview">总览</a>
     <a href="#quickstart">快速上手</a>
     <a href="#routing">路由规则</a>
+    <a href="#curated">精选分级</a>
     <a href="#skills-ref">技能逐个说明</a>
     <a href="#workflows">组合工作流</a>
     <a href="#flavor">去 AI 味对照</a>
@@ -259,8 +263,9 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
   <h2>总览</h2>
   <p class="lead">本仓库以 <code>skills/*</code> 为发布主体；宿主插件放在可选的 <code>packages/</code>。</p>
   <div class="stat-grid">
-    <div class="stat"><div class="n">${entries}</div><div class="t">已安装技能（78 = 41 通用 + 37 Firecrawl）</div></div>
+    <div class="stat"><div class="n">${entries}</div><div class="t">可移植技能（78 = 41 通用 + 37 Firecrawl）</div></div>
     <div class="stat"><div class="n">${routing.rules.length}</div><div class="t">路由规则（<code>routing.json</code>）</div></div>
+    <div class="stat"><div class="n">${curatedTotal()}</div><div class="t">人工精选分级（78 可移植 + 28 宿主附带）</div></div>
     <div class="stat"><div class="n">2</div><div class="t">仓库内置：<code>xcskill-hub</code>、<code>de-ai-flavor</code></div></div>
     <div class="stat"><div class="n">6</div><div class="t">仅手动技能（<code>/handoff</code>、<code>/teach</code> 等）</div></div>
     <div class="stat"><div class="n">37</div><div class="t">Firecrawl 技能（13 核心 + 5 build + 19 workflows）</div></div>
@@ -278,6 +283,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);fon
   <h3>怎么读本页</h3>
   <ul>
     <li><b>路由规则</b>：模型拿到任务原话后怎么选技能；规则顺序即优先级。</li>
+    <li><b>精选分级</b>：哪些先看、哪些重叠、哪些需要谨慎（来自 <code>curated.md</code>）。</li>
     <li><b>技能逐个说明</b>：每个技能是什么、什么时候用（来自 <code>skills.md</code>）。</li>
     <li><b>组合工作流</b>：多技能如何按序接力（来自 <code>workflows.md</code>）。</li>
     <li><b>去 AI 味对照</b>：常见套话的改写方向与示例（来自 <code>rewrite-patterns.md</code>）。</li>
@@ -298,6 +304,10 @@ node ~/.agents/skills/xcskill-hub/scripts/route.mjs --json "这个 exe 帮我看
 node skills/de-ai-flavor/lib/cli.js rewrite draft.md &gt; prompt.txt
 node skills/de-ai-flavor/lib/cli.js scan rewritten.md</code></pre>
   <p>Firecrawl 技能走 <code>firecrawl</code> CLI（keyless 免费档可跑 <code>firecrawl scrape &lt;url&gt;</code>；需要账号的功能由你决定是否登录）。</p>
+  <h3>4. 盘点本机技能与文档是否对得上</h3>
+  <pre class="code"><code>npm run audit:skills                        # 扫描 ~/.agents/skills，对账 routing/skills.md/curated.md
+npm run audit:skills -- --json              # 机器可读结果
+npm run audit:skills -- --extra-root &lt;目录&gt; # 追加宿主/插件技能目录</code></pre>
 </section>
 
 <section class="card" id="routing">
@@ -310,9 +320,15 @@ node skills/de-ai-flavor/lib/cli.js scan rewritten.md</code></pre>
   <div class="rule-list" id="ruleList"></div>
 </section>
 
+<section class="card" id="curated">
+  <h2>精选分级与取舍</h2>
+  <p class="lead">来自 <code>skills/xcskill-hub/references/curated.md</code>：先看核心精选，再按场景取用；重叠项与缺口都有说明。</p>
+  ${renderMarkdown(curatedMd)}
+</section>
+
 <section class="card" id="skills-ref">
   <h2>技能逐个说明</h2>
-  <p class="lead">按类别列出 78 个已安装技能（来源：<code>skills/xcskill-hub/references/skills.md</code>）。</p>
+  <p class="lead">按类别列出 78 个可移植技能（来源：<code>skills/xcskill-hub/references/skills.md</code>）；宿主附带的 28 个见上一节与 <code>curated.md</code>。</p>
   ${renderMarkdown(skillsMd)}
 </section>
 
@@ -328,7 +344,7 @@ node skills/de-ai-flavor/lib/cli.js scan rewritten.md</code></pre>
   ${renderMarkdown(patternsMd)}
 </section>
 </main>
-<footer>myall-skills · 本页由 scripts/build-guide.mjs 生成（${entries} 个技能、${routing.rules.length} 条路由规则），请勿手改。</footer>
+<footer>myall-skills · 本页由 scripts/build-guide.mjs 生成（${entries} 个可移植技能 + 28 个宿主附带技能 = 106 项；${routing.rules.length} 条路由规则），请勿手改。</footer>
 <script>
 const RULES = ${rulesJson};
 const list = document.getElementById('ruleList');

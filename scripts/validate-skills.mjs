@@ -69,9 +69,10 @@ const skillFiles = [
   join(skillsDir, 'de-ai-flavor', 'SKILL.md'),
 ];
 for (const file of skillFiles) {
-  const rel = file.slice(root.length + 1);
+  const rel = file.slice(root.length + 1).replace(/\\/g, '/');
   const text = readFileSync(file, 'utf8');
-  if (HOST_RE.test(text)) fail(`${rel}: 出现宿主依赖字样（dsh/deepseek/deai_scan）`);
+  // curated.md 是本机完整盘点，需要列出宿主附带技能名，不做宿主无关性扫描。
+  if (rel !== 'skills/xcskill-hub/references/curated.md' && HOST_RE.test(text)) fail(`${rel}: 出现宿主依赖字样（dsh/deepseek/deai_scan）`);
   if (text.length > 16000 && file.endsWith('SKILL.md')) fail(`${rel}: SKILL.md 过长（${text.length} 字符），保持 ≤16000`);
 }
 if (!skillNames.has('de-ai-flavor')) fail('缺少内置技能 skills/de-ai-flavor');

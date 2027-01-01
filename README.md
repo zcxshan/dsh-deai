@@ -9,14 +9,14 @@
 | 目录 | 内容 | 说明 |
 |---|---|---|
 | `skills/de-ai-flavor/` | 去 AI 味技能 | 先体检、再按「结构 → 句长 → 用词」改写、改完复扫对照；自带零依赖中英双语扫描器（`lib/cli.js`），**不依赖 DeepSeek Harness** |
-| `skills/xcskill-hub/` | 技能与插件总入口、自动路由器 | 78 个技能 + 72 条可机读路由规则；零依赖 `scripts/route.mjs` 按任务原话给出应先加载的技能；`references/` 提供文字手册、工作流与规则数据，`docs/guide.html` 是可搜索的图文版本 |
+| `skills/xcskill-hub/` | 技能与插件总入口、自动路由器 | 78 个可移植技能的分级精选（另有 28 个宿主附带技能，合计 106）+ 84 条可机读路由规则；零依赖 `scripts/route.mjs` 按任务原话给出应先加载的技能；`references/` 提供文字手册、工作流与规则数据，`docs/guide.html` 是可搜索的图文版本 |
 | `lib/` | 扫描器共享核心（唯一真源） | `scan.js` / `rewrite.js` / `render.js` / `lexicons.js` / `cli.js` |
 | `packages/dsh-deai/` | 可选插件：DeepSeek Harness 适配层 | 仅负责在 DSH 中注册 `de-ai-flavor` 技能与 `deai_scan` 工具（薄封装）；可独立 `npm pack` 发布 |
-| `scripts/` | 维护脚本 | `sync-skill-lib.mjs`（同步技能内 `lib/`）、`validate-skills.mjs`（技能与路由校验）、`build-guide.mjs`（生成手册）、`new-skill.mjs`（技能脚手架） |
+| `scripts/` | 维护脚本 | `sync-skill-lib.mjs`（同步技能内 `lib/`）、`validate-skills.mjs`（技能与路由校验）、`audit-skills.mjs`（本机盘点与文档对账）、`build-guide.mjs`（生成手册）、`new-skill.mjs`（技能脚手架） |
 | `docs/` | 文档与生成物 | `guide.html` 技能与插件手册；`archive/` 历史 DSH 盘点 |
 | `test/` | 单测与中英样本 | `npm test` |
 
-> `xcskill-hub` 手册描述的是本机整套技能目录（78 个，含社区与 Firecrawl 技能）；它们安装自各自上游仓库，不随本仓库分发。本仓库实际发布 `skills/` 下的两个技能。
+> `xcskill-hub` 手册描述的是本机整套技能目录：78 个可移植技能（含社区与 Firecrawl 技能，安装自各自上游仓库，不随本仓库分发）+ 28 个宿主或插件附带的技能。精选分级与取舍见 `skills/xcskill-hub/references/curated.md`。本仓库实际发布 `skills/` 下的两个技能。
 
 ## 快速上手
 
@@ -78,6 +78,14 @@ node skills/xcskill-hub/scripts/route.mjs --list
 
 输出第一行给出任务与排名，随后是命中的关键词、按序应加载的技能、说明与例子。`--json` 输出带分数的结构化结果；`--top N` 控制返回条数。
 
+盘点并核对文档（本机技能是否都写进了清单与精选分级）：
+
+```bash
+npm run audit:skills                     # 扫 ~/.agents/skills + 仓库自带技能
+npm run audit:skills -- --json           # 机器可读结果
+npm run audit:skills -- --extra-root <宿主技能目录>   # 额外盘点宿主/插件附带技能
+```
+
 ### 可选：作为 DSH 插件安装
 
 `packages/dsh-deai` 只是 DSH 适配层，安装后会自动带上 `de-ai-flavor` 技能并注册 `deai_scan` 工具：
@@ -91,7 +99,7 @@ dsh plugin --profile web add https://github.com/zcxshan/myall-skills/releases/la
 
 ## 技能目录与手册
 
-- 技能说明、路由规则、Firecrawl 工作流、去 AI 味对照：打开 [docs/guide.html](./docs/guide.html)（浏览器直接打开，可搜索规则）；
+- 精选分级、技能说明、路由规则、Firecrawl 工作流、去 AI 味对照：打开 [docs/guide.html](./docs/guide.html)（浏览器直接打开，可搜索规则）；
 - 文字版：`skills/xcskill-hub/SKILL.md` 与 `skills/xcskill-hub/references/`；
 - 单条规则即时查：`node skills/xcskill-hub/scripts/route.mjs "<任务描述>"`。
 
@@ -100,6 +108,7 @@ dsh plugin --profile web add https://github.com/zcxshan/myall-skills/releases/la
 ```bash
 npm test                        # 单测：扫描、词表、结构检测、渲染、CLI、技能校验、路由、插件包、同步副本
 npm run validate:skills         # 校验 SKILL.md frontmatter、宿主无关性与 routing.json
+npm run audit:skills            # 盘点本机可移植技能，对账 skills.md 与 curated.md
 npm run sync:skill-lib          # 把根 lib/ 同步到技能与插件包
 npm run build:guide             # 由 references 生成 docs/guide.html
 node scripts/new-skill.mjs <name>   # 新建 skills/<name>/SKILL.md 脚手架
